@@ -1,0 +1,26 @@
+node_modules/
+dist/
+dev-dist/
+*.log
+.DS_Store
+coverage/
+
+# X8: secrets never go to git
+.env
+.env.*
+!.env.example
+secrets/
+*.keystore
+*.jks
+google-services.json
+firebase-service-account*.json
+
+# local data
+data/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
+# APK for the landing (scripts/publish-apk.mjs); goes into the caddy image, not into git
+apps/web/public/download/

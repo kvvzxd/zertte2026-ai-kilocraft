@@ -1,0 +1,56 @@
+id: gov-payment
+lang: en
+status: draft
+title: "“You are owed a payment from the state”"
+summary: "You get a message saying you are owed a benefit or compensation, with a link to “check your IIN”. The IIN is your personal number from your ID card. The website steals your card details and codes."
+story: [
+  "In a messenger or on social media, someone writes: “Check your IIN, you are owed a payment”.",
+  "The link leads to a website that looks like the government portal.",
+  "It asks for your IIN, your card number, the three digits on the back and the SMS code.",
+  "Or an “employee of the public service centre” calls and asks for a code “to confirm”.",
+  "With these details they take money from your card or take out a loan in your name."
+]
+red_flags:
+  - { id: payment-by-link, text: "They offer you a payment through a link", why: "Real payments are announced officially, and links to “check your IIN” come from scammers." }
+  - { id: card-for-payment, text: "They ask for your card details and a code to send you the payment", why: "You don't need a code or the three digits on the back of your card to receive money." }
+  - { id: for-everyone, text: "“A payment for everyone born in certain years”", why: "There are no benefits like that for everyone, so it is bait." }
+  - { id: emblem-avatar, text: "The profile picture shows a state emblem or a government logo", why: "Anyone can put up a picture like that." }
+  - { id: fee-for-help, text: "They offer paid “help” with the paperwork", why: "You don't need a middleman for state payments, and you don't have to pay for help." }
+what_to_do: [
+  "Don't open links about payments.",
+  "Find out about payments yourself: at a public service centre or on the official government portal.",
+  "Never tell anyone the codes from SMS messages.",
+  "If you entered your card details, call your bank right away on the number on the card.",
+  "Report it to the police: {fact:police-102}."
+]
+bait:
+  - { title: "Azamat Terezesi", body: "Find out which benefits you are entitled to this year." }
+  - { title: "New support measure", body: "There is news about benefits for people your age." }
+  - { title: "From the government portal", body: "You have a new notification in your personal account." }
+scene: {
+  sender: "Azamat Terezesi: benefit check",
+  opening: [
+    "Check your IIN for payments due to you!",
+    "Compensation of up to {amount} for citizens of your age.",
+    "Enter your IIN and card details to receive the money."
+  ]
+}
+examples: [
+  "Check your IIN for state payments. Compensation of up to {amount}: {link}",
+  "A new benefit for all citizens. Choose your age and answer a short survey: {link}",
+  "Everyone born in the listed years is owed a one-off payment of {amount}. Apply here: {link}",
+  "Azamat Terezesi: a social payment has been credited to you. To receive it, enter your card number and the SMS code.",
+  "Hello, this is the public service centre. We are processing a service for you. Read out the SMS code to confirm.",
+  "Compensation from the state for people hit by the flood. Check whether you are on the list: {link}",
+  "I already got my payment, it came right on the day! Check through the link before they close it.",
+  "I can help you apply for or extend your social payment without queues. I need photos of your ID and your card details.",
+  "Ministry notice: your data has leaked. To protect your payments, answer the specialist's call."
+]
+
+lesson_example:
+  text: "Azamat Terezesi: all pensioners born in your year are owed a payment of {amount}. Get it through the link: {link}. To receive it, enter your card number and the SMS code. No time to apply? Our assistant will do everything for a small fee."
+  marks:
+    - { flag: for-everyone, quote: "all pensioners born in your year" }
+    - { flag: payment-by-link, quote: "Get it through the link" }
+    - { flag: card-for-payment, quote: "your card number and the SMS code" }
+    - { flag: fee-for-help, quote: "for a small fee" }

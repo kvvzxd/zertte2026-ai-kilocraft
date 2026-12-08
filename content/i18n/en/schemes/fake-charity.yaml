@@ -1,0 +1,56 @@
+id: fake-charity
+lang: en
+status: draft
+title: "A fake appeal for help"
+summary: "On social media or in a group chat, someone asks you to help disaster victims or to give money for a building project. Scammers run the appeal and ask for money to a personal card."
+story: [
+  "A touching request for help appears in a group chat or on social media.",
+  "For example, to help a family after a flood or to raise money to build a mosque.",
+  "They ask you to send money to a personal card, sometimes to “a neighbour's card”.",
+  "The page is new, and the photos are taken from other people.",
+  "You can't check who is collecting the money: they won't go on a video call."
+]
+red_flags:
+  - { id: personal-card, text: "They ask for money to a personal card", why: "Real charities collect money into the organisation's account." }
+  - { id: neighbor-card, text: "“My card is blocked, send it to my neighbour”", why: "This is how scammers hide their own account." }
+  - { id: new-account, text: "The page is new and empty", why: "Scammers make a page for one appeal and then delete it." }
+  - { id: no-video, text: "They refuse a video call", why: "Without a video call, you can't check the person collecting the money." }
+  - { id: urgency-today, text: "“We need it today, or it will be too late”", why: "The rush stops you from checking the appeal." }
+what_to_do: [
+  "Give through well-known charities and their official bank details.",
+  "Check the appeal: call the organisation yourself.",
+  "Don't send money to strangers' personal cards.",
+  "If you are unsure, ask your family for advice.",
+  "If you were cheated, report it to the police: {fact:police-102}."
+]
+bait:
+  - { title: "Akzhurek Foundation", body: "See how your help changes people's lives." }
+  - { title: "New message in the chat", body: "Your neighbours are collecting help. Take a look." }
+  - { title: "A request for help", body: "A family needs support after the flood. Find out more." }
+scene: {
+  sender: "Akzhurek Foundation (volunteer)",
+  opening: [
+    "Good afternoon! We are collecting help for families after the flood.",
+    "They have nowhere to live and need clothes and food.",
+    "Please send whatever you can to the volunteer's card: {phone}"
+  ]
+}
+examples: [
+  "A family hit by the flood is asking for help. Send whatever you can to this card: {phone}",
+  "We are raising money to build a mosque in our area. Any amount helps, transfers go to the organiser's personal card.",
+  "My card is blocked, please send it to my neighbour's card. The money is needed today.",
+  "Akzhurek Foundation: urgent appeal for families after the flood. The volunteer's payment details are in the message.",
+  "The video call isn't working, my camera is broken. But the help is really needed, please believe me.",
+  "Share this post and send even a little. These people have nowhere to live.",
+  "I'm writing on behalf of a well-known person: he asks you to help people from our region after the flood. Send money to this number: {phone}",
+  "We are going door to door, collecting help for people in need. Here is my volunteer ID.",
+  "Help low-income families for the holiday. Transfer to the organiser's card, we will send a report later."
+]
+
+lesson_example:
+  text: "Good afternoon! We are collecting help for families after the flood. We only set up the foundation page yesterday. Help is needed today, tomorrow will be too late. My card is blocked, so send it to my neighbour’s card. I can’t do a video call, there’s no time."
+  marks:
+    - { flag: new-account, quote: "only set up the foundation page yesterday" }
+    - { flag: urgency-today, quote: "Help is needed today, tomorrow will be too late" }
+    - { flag: neighbor-card, quote: "send it to my neighbour’s card" }
+    - { flag: no-video, quote: "I can’t do a video call" }

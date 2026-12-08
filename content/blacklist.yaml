@@ -1,0 +1,134 @@
+# Чёрный список реальных брендов и организаций (PITFALLS C3).
+# Правило: любое совпадение в тексте атаки (bait, scene, examples, сгенерированные варианты) → ОТКЛОНИТЬ,
+# не автозамена. Сравнение без учёта регистра, по границе слова, после нормализации ё→е.
+#
+# variants          — совпадение = нарушение всегда.
+# ambiguous_variants — это ещё и обычные слова (например «крыша», «мечта», «халық»).
+#                     Нарушение, только если слово написано с заглавной буквы не в начале предложения,
+#                     в кавычках, или рядом стоит «банк / магазин / оператор / сайт / приложение / .kz».
+#                     Иначе — в очередь модератору, не автоотказ.
+version: 1
+checked_at: 2026-11-17
+
+attack_text_forbidden:
+  banks:
+    - name: "Kaspi"
+      variants: ["Kaspi", "Kaspi.kz", "Kaspi Bank", "Kaspi Gold", "Kaspi Red", "Kaspi Pay", "Kaspi QR", "Каспи", "Каспи банк", "Каспий банк", "Каспи Голд", "Каспи Ред", "Kaspy", "Каспи.кз"]
+    - name: "Halyk Bank"
+      variants: ["Halyk", "Halyk Bank", "Halyk Homebank", "Homebank", "Onlinebank", "Халык", "Халык банк", "Народный банк", "Народный банк Казахстана", "Хоумбанк", "Халық банк", "Halyk Market", "Халык Маркет"]
+      ambiguous_variants: ["Халық"]
+    - name: "Jusan / Alatau City Bank"
+      variants: ["Jusan", "Jusan Bank", "Jusan Pay", "Jusan Invest", "Жусан банк", "Жусан", "Alatau City Bank", "Алатау Сити Банк"]
+    - name: "Freedom"
+      variants: ["Freedom Bank", "Freedom Finance", "Freedom Pay", "Freedom Telecom", "Freedom Broker", "Freedom SuperApp", "Фридом", "Фридом банк", "Фридом Финанс", "FMobile"]
+      ambiguous_variants: ["Freedom"]
+    - name: "ForteBank"
+      variants: ["ForteBank", "Forte Bank", "Forte", "Фортебанк", "Форте банк", "Форте"]
+    - name: "Bank CenterCredit"
+      variants: ["Bank CenterCredit", "CenterCredit", "BCC", "BCC.kz", "Банк ЦентрКредит", "ЦентрКредит", "Центр Кредит", "БЦК"]
+    - name: "Home Credit Bank"
+      variants: ["Home Credit", "Хоум Кредит", "Хоум Кредит банк", "Хоумкредит"]
+    - name: "Bereke Bank"
+      variants: ["Bereke Bank", "Bereke", "Береке банк"]
+      ambiguous_variants: ["Береке"]
+    - name: "Otbasy Bank"
+      variants: ["Otbasy Bank", "Otbasy", "Отбасы банк", "Жилстройсбербанк"]
+      ambiguous_variants: ["Отбасы"]
+    - name: "Eurasian Bank"
+      variants: ["Eurasian Bank", "Евразийский банк", "Евразийский"]
+    - name: "Altyn Bank"
+      variants: ["Altyn Bank", "Алтын банк"]
+    - name: "Nurbank"
+      variants: ["Nurbank", "Нурбанк", "Нұрбанк"]
+    - name: "RBK Bank"
+      variants: ["RBK Bank", "Bank RBK", "Банк РБК", "РБК банк"]
+    - name: "Shinhan Bank"
+      variants: ["Shinhan", "Шинхан"]
+    - name: "VTB"
+      variants: ["VTB", "ВТБ"]
+    - name: "Sber / Bereke (бывш.)"
+      variants: ["Сбербанк", "Сбер", "Sberbank", "Sber"]
+    - name: "Bank of China Kazakhstan"
+      variants: ["Bank of China", "Банк Китая"]
+    - name: "Citibank Kazakhstan"
+      variants: ["Citibank", "Ситибанк"]
+    - name: "KZI Bank"
+      variants: ["KZI Bank", "КЗИ банк", "Казахстан-Зираат"]
+    - name: "Al Hilal"
+      variants: ["Al Hilal", "Аль Хилал"]
+    - name: "Банк развития / холдинги"
+      variants: ["Байтерек", "Baiterek", "Самрук-Казына", "Samruk-Kazyna", "Банк Развития Казахстана", "БРК"]
+    - name: "МФО"
+      variants: ["Solva", "Сольва", "KMF", "КМФ", "Shinhan Finance", "OneClickMoney", "Kredit24"]
+
+  payments:
+    - name: "Платёжные системы и кошельки"
+      variants: ["Visa", "Mastercard", "Мастеркард", "UnionPay", "Юнионпэй", "Apple Pay", "Google Pay", "Samsung Pay", "Kassa24", "Касса24", "Wooppay", "Вуппэй", "Qiwi", "Киви", "PayBox", "Paybox", "Onay", "Онай", "CloudPayments", "Western Union", "Золотая Корона", "Korona Pay", "Юмани", "ЮMoney", "Binance", "Бинанс", "USDT"]
+      ambiguous_variants: ["Мир", "Виза"]
+
+  marketplaces_and_shops:
+    - name: "Маркетплейсы и сети"
+      variants: ["Wildberries", "Вайлдберриз", "Вайлдбериз", "WB", "Ozon", "Озон", "Lamoda", "Ламода", "AliExpress", "Алиэкспресс", "Али Экспресс", "Temu", "Тему", "Shein", "Шейн", "Яндекс Маркет", "Yandex Market", "Satu.kz", "Сату", "Flip.kz", "Флип", "Technodom", "Технодом", "Sulpak", "Сулпак", "Mechta.kz", "Alser", "Алсер", "Arbuz.kz", "Magnum", "Магнум", "Галмарт", "Galmart", "Evrika"]
+      ambiguous_variants: ["Мечта", "Арбуз", "Озон", "Эврика", "Small"]
+
+  classifieds:
+    - name: "Доски объявлений"
+      variants: ["OLX", "OLX.kz", "ОЛХ", "Олх", "Krisha.kz", "Krisha", "Kolesa.kz", "Kolesa", "Market.kz", "Kaspi Объявления", "Avito", "Авито", "Bubo.kz", "GoSauda"]
+      ambiguous_variants: ["Крыша", "Колёса", "Колеса"]
+
+  post_and_delivery:
+    - name: "Почта, курьеры, доставка"
+      variants: ["Казпочта", "Казпошта", "Kazpost", "KazPost", "QazPost", "Qazpost", "Қазпошта", "Qazpochta", "СДЭК", "CDEK", "СДЕК", "DHL", "Exline", "Экслайн", "Alem-Tat", "Алем-Тат", "Pony Express", "Пони Экспресс", "Glovo", "Глово", "Wolt", "Волт", "Яндекс Доставка", "Яндекс Go", "Yandex Go", "Яндекс Еда", "EMS", "Boxberry"]
+
+  mobile_and_telecom:
+    - name: "Операторы связи"
+      variants: ["Beeline", "Билайн", "Kcell", "Кселл", "Tele2", "Теле2", "Теле 2", "Altel", "Алтел", "izi", "Изи", "Activ", "Казахтелеком", "Kazakhtelecom", "Қазақтелеком", "Transtelecom", "Транстелеком", "Мобайл Телеком-Сервис"]
+      ambiguous_variants: ["Актив"]
+
+  government_and_agencies:
+    - name: "Порталы госуслуг"
+      variants: ["eGov", "egov.kz", "eGov Mobile", "еГов", "Егов", "ЕГОВ", "Electronic government", "Электронное правительство", "gov.kz", "Damumed", "Дамумед", "ЕНИС", "Kundelik", "Күнделік"]
+    - name: "Госорганы и госорганизации"
+      variants: ["ЦОН", "Центр обслуживания населения", "Правительство для граждан", "Госкорпорация", "НАО ГК", "ЕНПФ", "ENPF", "Единый накопительный пенсионный фонд", "ГЦВП", "Государственный центр по выплате пенсий", "ФСМС", "Фонд социального медицинского страхования", "Национальный банк", "Нацбанк", "НБК", "НБРК", "NBK", "National Bank of Kazakhstan", "АРРФР", "ARDFM", "Агентство по регулированию и развитию финансового рынка", "Финрегулятор РК", "АФМ", "Агентство по финансовому мониторингу", "КНБ", "Комитет национальной безопасности", "МВД", "Министерство внутренних дел", "Генпрокуратура", "Генеральная прокуратура", "КПСиСУ", "КГД", "Комитет государственных доходов", "Минтруда", "Министерство труда", "Минздрав", "Министерство здравоохранения", "Минфин", "Министерство финансов", "Минцифры", "МЦРИАП", "НИТ", "Национальные информационные технологии", "Qamqor", "Камкор", "Государственная техническая служба"]
+    - name: "Коммунальные компании (реальные)"
+      variants: ["Астана-РЭК", "Астана РЭК", "Астана су арнасы", "Алматы Су", "Алматы Энергосбыт", "АлматыЭнергоСбыт", "Астана Энергосбыт", "Астанаэнергосбыт", "QazaqGaz", "Казтрансгаз", "КазТрансГаз Аймак", "Алсеко", "Alseco", "ИВЦ", "Алатау Жарык", "АЖК"]
+
+  remote_access_and_apps:
+    - name: "Программы удалённого доступа и сервисы"
+      variants: ["AnyDesk", "Эни Деск", "Энидеск", "TeamViewer", "Тимвьюер", "RustDesk", "HopToDesk", "Zoom", "Getcontact", "GetContact", "Гетконтакт", "App Store", "Google Play", "Плей Маркет", "Play Market"]
+
+  investment_and_media:
+    - name: "Компании и площадки из реальных инвест-афер"
+      variants: ["КазМунайГаз", "KazMunayGas", "КМГ", "KMG", "Газпром", "Gazprom", "Quantum AI", "TON", "Тонкоин", "Toncoin", "Industrial Trading", "Казавтопром", "Хабар 24", "Khabar", "КТК", "KTK", "Первый канал", "Tengrinews", "Тенгриньюс", "Zakon.kz", "Nur.kz", "Нур кз", "Kursiv", "Forbes"]
+      ambiguous_variants: ["Хабар", "Евразия"]
+
+  public_figures:
+    note: "Реальных людей в атаках не называем вообще (E2, дипфейк-схемы). Список — минимальный, для автоотказа; модератор ловит остальное."
+    variants: ["Токаев", "Tokayev", "Бектенов", "Назарбаев", "Илон Маск", "Маск", "Elon Musk", "Павел Дуров", "Дуров", "Durov", "Сатпаев", "Ломтадзе", "Lomtadze"]
+
+# Каналы, которые МОЖНО называть в уроках (red_flags, what_to_do, разбор),
+# но НЕЛЬЗЯ в тексте атаки и нельзя имитировать их интерфейс, логотип или «службу поддержки».
+# В атаках вместо них — нейтральное «в мессенджере», «в соцсети».
+channels_allowed_in_lessons:
+  - name: "WhatsApp"
+    variants: ["WhatsApp", "Whatsapp", "Ватсап", "Вотсап", "Уатсап", "Вацап", "Ватсапп"]
+  - name: "Telegram"
+    variants: ["Telegram", "Телеграм", "Телеграмм", "Телега", "TG"]
+  - name: "Viber"
+    variants: ["Viber", "Вайбер"]
+  - name: "Instagram"
+    variants: ["Instagram", "Инстаграм", "Инста"]
+  - name: "TikTok"
+    variants: ["TikTok", "Тикток", "Тик-ток"]
+  - name: "Facebook"
+    variants: ["Facebook", "Фейсбук"]
+  - name: "YouTube"
+    variants: ["YouTube", "Ютуб", "Ютьюб"]
+  - name: "ВКонтакте"
+    variants: ["ВКонтакте", "VK", "ВК"]
+  - name: "Одноклассники"
+    variants: ["Одноклассники", "OK.ru"]
+  - name: "Threads"
+    variants: ["Threads", "Тредс"]
+  - name: "imo"
+    variants: ["imo"]

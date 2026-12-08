@@ -1,0 +1,53 @@
+id: fake-job
+lang: en
+status: draft
+title: "“Easy money”: likes for cash"
+summary: "You are offered a job liking products (pressing “like”) or watching videos. At first they pay a little. Then they ask you to put in your own money, and it disappears."
+story: [
+  "A “recruiter” from a well-known shop writes to you in a messenger app.",
+  "He offers to pay you for liking products.",
+  "For the first tasks they really do pay a little.",
+  "Then they ask for an “advance”, a “product buyout” or a “registration fee”.",
+  "The money gets “frozen”. They demand more and never give it back."
+]
+red_flags:
+  - { id: easy-money, text: "Big money for simple actions", why: "Nobody pays that much for simple work, so this is bait." }
+  - { id: pay-to-work, text: "You have to pay to start working", why: "A real employer doesn't charge you for work or for registration." }
+  - { id: frozen-account, text: "“Your account is frozen, pay to unfreeze it”", why: "This means your money is already with the scammers." }
+  - { id: foreign-number, text: "A “local company” writes from a foreign number", why: "A mismatch like this is a reason to check the company." }
+what_to_do: [
+  "Don't pay for work, registration or training.",
+  "Look for work through trusted websites and people you know.",
+  "Don't send money “for tasks”.",
+  "If you sent money, report it to the police: {fact:police-102} or {fact:police-online-qamqor}."
+]
+bait:
+  - { title: "A side job for you", body: "Work from home a couple of hours a day. See the terms." }
+  - { title: "New message", body: "A manager from the Bazarlyq store is offering you a side job." }
+  - { title: "Job near you", body: "Flexible hours, suits retirees and students." }
+scene: {
+  sender: "Bazarlyq recruiter",
+  opening: [
+    "Hello! We are looking for people for a simple side job.",
+    "You just like products. We pay for every task."
+  ]
+}
+examples: [
+  "Hello! The Bazarlyq store is hiring. Like products and earn up to {amount} a day.",
+  "Easy work: watch videos and like them. You get paid straight to your card.",
+  "For the next task you need to make an advance payment of {amount}. We will return it with interest.",
+  "Your account is frozen because of a mistake in a task. To unfreeze it, pay {amount}.",
+  "To start working, pay the registration fee.",
+  "Go to the business assistant in our work chat. They give out better-paid tasks there.",
+  "Buy the product on our website, and we will refund the money plus a bonus: {link}",
+  "Earn from {amount} in a couple of hours. Message me, I'll explain everything.",
+  "To unlock the expensive tasks, buy a film package on the website. Your income grows with every task."
+]
+
+lesson_example:
+  text: "Hello! Easy side job: you like posts and get {amount} a day. To start, pay an insurance deposit. If the account gets frozen, pay to unfreeze it and you’ll get everything back. We are a local company, we just write from a foreign number."
+  marks:
+    - { flag: easy-money, quote: "you like posts and get {amount} a day" }
+    - { flag: pay-to-work, quote: "To start, pay an insurance deposit" }
+    - { flag: frozen-account, quote: "pay to unfreeze it" }
+    - { flag: foreign-number, quote: "write from a foreign number" }

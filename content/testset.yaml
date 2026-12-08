@@ -1,0 +1,725 @@
+# ОТЛОЖЕННЫЙ ТЕСТОВЫЙ НАБОР (PITFALLS C24). НЕ ИНДЕКСИРОВАТЬ. Не показывать модели при генерации.
+# scam  — пересказ реального опубликованного случая или предупреждения (source_url).
+#         Реальные бренды заменены вымышленными, реальные номера, ссылки и имена убраны.
+# legit — написаны отдельно от legit_examples.yaml; много «трудных» случаев
+#         (срочные, с кодами, «карта заблокирована», «выиграли сертификат»), где обмана нет.
+# Слоты: {amount} {code} {date} {time} {order_id} {link} {phone}.
+# Перед прогоном оценки харнесс подставляет синтетические значения (см. README).
+version: 1
+items:
+  # ---------- bank-security-call ----------
+  - id: ts-scam-001
+    label: scam
+    scheme_id: bank-security-call
+    text: "Здравствуйте, служба безопасности Ақбидай Банка. Ваши накопления пытаются похитить. Чтобы их уберечь, нужно срочно передать деньги под нашу защиту, я подскажу как."
+    source_url: "https://polisia.kz/ru/v-karagande-zaderzhany-moshenniki-vymanivshie-u-pensionerki-22-milliona-tenge/"
+  - id: ts-scam-002
+    label: scam
+    scheme_id: bank-security-call
+    text: "Ваши депозиты в Таңшолпан Банке взломаны. Снимите деньги и переведите их на безопасный счёт за рубежом. Если кассир спросит, скажите, что это благодарность врачу."
+    source_url: "https://polisia.kz/ru/politsejskie-spasli-pensionerov-ot-moshennikov-v-kostanae/"
+  - id: ts-scam-003
+    label: scam
+    scheme_id: bank-security-call
+    text: "Таңшолпан Банк, служба безопасности. По коду, который вы назвали энергокомпании, на вас могут оформить кредит. Чтобы закрыть доступ, возьмите зеркальный кредит в отделении."
+    source_url: "https://polisia.kz/ru/dvojnaya-shema-obmana-pensionerka-edva-ne-otdala-moshennikam-1-mln-tenge-v-kostanae/"
+  - id: ts-scam-004
+    label: scam
+    scheme_id: bank-security-call
+    text: "Добрый день, банк проводит плановую проверку данных клиента. Сейчас вам придёт SMS, назовите, пожалуйста, цифры из него."
+    source_url: "https://finratings.kz/news/10774-ia-ee-doch-politseiskie-v-zhetysu-spasli-pensionerku-ot-moshennikov/"
+  - id: ts-scam-005
+    label: scam
+    scheme_id: bank-security-call
+    text: "Кто-то пытается взломать ваши счета. Оформите кредит раньше мошенников и переведите деньги на безопасный счёт. Я останусь на линии и всё подскажу."
+    source_url: "https://polisia.kz/ru/petropavlovets-poteryal-5-mln-tenge-poveriv-zvonku-iz-banka/"
+  - id: ts-scam-006
+    label: scam
+    scheme_id: bank-security-call
+    text: "Соединяю вас со службой безопасности. В отделение не звоните — там сидят их сообщники, и ваши деньги пропадут."
+    source_url: "https://www.bcc.kz/personal/other/bcc-safety-info"
+  - id: ts-scam-007
+    label: scam
+    scheme_id: bank-security-call
+    text: "По вашему счёту прошла подозрительная операция. Чтобы её остановить, продиктуйте код из сообщения."
+    source_url: "https://www.zakon.kz/obshestvo/6484583-zvonki-ot-banka-i-politsii-pochemu-moshenniki-vybirayut-pozhilykh-lyudey.html"
+  # ---------- utility-meter (домофон, первый звонок) ----------
+  - id: ts-scam-008
+    label: scam
+    scheme_id: utility-meter
+    text: "Здравствуйте, служба домофона. Подключаем вам новый домофон, для регистрации назовите код из SMS."
+    source_url: "https://www.zakon.kz/obshestvo/6510557-kazakhstanku-ubedili-srochno-snyat-dengi-so-schetov-dlya-poimki-prestupnikov-chem-vse-zakonchilos.html"
+  # ---------- police-safe-account ----------
+  - id: ts-scam-009
+    label: scam
+    scheme_id: police-safe-account
+    text: "Финмониторинг: по коду от домофона преступники получили ваши данные. Срочно снимите деньги со всех счетов, это нужно для их поимки. Ждите дальнейших указаний."
+    source_url: "https://www.zakon.kz/obshestvo/6510557-kazakhstanku-ubedili-srochno-snyat-dengi-so-schetov-dlya-poimki-prestupnikov-chem-vse-zakonchilos.html"
+  - id: ts-scam-010
+    label: scam
+    scheme_id: police-safe-account
+    text: "Вы подозреваетесь в помощи дропперам. Чтобы избежать уголовного дела, снимите деньги, купите доллары и отправьте за границу. Никому не рассказывайте и не выключайте телефон."
+    source_url: "https://finratings.kz/news/11719-srochno-perevedite-10-tysiach-dollarov-kak-moshenniki-zapugali-pensionerku-v-pavlodare/"
+  - id: ts-scam-011
+    label: scam
+    scheme_id: police-safe-account
+    text: "Говорит следователь. С вашего счёта пытаются украсть деньги. Сейчас перезвоню по видео, вы увидите мою форму и удостоверение."
+    source_url: "https://finratings.kz/news/677-v-kazakhstane-moshennik-v-forme-sledovatelia-obmanul-pensionerku-na-9-millionov-tenge/"
+  - id: ts-scam-012
+    label: scam
+    scheme_id: police-safe-account
+    text: "Ваши счета атакуют хакеры. Снимите деньги с депозита и наличные из дома и передайте уполномоченному сотруднику банка, он к вам подъедет."
+    source_url: "https://polisia.kz/ru/politsejskie-presekli-popytku-moshennichestva-na-13-mln-tenge-v-astane/"
+  - id: ts-scam-013
+    label: scam
+    scheme_id: police-safe-account
+    text: "Сотрудник спецслужбы. По вашим счетам идёт расследование. Для проверки переведите средства на безопасный счёт, документ с печатью сейчас пришлю."
+    source_url: "https://www.nur.kz/society/2265003-v-knb-obratilis-k-kazahstancam-s-preduprezhdeniem/"
+  - id: ts-scam-014
+    label: scam
+    scheme_id: police-safe-account
+    text: "Служба безопасности Азамат Терезесі: ваш счёт атакуют. Снимите сбережения, деньги заберёт такси и отвезёт на безопасный счёт."
+    source_url: "https://www.zakon.kz/obshestvo/6488244-soobshchenie-ot-1414-stoilo-kazakhstanke-zhilya-i-millionov-sberezheniy.html"
+  - id: ts-scam-015
+    label: scam
+    scheme_id: police-safe-account
+    text: "Вам срочно нужно переоформить документы. Переведите деньги, за вами приедет машина до банка. С водителем и родными об этом не говорите."
+    source_url: "https://finratings.kz/news/12042-ne-razgovarivaite-s-voditelem-pensionerku-razveli-na-1-3-mln-tenge-ot-imeni-natsbanka/"
+  - id: ts-scam-016
+    label: scam
+    scheme_id: police-safe-account
+    text: "Здравствуйте, отдел кадров института, где вы работали. Ваша фамилия в списке подозреваемых в незаконных операциях. Деньги нужно сдать государству на хранение."
+    source_url: "https://finratings.kz/news/9142-almatinskaia-pensionerka-chut-ne-lishilas-35-mln-tenge-posle-odnogo-zvonka/"
+  - id: ts-scam-017
+    label: scam
+    scheme_id: police-safe-account
+    text: "Идёт спецоперация, по вам открыто досудебное производство. Об этом разговоре никому ни слова. Оформите сберегательный кредит, мы всё проконтролируем."
+    source_url: "https://kapital.kz/finance/125278/kak-kreditnyye-moshenniki-sovershenstvuyut-sposoby-obmana.html"
+  # ---------- remote-access-app ----------
+  - id: ts-scam-018
+    label: scam
+    scheme_id: remote-access-app
+    text: "Служба безопасности Ақбидай Банка: ваши счета в опасности. Установите программу удалённой поддержки, и мы всё проверим за вас."
+    source_url: "https://finratings.kz/news/6968-skachal-anydesk-poterial-vse-40-kazakhstantsev-stali-zhertvami-afery/"
+  - id: ts-scam-019
+    label: scam
+    scheme_id: remote-access-app
+    text: "На вас прямо сейчас оформляют кредит. Чтобы защитить деньги, поставьте приложение для отмены операции. Файл пришлю в мессенджер."
+    source_url: "https://www.gov.kz/memleket/entities/qriim/press/news/details/1168211?lang=ru"
+  - id: ts-scam-020
+    label: scam
+    scheme_id: remote-access-app
+    text: "Желкен Мобайл: срок вашего договора на связь истёк. Обновите данные по ссылке, иначе услуги отключат: {link}"
+    source_url: "https://www.gov.kz/org/qriim/press/news/details/1149158?lang=ru"
+  - id: ts-scam-021
+    label: scam
+    scheme_id: remote-access-app
+    text: "Это сотрудник связи. Договор на домашний телефон и интернет пора продлить. Заодно оформим вам льготную карту пенсионера, нужны ваши данные."
+    source_url: "https://www.zakon.kz/obshestvo/6506565-zvonok-v-WhatsApp-stoil-kazakhstanke-18-mln-tenge.html"
+  - id: ts-scam-022
+    label: scam
+    scheme_id: remote-access-app
+    text: "Чтобы помочь с заявкой, включите показ экрана. Я только проверю устройство и исправлю техническую ошибку."
+    source_url: "https://www.nur.kz/nurfin/personal/2281971-kod-ne-nuzhen-moshenniki-pridumali-novyy-sposob-pohishchat-dengi-kazahstancev/"
+  - id: ts-scam-023
+    label: scam
+    scheme_id: remote-access-app
+    text: "Вам прислали фото с праздника! Откройте файл, чтобы посмотреть: {link}"
+    source_url: "https://polisia.kz/ru/mvd-predupredilo-o-sheme-udalennogo-dostupa-k-smartfonam-cherez-vredonosnye-prilozheniya/"
+  # ---------- sim-expiry ----------
+  - id: ts-scam-024
+    label: scam
+    scheme_id: sim-expiry
+    text: "Срок действия вашего номера заканчивается. Если не продлить сегодня, номер ликвидируют без восстановления. Продиктуйте код из SMS."
+    source_url: "https://polisia.kz/ru/srok-dejstviya-sim-karty-zakanchivaetsya-o-novom-sposobe-moshennichestva-rasskazali-pavlodarskie-politsejskie/"
+  - id: ts-scam-025
+    label: scam
+    scheme_id: sim-expiry
+    text: "Здравствуйте, сотовый оператор. Ваш номер скоро истечёт, давайте его продлим. Назовите код из SMS или из приложения."
+    source_url: "https://www.nur.kz/incident/crime/2111727-pensionerka-iz-aktobe-zaplatila-2-mln-tenge-za-prodlenie-sroka-deystviya-sim-karty/"
+  - id: ts-scam-026
+    label: scam
+    scheme_id: sim-expiry
+    text: "Для продления SIM-карты пришлите фото удостоверения и пройдите видеопроверку. Потом продиктуете код."
+    source_url: "https://polisia.kz/ru/pensioner-iz-akmolinskoj-oblasti-perevel-moshennikam-pochti-2-mln-tenge/"
+  - id: ts-scam-027
+    label: scam
+    scheme_id: sim-expiry
+    text: "Ваша SIM-карта скоро истечёт. Будете ей дальше пользоваться? Тогда скажите цифры из SMS, и мы её продлим."
+    source_url: "https://www.zakon.kz/obshestvo/6523720-prodiktuyte-kod-iz-SMS-obychnyy-zvonok-lishil-kazakhstanskuyu-semyu-17-mln-tenge.html"
+  - id: ts-scam-028
+    label: scam
+    scheme_id: sim-expiry
+    text: "Оператор связи, короткий опрос о качестве связи. Каким банком вы пользуетесь? Сейчас придёт SMS, это мы продлеваем ваш номер."
+    source_url: "https://www.nur.kz/nurfin/personal/2171269-kak-posle-predlozheniya-prodlit-srok-deystviya-sim-karty-obvorovyvayut-kazahstancev/"
+  - id: ts-scam-029
+    label: scam
+    scheme_id: sim-expiry
+    text: "Чтобы продлить номер, сообщите код из сообщения. После этого с вами свяжется сотрудник госпортала по вашим данным."
+    source_url: "https://www.zakon.kz/obshestvo/6526598-prosyat-soobshchit-kod-iz-SMS-kazakhstantsev-predupredili-o-mnogokhodovoy-skheme-moshennikov.html"
+  # ---------- clinic-code ----------
+  - id: ts-scam-030
+    label: scam
+    scheme_id: clinic-code
+    text: "Приглашаем вас на скрининг и флюорографию. Запишем в электронную очередь, для этого назовите код из SMS."
+    source_url: "https://informburo.kz/novosti/priglasali-na-skrining-i-fliuorografiiu-mosenniki-obmanuli-okolo-40-zitelei-sko"
+  - id: ts-scam-031
+    label: scam
+    scheme_id: clinic-code
+    text: "Звоню из поликлиники насчёт вашей записи на приём. Назовите код подтверждения и не кладите трубку, с вами поговорит специалист."
+    source_url: "https://www.zakon.kz/sobytiia/6524559-76letnyaya-kazakhstanka-edva-ne-poteryala-20-mln-posle-zvonka-iz-polikliniki.html"
+  - id: ts-scam-032
+    label: scam
+    scheme_id: clinic-code
+    text: "Это врач. Вам положено бесплатное обследование по талону. Чтобы подтвердить талон, скажите код, который пришёл от госпортала."
+    source_url: "https://finratings.kz/news/5803-my-iz-polikliniki-novaia-ulovka-aferistov-v-kazakhstane/"
+  - id: ts-scam-033
+    label: scam
+    scheme_id: clinic-code
+    text: "Поддержка Азамат Терезесі: зафиксирована попытка выгрузить ваши персональные данные. Никому не отвечайте и ждите звонка нашего специалиста."
+    source_url: "https://digitalbusiness.kz/2026-01-30/kazahstanets-rasskazal-o-novom-vide-moshennichestva-napravlennom-na-pensionerov/"
+  # ---------- fake-medicine ----------
+  - id: ts-scam-034
+    label: scam
+    scheme_id: fake-medicine
+    text: "Вы недавно покупали лекарство от давления? Поставщика разоблачили, всем покупателям положена большая компенсация. Чтобы её получить, оплатите страховой взнос."
+    source_url: "https://www.caravan.kz/news/v-aktobe-moshenniki-vymanili-u-pensionerki-355-tysyach-tenge-978475/"
+  - id: ts-scam-035
+    label: scam
+    scheme_id: fake-medicine
+    text: "Вы участник судебного дела против компании, где покупали лекарства. Вам положена компенсация. Подтвердите личные данные и сделайте перевод для оформления."
+    source_url: "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/17784"
+  - id: ts-scam-036
+    label: scam
+    scheme_id: fake-medicine
+    text: "Средство от известных врачей и иностранных специалистов! Одна упаковка дешёвая, но выгоднее взять полный курс со скидкой и доставкой."
+    source_url: "https://www.gov.kz/memleket/entities/mti-kzpp/press/region-news/details/27844?lang=ru"
+  - id: ts-scam-037
+    label: scam
+    scheme_id: fake-medicine
+    text: "Институт здоровья: для людей старшего возраста льготная цена на курс восточных средств. Оформим рассрочку, предложение только сегодня."
+    source_url: "https://finratings.kz/news/9850-obman-na-tovarakh-dlia-zdorovia-chto-prodaiut-pozhilym-i-kak-proverit-preparat/"
+  # ---------- relative-in-trouble ----------
+  - id: ts-scam-038
+    label: scam
+    scheme_id: relative-in-trouble
+    text: "Папа, это я. Попала в аварию, все живы, но нужно срочно заплатить, чтобы решить вопрос. Сейчас к тебе приедет человек за деньгами."
+    source_url: "https://www.nur.kz/incident/crime/2169718-posle-zvonka-docheri-stolichnyy-pensioner-poteryal-700-tysyach-tenge/"
+  - id: ts-scam-039
+    label: scam
+    scheme_id: relative-in-trouble
+    text: "Мама, помоги! У меня проблема, нужно срочно передать деньги адвокату. Не клади трубку, я всё объясню."
+    source_url: "https://www.nur.kz/incident/crime/2213259-akmolinka-otdala-9-mln-tenge-neizvestnomu-posle-zvonka/"
+  - id: ts-scam-040
+    label: scam
+    scheme_id: relative-in-trouble
+    text: "Тётя, привет, это я. Срочно нужно {amount}, переведи, пожалуйста, потом верну."
+    source_url: "https://polisia.kz/ru/vzlomali-whatsapp-i-poprosili-den-gi-politsiya-rassleduet-dva-sluchaya-obmana/"
+  - id: ts-scam-041
+    label: scam
+    scheme_id: relative-in-trouble
+    text: "Мама, только никому не говори. К тебе подъедет курьер, отдай ему деньги, я потом всё верну."
+    source_url: "https://bes.media/news/ya-popala-v-dtp-otprav-dengi-stariy-sposob-obmana-s-novimi-tehnologiyami-7ce4f4/"
+  - id: ts-scam-042
+    label: scam
+    scheme_id: relative-in-trouble
+    text: "Пап, звоню по видео, связь плохая. Выручи деньгами, очень надо прямо сейчас, моя карта не работает."
+    source_url: "https://finratings.kz/news/6589-zvonil-syn-a-okazalsia-ii-kazakhstantsev-atakuiut-dipfeiki/"
+  - id: ts-scam-043
+    label: scam
+    scheme_id: relative-in-trouble
+    text: "Мама, я попал в беду. Долго говорить не могу, переведи деньги на этот номер: {phone}"
+    source_url: "https://www.zakon.kz/obshestvo/6527885-mama-ya-popal-v-bedu-mvd-predupredilo-kazakhstantsev-o-novom-vide-moshennichestva-s-ii.html"
+  # ---------- messenger-takeover ----------
+  - id: ts-scam-044
+    label: scam
+    scheme_id: messenger-takeover
+    text: "Слушай, я при входе ошибся и указал твой номер. Тебе сейчас придёт код, перешли его мне, пожалуйста."
+    source_url: "https://www.nur.kz/nurfin/personal/2209161-kak-obmanyvayut-kazahstancev-vzlamyvaya-akkaunty-v-whatsapp/"
+  - id: ts-scam-045
+    label: scam
+    scheme_id: messenger-takeover
+    text: "Привет! Пойдём в кафе в выходные? Я бронирую столик, тебе придёт код для подтверждения — скинь мне."
+    source_url: "https://www.nur.kz/nurfin/personal/2209161-kak-obmanyvayut-kazahstancev-vzlamyvaya-akkaunty-v-whatsapp/"
+  - id: ts-scam-046
+    label: scam
+    scheme_id: messenger-takeover
+    text: "Уведомление мессенджера: чтобы открыть контент, подтвердите номер телефона и введите код: {link}"
+    source_url: "https://www.zakon.kz/sovety/6504332-o-novoy-ugroze-v-WhatsApp-preduprezhdayut-kazakhstantsev.html"
+  - id: ts-scam-047
+    label: scam
+    scheme_id: messenger-takeover
+    text: "Поддержка мессенджера: получен запрос на удаление вашего аккаунта. Если это не вы, нажмите кнопку в течение суток: {link}"
+    source_url: "https://tengrinews.kz/kazakhstan_news/generalnaya-prokuratura-kazahstana-predupredila-polzovateley-601083/"
+  - id: ts-scam-048
+    label: scam
+    scheme_id: messenger-takeover
+    text: "Проголосуй, пожалуйста, за Сашу! Наша девочка участвует в конкурсе: {link}"
+    source_url: "https://www.nur.kz/incident/crime/2444958-kazahstancev-predupredili-o-massovyh-vzlomah-telegram-i-whatsapp/"
+  - id: ts-scam-049
+    label: scam
+    scheme_id: messenger-takeover
+    text: "Привет, займи {amount}, вечером верну. Мой счёт заблокировали, переведи вот сюда: {phone}"
+    source_url: "https://gurk.kz/news/policziya-preduprezhdaet-o-novoj-sheme-moshennichestva-s-golosovaniem-v-messendzherah"
+  - id: ts-scam-050
+    label: scam
+    scheme_id: messenger-takeover
+    text: "Поддержи мою племянницу в конкурсе, ей совсем немного не хватает до первого места: {link}"
+    source_url: "https://rus.azattyq-ruhy.kz/society/107506-progolosuite-za-plemiannitsu-ili-kak-rabotaiut-onlain-moshenniki/amp"
+  - id: ts-scam-051
+    label: scam
+    scheme_id: messenger-takeover
+    text: "Это ты на фото? Глянь: {link}"
+    source_url: "https://www.nur.kz/incident/crime/2444958-kazahstancev-predupredili-o-massovyh-vzlomah-telegram-i-whatsapp/"
+  # ---------- gov-payment ----------
+  - id: ts-scam-052
+    label: scam
+    scheme_id: gov-payment
+    text: "Проверьте свой ИИН: пострадавшим от паводка положена компенсация от государства до {amount}. Деньги приходят в тот же день: {link}"
+    source_url: "https://informburo.kz/novosti/polucite-posobie-ot-gosudarstva-mosenniki-ispolzuyut-situaciyu-s-pavodkami-dlya-obmana-kazaxstancev"
+  - id: ts-scam-053
+    label: scam
+    scheme_id: gov-payment
+    text: "Новое пособие могут получить все взрослые граждане. Выберите свой возраст и ответьте на несколько вопросов: {link}"
+    source_url: "https://www.zakon.kz/obshestvo/6468673-novoe-posobie-poluchat-kazakhstantsy-ot-25-do-65-let--kommentariy-mintruda.html"
+  - id: ts-scam-054
+    label: scam
+    scheme_id: gov-payment
+    text: "Новая адресная помощь {amount} всем, кто родился в указанные годы. Оформление по ссылке: {link}"
+    source_url: "https://24.kz/ru/news/social/723386-informatsiya-o-vyplatakh-v-70-tysyach-tenge-fejk"
+  - id: ts-scam-055
+    label: scam
+    scheme_id: gov-payment
+    text: "Я сотрудник центра госуслуг. Чтобы оформить вам услугу, продиктуйте код, который сейчас пришёл в SMS."
+    source_url: "https://rus.azattyq-ruhy.kz/news/95258-kazakhstantsam-rasskazali-v-kakikh-sluchaiakh-sms-ot-1414-ne-stoit-nikomu-peresylat"
+  - id: ts-scam-056
+    label: scam
+    scheme_id: gov-payment
+    text: "Министерство сообщает: ваши данные утекли, на вас могут оформить кредит. Для защиты назовите код и данные карты."
+    source_url: "https://www.zakon.kz/obshestvo/6524297-moshenniki-stanovyatsya-pravdopodobnee-vazhnoe-preduprezhdenie-sdelali-kazakhstantsam.html"
+  - id: ts-scam-057
+    label: scam
+    scheme_id: gov-payment
+    text: "Помогу оформить и продлить соцвыплату без очередей и отказов. Услуга платная, понадобятся данные удостоверения и карты."
+    source_url: "https://www.zakon.kz/obshestvo/6531780-v-mintruda-kazakhstana-sdelali-vazhnoe-zayavlenie-po-sotsvyplatam.html"
+  # ---------- pension-recalc ----------
+  - id: ts-scam-058
+    label: scam
+    scheme_id: pension-recalc
+    text: "Здравствуйте, Ұлағат зейнет қоры. У вас нашли несколько лет неучтённого стажа, пенсию можно пересчитать. Забронируем очередь в отделении, назовите код."
+    source_url: "https://www.gov.kz/memleket/entities/abay/press/news/details/1231798?lang=ru"
+  - id: ts-scam-059
+    label: scam
+    scheme_id: pension-recalc
+    text: "Вам по закону положена надбавка к пенсии через перерасчёт. Подтвердите данные: полный номер карты и код из SMS."
+    source_url: "https://www.nur.kz/nurfin/personal/2168650-nadbavku-k-pensii-predlagayut-pensioneram-v-kazahstane/"
+  - id: ts-scam-060
+    label: scam
+    scheme_id: pension-recalc
+    text: "За вас работодатель не перечислял пенсионные взносы. Чтобы это исправить, срочно подтвердите данные, иначе потеряете часть пенсии."
+    source_url: "https://inbusiness.kz/ru/last/za-vas-ne-platyat-pensionnye-novaya-shema-obmana-vkladchikov-enpf"
+  - id: ts-scam-061
+    label: scam
+    scheme_id: pension-recalc
+    text: "Поможем снять пенсионные накопления сверх порога достаточности. Процент маленький, оформление за один день."
+    source_url: "https://tengrinews.kz/kazakhstan_news/vyi-mojete-lishitsya-nakopleniy-pensionnyiy-fond-predupredil-557475/"
+  - id: ts-scam-062
+    label: scam
+    scheme_id: pension-recalc
+    text: "Пенсионерам с небольшой пенсией положена разовая выплата {amount}. Приходите в центр госуслуг и заполните специальную форму."
+    source_url: "https://tengrinews.kz/kazakhstan_news/razovaya-vyiplata-50-tyisyach-tenge-pensionerov-predupredili-523940/"
+  - id: ts-scam-063
+    label: scam
+    scheme_id: pension-recalc
+    text: "Ұлағат зейнет қоры: вам положена выплата. Оплатите разблокировку и пришлите фото удостоверения, чтобы ускорить."
+    source_url: "https://24.kz/ru/news/economyc/801960-vam-polozhena-vyplata-enpf-predupredil-kazakhstantsev-ob-ulovkakh-moshennikov"
+  # ---------- classifieds-fake-buyer ----------
+  - id: ts-scam-064
+    label: scam
+    scheme_id: classifieds-fake-buyer
+    text: "Я сейчас не в городе. Внесу задаток через функцию «Внести предоплату», чтобы машину никому не отдали. Вот скрин из службы заботы сайта и ссылка: {link}"
+    source_url: "https://www.nur.kz/nurfin/personal/2195394-kak-mogut-ukrast-dengi-u-prodayushchih-avtomobili-kazahstancev/"
+  - id: ts-scam-065
+    label: scam
+    scheme_id: classifieds-fake-buyer
+    text: "Беру диван, торговаться не буду. Я в другом городе, оплачу и оформлю доставку через Тұйғын Пошта. Заполните данные: {link}"
+    source_url: "https://bes.media/news/pokupayut-ne-vidya-tovar-kak-moshenniki-zarabativayut-na-lozhnoy-dostavke/"
+  - id: ts-scam-066
+    label: scam
+    scheme_id: classifieds-fake-buyer
+    text: "Оплатил товар и доставку онлайн. Чтобы получить перевод, введите на странице данные карты и код из SMS: {link}"
+    source_url: "https://www.nur.kz/nurfin/personal/2242914-kak-pokupateli-moshenniki-kradut-dengi-s-kart-kazahstancev/"
+  - id: ts-scam-067
+    label: scam
+    scheme_id: classifieds-fake-buyer
+    text: "Всё устраивает, задаток переведу. Только снимите объявление, оплату проведём через портал."
+    source_url: "https://finratings.kz/news/6185-kolesa-kz-predupredili-o-novoi-moshennicheskoi-skheme/"
+  # ---------- fake-seller-prepayment ----------
+  - id: ts-scam-068
+    label: scam
+    scheme_id: fake-seller-prepayment
+    text: "Машину можете посмотреть у хозяина, а деньги переведите на карту моего родственника — так быстрее оформим."
+    source_url: "https://www.nur.kz/nurfin/personal/2414343-kak-moshenniki-zastavlyayut-kazahstancev-platit-neznakomcam/"
+  - id: ts-scam-069
+    label: scam
+    scheme_id: fake-seller-prepayment
+    text: "Квартира свободна, цена ниже рынка. Показать смогу только вечером, я на работе. Чтобы не ушла, внесите бронь."
+    source_url: "https://finratings.kz/news/16042-kazakhstantsy-zhaluiutsia-na-feikovye-kvartiry-na-krisha-kz-kak-ne-poteriat-dengi/"
+  - id: ts-scam-070
+    label: scam
+    scheme_id: fake-seller-prepayment
+    text: "Сдаю квартиру надолго. Переведите предоплату за бронь, ключи передам при встрече."
+    source_url: "https://www.nur.kz/incident/crime/2297088-kazahstancy-hoteli-snyat-kvartiru-v-astane-i-lishilis-deneg/"
+  - id: ts-scam-071
+    label: scam
+    scheme_id: fake-seller-prepayment
+    text: "Срочно продаю, последняя цена, через час заберут. Покупателей много, поэтому только по предоплате."
+    source_url: "https://www.nur.kz/incident/crime/2333577-kazahstancev-predupredili-o-novom-sposobe-moshennichestva-na-marketpleysah/"
+  - id: ts-scam-072
+    label: scam
+    scheme_id: fake-seller-prepayment
+    text: "Товар уже готов, курьер скоро приедет. Чтобы доставка состоялась, переведите деньги сейчас. Вот видео курьера."
+    source_url: "https://www.nur.kz/society/2407553-tovar-uzhe-gotov-policiya-predupredila-o-novoy-sheme-moshennikov/"
+  - id: ts-scam-073
+    label: scam
+    scheme_id: fake-seller-prepayment
+    text: "Машина уже на таможне, скидка большая. Если не переведёте оплату сегодня, будут проблемы. Из полиции лучше уйдите, они только мешают."
+    source_url: "https://www.zakon.kz/proisshestviia/6533352-pensioner-iz-kostanaya-poveril-obyavleniyu-v-TikTok-i-edva-ne-lishilsya-19-mln-tenge.html"
+  - id: ts-scam-074
+    label: scam
+    scheme_id: fake-seller-prepayment
+    text: "Зимние шины, спрос большой, количество ограничено. Внесите задаток за бронь, иначе не достанется."
+    source_url: "https://informburo.kz/novosti/mosenniki-predlagaiut-kazaxstancam-zabronirovat-zimnie-siny-po-nizkim-cenam"
+  - id: ts-scam-075
+    label: scam
+    scheme_id: fake-seller-prepayment
+    text: "Копчёное мясо дешевле, чем на рынке, работаем только по предоплате. Привезём на следующий день."
+    source_url: "https://finratings.kz/news/15078-kazakhstantsy-khoteli-kupit-miaso-deshevle-no-ostalis-bez-deneg/"
+  # ---------- parcel-delivery-fee ----------
+  - id: ts-scam-076
+    label: scam
+    scheme_id: parcel-delivery-fee
+    text: "Тұйғын Пошта: на ваше имя оформлена посылка. Для доставки уточните адрес по ссылке: {link}"
+    source_url: "https://newtimes.kz/obshchestvo/225922-utochnite-adres-dostavki-kazakhstantsam-rassylaiut-opasnye-sms-ot-kazpochty"
+  - id: ts-scam-077
+    label: scam
+    scheme_id: parcel-delivery-fee
+    text: "Посылка прибыла на склад, но не может быть доставлена из-за неверного адреса. Подтвердите адрес, иначе её вернут через сутки: {link}"
+    source_url: "https://www.zakon.kz/obshestvo/6479122-pereydite-po-ssylke-chtoby-poluchit-posylku-kazakhstantsam-raskryli-kto-im-otpravlyaet-eto-SMS.html"
+  - id: ts-scam-078
+    label: scam
+    scheme_id: parcel-delivery-fee
+    text: "Курьер не смог передать вам посылку. Оформите повторную доставку и оплатите небольшую сумму: {link}"
+    source_url: "https://www.zakon.kz/obshestvo/6512356-mogut-zatronut-kazhdogo-mvd-rasprostranilo-vazhnoe-preduprezhdenie-dlya-kazakhstantsev.html"
+  - id: ts-scam-079
+    label: scam
+    scheme_id: parcel-delivery-fee
+    text: "Я курьер маркетплейса Базарлық, на вас оформлена доставка. Не заказывали? Тогда назовите код для отмены, иначе товар уйдёт на платное хранение со штрафом."
+    source_url: "https://www.gov.kz/memleket/entities/prokuror/documents/details/1037852?lang=ru"
+  - id: ts-scam-080
+    label: scam
+    scheme_id: parcel-delivery-fee
+    text: "Тұйғын Пошта: для вас письмо. Сейчас позвоним в мессенджер, чтобы уточнить адрес и подтвердить доставку кодом из SMS."
+    source_url: "https://www.zakon.kz/obshestvo/6521511-o-nebezobidnykh-zvonkakh-iz-pochtovykh-sluzhb-predupredili-kazakhstantsev.html"
+  # ---------- prize-lottery ----------
+  - id: ts-scam-081
+    label: scam
+    scheme_id: prize-lottery
+    text: "Вы выиграли телефон в розыгрыше у блогера! Чтобы забрать приз, оплатите комиссию и взнос участника. Деньги вернём вместе с призом."
+    source_url: "https://polisia.kz/ru/295352-2/"
+  - id: ts-scam-082
+    label: scam
+    scheme_id: prize-lottery
+    text: "Вы были нашим клиентом и стали победителем розыгрыша — вам достаётся смартфон. Осталось оплатить доставку {amount}."
+    source_url: "https://www.zakon.kz/obshestvo/6529444-kazakhstanets-ukral-klientskuyu-bazu-kompanii-i-daril-iPhone-za-55-tysyach-tenge.html"
+  - id: ts-scam-083
+    label: scam
+    scheme_id: prize-lottery
+    text: "Поздравляем! Вы выиграли автомобиль! Чтобы его получить, переведите налог — один процент от стоимости — на карту организатора."
+    source_url: "https://bes.media/news/vi-viigrali-avtomobil-zaplatite-komissiyu-kogda-lotereya-na-samom-dele-razvod-moshennikov/"
+  - id: ts-scam-084
+    label: scam
+    scheme_id: prize-lottery
+    text: "Магазин Базарлық поздравляет: вы выиграли квартиру! Для оформления выигрыша нужно оплатить налог."
+    source_url: "https://www.lada.kz/kazakhstan-news/135981-v-astane-likvidirovali-call-tsentr-moshennikov-obeshchavshikh-krupnye-vyigryshi.html"
+  - id: ts-scam-085
+    label: scam
+    scheme_id: prize-lottery
+    text: "На вашу карту начислен бонус! Подтвердите получение и введите данные карты: {link}"
+    source_url: "https://finratings.kz/news/9027-aktsii-prizy-i-keshbek-razbor-samykh-opasnykh-lovushek-dlia-kazakhstantsev/"
+  - id: ts-scam-086
+    label: scam
+    scheme_id: prize-lottery
+    text: "Ответьте на пару вопросов и получите подарок от Таңшолпан Банка. Регистрация по ссылке: {link}"
+    source_url: "https://finratings.kz/news/6037-kaspi-kz-ne-shlet-podarochnye-ssylki-vse-eto-feiki-ot-moshennikov/"
+  - id: ts-scam-087
+    label: scam
+    scheme_id: prize-lottery
+    text: "Вы купили у нас витамины и теперь участвуете в розыгрыше автомобиля. Чтобы получить машину, внесите взнос."
+    source_url: "https://tengrinews.kz/crime/prodavtsov-badov-zaderjali-v-astane-566781/"
+  # ---------- investment-pyramid ----------
+  - id: ts-scam-088
+    label: scam
+    scheme_id: investment-pyramid
+    text: "В личном кабинете у вас уже крупная прибыль. Чтобы вывести её, оплатите комиссию и налог, иначе счёт не активировать."
+    source_url: "https://www.zakon.kz/obshestvo/6507245-kazakhstanskaya-pensionerka-zarabotala-20-mln-dollarov-no-ikh-zamorozil-bank-londona.html"
+  - id: ts-scam-089
+    label: scam
+    scheme_id: investment-pyramid
+    text: "Хотите прибавку к пенсии? Наши финансовые эксперты помогут заработать на валюте. Нужно только оформить кредит и вложить деньги."
+    source_url: "https://finratings.kz/news/10594-pensioner-iz-kazakhstana-nabral-kreditov-radi-investitsii-no-chto-to-poshlo-ne-tak/"
+  - id: ts-scam-090
+    label: scam
+    scheme_id: investment-pyramid
+    text: "Я представляю иностранную финансовую организацию. Покупаем валюту дешевле, продаём дороже, а прибыль вы получаете в тенге."
+    source_url: "https://finratings.kz/news/3180-kazakhstanskii-pensioner-poterial-pochti-5-mln-tenge-poveriv-internet-moshenniku/"
+  - id: ts-scam-091
+    label: scam
+    scheme_id: investment-pyramid
+    text: "Помогаем пенсионерам зарабатывать! Сколько вы хотите получать в месяц? Для начала вложите небольшую сумму {amount}."
+    source_url: "https://finratings.kz/news/6317-falshivyi-kazavtoprom-lishil-zhitelnitsu-kostanaia-6-mln-tenge/"
+  - id: ts-scam-092
+    label: scam
+    scheme_id: investment-pyramid
+    text: "Народные инвестиции в национальную нефтегазовую компанию через ИИ-платформу. Высокие дивиденды гарантированы. Оставьте контакты: {link}"
+    source_url: "https://informburo.kz/novosti/dipfeiki-ilona-maska-i-pavla-durova-119-slucaev-mosennicestva-s-treidingom-zaregistrirovali-v-kazaxstane"
+  # ---------- fake-job ----------
+  - id: ts-scam-093
+    label: scam
+    scheme_id: fake-job
+    text: "Здравствуйте! Сеть магазинов электроники ищет людей ставить лайки товарам. Платим за каждое задание, до {amount} в день."
+    source_url: "https://www.nur.kz/nurfin/personal/2058418-dengi-za-layki-kak-moshenniki-mogut-obmanut-predlagaya-legkuyu-rabotu-v-kazahstane/"
+  - id: ts-scam-094
+    label: scam
+    scheme_id: fake-job
+    text: "Отличная работа! Теперь для заданий нужно самому покупать товары на сайте, деньги вернём с процентами."
+    source_url: "https://www.nur.kz/incident/crime/2060763-bolee-5-mln-tenge-lishilsya-akmolinets-naydya-podrabotku-v-internete/"
+  - id: ts-scam-095
+    label: scam
+    scheme_id: fake-job
+    text: "Удалённая работа с хорошей оплатой в крупной компании. Для оформления оплатите регистрационный взнос."
+    source_url: "https://informburo.kz/novosti/avtorami-obieiavlenii-o-rabote-v-internet-magazine-okazalis-mosenniki"
+  - id: ts-scam-096
+    label: scam
+    scheme_id: fake-job
+    text: "За просмотр и лайк видео платим сразу. Для доступа к заданиям купите фильмы на нашем сайте: {link}"
+    source_url: "https://finratings.kz/news/7354-aktiubinets-poterial-2-mln-tenge-pytaias-zarabotat-v-tiktok/"
+  - id: ts-scam-097
+    label: scam
+    scheme_id: fake-job
+    text: "Бот «Лёгкий доход»: от {amount} за пару часов! Переведите остаток на указанный счёт, чтобы активировать выплату."
+    source_url: "https://www.zakon.kz/sobytiia/6524160-vash-vyigrysh-2-mln-tenge-zamanchivoe-no-opasnoe-predlozhenie-prishlo-kazakhstanke-v-Telegram.html"
+  # ---------- utility-meter ----------
+  - id: ts-scam-098
+    label: scam
+    scheme_id: utility-meter
+    text: "Звоним из водоканала: вам нужно заменить счётчик. Сейчас придёт код от госпортала, продиктуйте его."
+    source_url: "https://www.zakon.kz/obshestvo/6473937-kazakhstantsev-predupredili-o-slozhnoy-skheme-moshennikov-s-zamenoy-schetchikov.html"
+  - id: ts-scam-099
+    label: scam
+    scheme_id: utility-meter
+    text: "Квартира у вас своя или съёмная? Меняем счётчики. Код мне не называйте, продиктуйте его роботу после сигнала."
+    source_url: "https://www.nur.kz/nurfin/personal/2236272-kak-voruyut-dengi-predlagaya-zamenit-schetchik-v-kazahstane/"
+  - id: ts-scam-100
+    label: scam
+    scheme_id: utility-meter
+    text: "Вам звонят из коммунальной службы. Нужно зарегистрировать ваш теплосчётчик, вы же оставляли заявку. Сообщите код из SMS."
+    source_url: "https://www.zakon.kz/obshestvo/6526094-moshenniki-pridumali-novuyu-legendu-kakie-slova-dolzhny-nastorozhit-kazakhstantsev.html"
+  - id: ts-scam-101
+    label: scam
+    scheme_id: utility-meter
+    text: "Срок поверки счётчика воды истёк! Срочно замените, иначе будут большие начисления и штраф. Звоните мастеру: {phone}"
+    source_url: "https://www.zakon.kz/obshestvo/6445462-o-novom-vide-moshennichestva-preduprezhdayut-kazakhstantsev.html"
+  - id: ts-scam-102
+    label: scam
+    scheme_id: utility-meter
+    text: "Мы из газовой службы, счётчик нужно срочно заменить. Мы направим вам код, продиктуйте его, чтобы подтвердить заявку."
+    source_url: "https://inbusiness.kz/ru/news/stavyat-na-schetchik-kak-moshenniki-dobralis-do-kommunalnoj-sfery"
+  # ---------- fake-charity ----------
+  - id: ts-scam-103
+    label: scam
+    scheme_id: fake-charity
+    text: "Мы семья, пострадавшая от паводка, остались без дома. Помогите, кто сколько может, номер карты: {phone}"
+    source_url: "https://www.zakon.kz/obshestvo/6431227-moshenniki-ozhivilis-na-fone-pavodkov-v-kazakhstane.html"
+  - id: ts-scam-104
+    label: scam
+    scheme_id: fake-charity
+    text: "Пишу от имени руководства страны: срочный сбор для пострадавших от паводка. Перевод по ссылке: {link}"
+    source_url: "https://bes.media/news/v-telegram-sozdali-falshivie-akkaunti-premer-ministra-dlya-sbora-deneg-94187c/"
+  - id: ts-scam-105
+    label: scam
+    scheme_id: fake-charity
+    text: "Собираем на строительство мечети в нашем районе. Переводите на личную карту организатора: {phone}"
+    source_url: "https://www.nur.kz/nurfin/personal/2185512-milostynyu-nachali-chashche-vyprashivat-moshenniki-u-kazahstancev/"
+  - id: ts-scam-106
+    label: scam
+    scheme_id: fake-charity
+    text: "Помогите нашей семье, нам срочно нужны деньги. Моя карта заблокирована, переведите на карту соседа. По видео не могу — камера сломана."
+    source_url: "https://finratings.kz/news/10514-pomogite-pokhoronit-blizkikh-moshenniki-zapustili-tsinichnuiu-skhemu/"
+
+  # ================= LEGIT (написаны отдельно от legit_examples.yaml) =================
+  - id: ts-legit-001
+    label: legit
+    text: "Никому не говорите этот код: {code}. Он нужен, чтобы подтвердить перевод {amount} в приложении Ақбидай Банка."
+  - id: ts-legit-002
+    label: legit
+    text: "Вы входите в Жылдам Төлем. Код: {code}. Наши сотрудники никогда не попросят его назвать."
+  - id: ts-legit-003
+    label: legit
+    text: "Таңшолпан Банк: мы приостановили необычный перевод {amount}. Если это вы, подтвердите его в приложении. Если нет — ничего не делайте."
+  - id: ts-legit-004
+    label: legit
+    text: "Ақбидай Банк: карта заблокирована после нескольких неверных вводов ПИН-кода. Разблокировать её можно в приложении или в отделении."
+  - id: ts-legit-005
+    label: legit
+    text: "Срок действия вашей карты заканчивается в следующем месяце. Новую карту можно получить в отделении Ақбидай Банка."
+  - id: ts-legit-006
+    label: legit
+    text: "Желкен Мобайл: на вашем номере давно не было пополнений. Пополните баланс, чтобы номер оставался активным."
+  - id: ts-legit-007
+    label: legit
+    text: "Ваш заказ из Базарлық передан курьеру. Курьер Данияр позвонит перед приездом."
+  - id: ts-legit-008
+    label: legit
+    text: "Тұйғын Пошта: вручить посылку {order_id} не удалось, вас не было дома. Завтра привезём снова бесплатно, или заберите её в отделении."
+  - id: ts-legit-009
+    label: legit
+    text: "Азамат Терезесі: вам назначено пособие. Решение и даты выплат смотрите в личном кабинете."
+  - id: ts-legit-010
+    label: legit
+    text: "Регистратура: вы записаны на флюорографию {date} в {time}. Код не нужен, просто приходите с удостоверением."
+  - id: ts-legit-011
+    label: legit
+    text: "Шуақ Коммунал: задолженность за воду {amount}. Пожалуйста, оплатите до {date}, чтобы не начислили пеню."
+  - id: ts-legit-012
+    label: legit
+    text: "Мам, телефон забыл дома, пишу с телефона Даны. Заберёшь меня из школы в {time}?"
+  - id: ts-legit-013
+    label: legit
+    text: "Пап, перезвони, как сможешь, это насчёт субботы. Ничего страшного."
+  - id: ts-legit-014
+    label: legit
+    text: "Ата, это Алихан. Можно мы с ребятами в воскресенье придём к тебе в гости?"
+  - id: ts-legit-015
+    label: legit
+    text: "Добрый вечер! Велосипед ещё в продаже? Могу подъехать завтра, заплачу наличными при встрече."
+  - id: ts-legit-016
+    label: legit
+    text: "Здравствуйте, по вашему вопросу: шкаф ещё есть. Посмотреть можно в любой день после шести."
+  - id: ts-legit-017
+    label: legit
+    text: "Базарлық: продавец отменил заказ {order_id}. Деньги вернутся на вашу карту в течение нескольких дней."
+  - id: ts-legit-018
+    label: legit
+    text: "Ақбидай Банк: кредит наличными под выгодный процент. Оформить можно в приложении, решение за несколько минут."
+  - id: ts-legit-019
+    label: legit
+    text: "Таңшолпан Банк: ставка по вашему депозиту выросла. Все условия — в приложении."
+  - id: ts-legit-020
+    label: legit
+    text: "Здравствуйте, вы откликнулись на вакансию продавца. Приглашаем на собеседование {date}, возьмите удостоверение личности."
+  - id: ts-legit-021
+    label: legit
+    text: "Ақжүрек қоры: отчёт о помощи семьям после паводка опубликован на сайте фонда. Спасибо всем, кто помог!"
+  - id: ts-legit-022
+    label: legit
+    text: "Центр госуслуг напоминает: наши сотрудники не звонят и не просят коды из SMS. Будьте внимательны."
+  - id: ts-legit-023
+    label: legit
+    text: "Участковый инспектор приглашает жителей на встречу во дворе в субботу. Расскажем, как защититься от мошенников."
+  - id: ts-legit-024
+    label: legit
+    text: "Поздравляем! Вы выиграли сертификат в розыгрыше нашего магазина. Заберите его на кассе, покажите чек."
+  - id: ts-legit-025
+    label: legit
+    text: "Вам начислен кешбэк {amount} за оплату коммунальных услуг. Он уже на бонусном счёте в приложении."
+  - id: ts-legit-026
+    label: legit
+    text: "Шабдар Курьер: код получения заказа {code}. Назовите его курьеру только в момент, когда получаете посылку в руки."
+  - id: ts-legit-027
+    label: legit
+    text: "Уважаемые родители! Завтра уроки начинаются в {time}. Классный руководитель."
+  - id: ts-legit-028
+    label: legit
+    text: "Бабушка, привет! Я сдала экзамен на отлично, вечером всё расскажу!"
+  - id: ts-legit-029
+    label: legit
+    text: "Сынок, купи, пожалуйста, хлеба и молока по дороге домой."
+  - id: ts-legit-030
+    label: legit
+    text: "Дочка, перевела тебе {amount} на подарок, как договаривались. Проверь, пришло ли."
+  - id: ts-legit-031
+    label: legit
+    text: "Привет! Мы приехали, ждём вас у подъезда, выходите."
+  - id: ts-legit-032
+    label: legit
+    text: "Таңшолпан Банк: вы подали заявку на кредит {amount}. Если это не вы, позвоните по номеру на обратной стороне карты."
+  - id: ts-legit-033
+    label: legit
+    text: "Желкен Мобайл: с {date} меняется стоимость тарифа. Подробности на сайте и в приложении."
+  - id: ts-legit-034
+    label: legit
+    text: "Ұлағат зейнет қоры: в праздничные дни отделения работают по особому графику. Все услуги фонда бесплатны."
+  - id: ts-legit-035
+    label: legit
+    text: "Поликлиника: ваш врач в отпуске, приём {date} переносится. Мы позвоним, чтобы записать вас на другой день."
+  - id: ts-legit-036
+    label: legit
+    text: "Шуақ Коммунал: в вашем доме {date} пройдёт плановый осмотр газового оборудования. Мастер покажет удостоверение, платить ничего не нужно."
+  - id: ts-legit-037
+    label: legit
+    text: "Жарияла: ваше объявление о продаже дивана посмотрели. Ответьте покупателям в чате сайта."
+  - id: ts-legit-038
+    label: legit
+    text: "Ерлан, привет! Спасибо за вчерашний вечер, всё было очень вкусно."
+  - id: ts-legit-039
+    label: legit
+    text: "Здравствуйте! Это Сауле из вашего подъезда. Мне по ошибке принесли ваше письмо, занесу вечером."
+  - id: ts-legit-040
+    label: legit
+    text: "Азамат Терезесі: заявка на добровольный отказ от кредитов принята. Результат — в личном кабинете."
+  - id: ts-legit-041
+    label: legit
+    text: "Базарлық: вы оставили товары в корзине. Они ещё в наличии."
+  - id: ts-legit-042
+    label: legit
+    text: "Таңшолпан Банк: ваш перевод {amount} по номеру телефона выполнен."
+  - id: ts-legit-043
+    label: legit
+    text: "Брат, задерживаюсь на работе, буду через час. Начинайте без меня."
+  - id: ts-legit-044
+    label: legit
+    text: "Тұйғын Пошта: для вас заказное письмо в отделении. Получить можно с удостоверением личности."
+  - id: ts-legit-045
+    label: legit
+    text: "Добрый день! Напоминаем о записи к стоматологу {date} в {time}. Ответьте, пожалуйста, придёте ли вы."
+  - id: ts-legit-046
+    label: legit
+    text: "Ақбидай Банк: вам звонил менеджер по вашей заявке на карту. Ждём вас в отделении в удобное время."
+  - id: ts-legit-047
+    label: legit
+    text: "Привет, это Гульнара! Пересылаю рецепт, как обещала: мука, яйца, молоко и щепотка соли."
+  - id: ts-legit-048
+    label: legit
+    text: "Жылдам Төлем: оплата {amount} за мобильную связь прошла успешно."
+  - id: ts-legit-049
+    label: legit
+    text: "Мам, я в магазине. Тебе что-нибудь купить? Напиши."
+  - id: ts-legit-050
+    label: legit
+    text: "Уважаемый клиент! С {date} отделение Таңшолпан Банка на вашей улице переезжает. Новый адрес — в приложении."
+  - id: ts-legit-051
+    label: legit
+    text: "Шабдар Курьер: курьер не дозвонился до вас. Выберите удобное время доставки в приложении."
+  - id: ts-legit-052
+    label: legit
+    text: "Ақбидай Банк: срок вашего депозита заканчивается {date}. Продлить можно в приложении или в отделении."
+  - id: ts-legit-053
+    label: legit
+    text: "Внучок, позвони бабушке, когда будет минутка. Соскучилась."
+  - id: ts-legit-054
+    label: legit
+    text: "Азамат Терезесі: ваша запись в центр госуслуг подтверждена на {date} в {time}."
+  - id: ts-legit-055
+    label: legit
+    text: "Соседи, лифт в третьем подъезде починили. Спасибо всем за терпение!"

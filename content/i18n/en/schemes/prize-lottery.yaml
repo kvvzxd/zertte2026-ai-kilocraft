@@ -1,0 +1,55 @@
+id: prize-lottery
+lang: en
+status: draft
+title: "“You've won!” and a fee for the prize"
+summary: "You are told you have won a phone, a car or a bonus. For a prize that doesn't exist, they ask you to pay a “tax”, a “commission” or for delivery."
+story: [
+  "They call or write: “Congratulations! You've won a phone or a car”.",
+  "Sometimes they call in the name of a shop where you really did buy something.",
+  "They say that to get the prize, you have to pay the tax, a commission or for delivery.",
+  "They promise to return this money along with the prize.",
+  "After you pay, they ask for more, and then they disappear."
+]
+red_flags:
+  - { id: pay-to-win, text: "They ask you to pay for your winnings", why: "A real prize doesn't need to be paid for in advance." }
+  - { id: didnt-play, text: "You didn't take part in any prize draw", why: "You can't win a game you didn't play." }
+  - { id: card-data-for-prize, text: "They ask for your card details for the prize", why: "You don't need the three digits on the back of your card to receive money." }
+  - { id: loan-for-fee, text: "They advise you to take out a loan for the “commission”", why: "Only scammers advise taking out a loan for a prize." }
+  - { id: spin-wheel, text: "“Spin the wheel” on a website", why: "A site like this gives everyone a “win” to get their card details." }
+what_to_do: [
+  "Don't pay for winnings.",
+  "Check the promotion yourself: call the shop on the number from its website.",
+  "Don't enter your card details on prize websites.",
+  "If you paid, call your bank on the number on the card, and call the police: {fact:police-102}."
+]
+bait:
+  - { title: "Congratulations!", body: "You are one of the winners of the Bazarlyq prize draw. See your prize!" }
+  - { title: "A bonus for you", body: "Tansholpan Bank has given you a bonus for your purchases. Take a look." }
+  - { title: "A gift is waiting for you", body: "We have prepared a surprise for you. Open it to find out." }
+scene: {
+  sender: "Bazarlyq holiday prize draw",
+  opening: [
+    "Congratulations! You've won a smartphone!",
+    "To receive your prize, pay {amount} for delivery."
+  ]
+}
+examples: [
+  "Congratulations! You are a winner of the Bazarlyq prize draw and have won a smartphone. Pay {amount} for delivery.",
+  "You've won a car! To get it, pay the tax, just a small percentage of its value.",
+  "A bonus of {amount} has been credited to your card. Confirm receipt at the link: {link}",
+  "Answer a short survey and get a gift from Tansholpan Bank: {link}",
+  "To receive the prize, pay the commission and the entry fee. We will return the money together with the prize.",
+  "Did you buy appliances from us? You are a winner of our annual promotion. All that's left is to pay for the paperwork.",
+  "Spin the wheel and claim your winnings! To receive them, enter your card number and the three digits on the back.",
+  "Super cashback for regular Zhyldam Tolem customers! Claim it at the link before the end of the day: {link}",
+  "Not enough money for the tax? Take out an online loan, the prize will cover everything.",
+  "A gift from the Shabdar Courier delivery service! Tap “Confirm” to receive it."
+]
+
+lesson_example:
+  text: "Bazarlyq holiday prize draw! Customer of the month, you’ve won a smartphone! Spin the wheel to see your bonus. To get the prize, pay {amount} for delivery. Enter your card number and expiry date."
+  marks:
+    - { flag: didnt-play, quote: "you’ve won a smartphone" }
+    - { flag: spin-wheel, quote: "Spin the wheel" }
+    - { flag: pay-to-win, quote: "pay {amount} for delivery" }
+    - { flag: card-data-for-prize, quote: "your card number and expiry date" }

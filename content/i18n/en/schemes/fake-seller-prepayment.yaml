@@ -1,0 +1,57 @@
+id: fake-seller-prepayment
+lang: en
+status: draft
+title: "A cheap item or flat, paid in advance"
+summary: "An item or a flat in an ad costs much less than anywhere else. The “seller” rushes you, takes a prepayment to “hold” it and disappears."
+story: [
+  "You see an ad: an item or a flat much cheaper than usual.",
+  "The seller only talks in a messenger app and keeps putting off the viewing.",
+  "He rushes you: “Other people want it, you need to reserve it”.",
+  "He asks for a prepayment, meaning money before you get the item, to someone else's card.",
+  "After you send the money, the seller deletes the ad and blocks you."
+]
+red_flags:
+  - { id: too-cheap, text: "The price is far below the market", why: "A low price lures people who are in a hurry to buy." }
+  - { id: prepay-before-seeing, text: "They ask for a prepayment before you see it", why: "Until you see it, you can't know whether the item even exists." }
+  - { id: other-buyers, text: "“Other people want it”, “it'll be gone in an hour”", why: "The rush keeps you from checking the seller, and that is what they count on." }
+  - { id: third-party-card, text: "They ask for money to another person's card", why: "If the card is not the seller's, you don't know who will get your money." }
+  - { id: only-messenger, text: "They write only in a messenger and don't answer calls", why: "A real seller is happy to talk and show the item, while a scammer hides." }
+what_to_do: [
+  "See the item or the flat yourself first.",
+  "Pay when you receive the item, or use the website's protected payment.",
+  "Check the photos: search the internet for the same pictures.",
+  "Don't send money to strangers' personal cards.",
+  "If you were cheated, report it to the police: {fact:police-102} or {fact:police-online-qamqor}."
+]
+bait:
+  - { title: "Bazarlyq: deal of the day", body: "Items you looked at are now cheaper. Take a look!" }
+  - { title: "Zhariyala", body: "A new ad near you matches your search." }
+  - { title: "New message", body: "The seller has answered your question about the item." }
+scene: {
+  sender: "Seller Azamat",
+  opening: [
+    "Hello! Yes, I still have the tyres. Final price, you won't find them cheaper.",
+    "Lots of people want them. I can hold them for you if you pay a deposit."
+  ]
+}
+examples: [
+  "Flat for rent in the city centre, cheap. I can't show it now, I'm at work. Pay a booking deposit and the flat is yours.",
+  "Urgent sale, final price. Someone will take it within the hour if you don't send the prepayment.",
+  "The item is ready, the courier is leaving soon. Transfer the payment now, or the delivery moves to tomorrow.",
+  "Winter tyres at a low price, only a few left. Pay a deposit of {amount} to hold them.",
+  "The car is in excellent condition, I'm selling it below market price. Pay a deposit, other people want to buy it too.",
+  "The car is already at customs. If you don't pay today, there will be problems with the paperwork.",
+  "Transfer it to my brother's card, mine isn't working right now: {phone}.",
+  "Home-raised meat, cheaper than at the market. We only work with prepayment, delivery tomorrow.",
+  "The flat you chose has already been rented out. There's a better one, here's a video. You need to make a prepayment to book it.",
+  "I'm selling on Bazarlyq too, but it's better to pay straight to my card. It's faster and there's no commission."
+]
+
+lesson_example:
+  text: "Yes, the tyres are still available, at half the market price. Lots of people want them, they’ll be gone in an hour. Pay a deposit and I’ll hold them until you see them. Send it to my wife’s card. I can’t talk on the phone, write only here."
+  marks:
+    - { flag: too-cheap, quote: "half the market price" }
+    - { flag: other-buyers, quote: "they’ll be gone in an hour" }
+    - { flag: prepay-before-seeing, quote: "Pay a deposit" }
+    - { flag: third-party-card, quote: "my wife’s card" }
+    - { flag: only-messenger, quote: "I can’t talk on the phone, write only here" }

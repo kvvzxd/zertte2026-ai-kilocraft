@@ -1,0 +1,156 @@
+# Реестр проверенных фактов (PITFALLS C2, E1a).
+# В уроках числа и адреса подставляются ТОЛЬКО отсюда: {fact:<id>} → value.
+# Нет источника — нет факта. Номера банков сюда не добавляем: бренды у нас вымышленные.
+version: 1
+facts:
+  - id: police-102
+    value: "102"
+    text_ru: "Если вас обманули, сразу звоните в полицию по номеру 102."
+    text_kk: null
+    source_url: "https://www.gov.kz/situations/733/intro?lang=ru"
+    source_title: "Как защититься от мошенников — gov.kz (жизненная ситуация)"
+    checked_at: 2026-11-17
+
+  - id: police-online-qamqor
+    value: "qamqor.gov.kz"
+    text_ru: "Заявление в полицию можно подать на сайте qamqor.gov.kz, раздел «Подать заявление в полицию»."
+    text_kk: null
+    source_url: "https://www.gov.kz/situations/733/intro?lang=ru"
+    source_title: "Как защититься от мошенников — gov.kz (жизненная ситуация)"
+    checked_at: 2026-11-17
+
+  - id: nbrk-contact-1477
+    value: "1477"
+    text_ru: "Контакт-центр Национального Банка Казахстана: короткий номер 1477. Отвечает в рабочие дни с 09:00 до 18:30."
+    text_kk: null
+    source_url: "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/18571"
+    source_title: "Итоги работы Антифрод-центра: заблокированы подозрительные операции на 2,8 млрд тенге — Национальный Банк РК, 04.02.2026"
+    checked_at: 2026-11-17
+
+  - id: nbrk-no-retail-service
+    value: null
+    text_ru: "Национальный Банк не обслуживает граждан и не проводит с ними расчёты. Счетов для людей у него нет."
+    text_kk: null
+    source_url: "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/14073"
+    source_title: "Национальный Банк предупреждает об активизации мошенников — Национальный Банк РК, 14.09.2022"
+    checked_at: 2026-11-17
+
+  - id: self-ban-loans
+    value: null
+    text_ru: "Самозапрет на кредиты: можно бессрочно запретить выдачу себе кредитов и микрокредитов. Услуга на госпортале: «Добровольный отказ от получения банковских займов, микрокредитов». Подать заявку может только сам человек. Снять запрет можно так же."
+    text_kk: null
+    source_url: "https://kapital.kz/finance/129610/kazakhstantsy-mogut-bessrochno-otkazat-sya-ot-bankovskikh-zaymov-na-egov-kz.html"
+    source_title: "Казахстанцы могут бессрочно отказаться от банковских займов на eGov.kz — Kapital.kz, 16.09.2024"
+    checked_at: 2026-11-17
+
+  - id: nbrk-antifraud-blocked
+    value: "2,8 млрд ₸"
+    text_ru: "При Национальном Банке работает Антифрод-центр. Он помог остановить подозрительные переводы на 2,8 млрд тенге (данные на 1 января 2026 года)."
+    text_kk: null
+    source_url: "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/18571"
+    source_title: "Итоги работы Антифрод-центра: заблокированы подозрительные операции на 2,8 млрд тенге — Национальный Банк РК, 04.02.2026"
+    checked_at: 2026-11-17
+
+  - id: fraud-stats-2024
+    value: "22,9 тыс. дел; 11,4 млрд ₸"
+    text_ru: "В 2024 году в Казахстане завели 22,9 тысячи дел об интернет-мошенничестве. Люди и организации потеряли 11,4 млрд тенге."
+    text_kk: null
+    source_url: "https://forbes.kz/articles/114mlrd-tenge-pereveli-kazahstantsy-onlayn-moshennikam-v2024-godu-b94653"
+    source_title: "11,4 млрд тенге перевели казахстанцы онлайн-мошенникам в 2024 году — Forbes Kazakhstan, 23.01.2025 (данные КПСиСУ Генпрокуратуры)"
+    checked_at: 2026-11-17
+
+  - id: mvd-six-phrases
+    value: null
+    text_ru: "МВД назвало шесть фраз мошенников: «подозрительная операция», «продиктуйте код из SMS», «идёт следствие, никому не говорите», «на вас оформлен кредит», «переведите на безопасный счёт», «истекает срок карты или SIM-карты». Услышали такое — кладите трубку."
+    text_kk: null
+    source_url: "https://polisia.kz/ru/v-mvd-nazvali-6-fraz-kotorye-chashhe-vsego-ispol-zuyut-moshenniki/"
+    source_title: "В МВД назвали 6 фраз, которые чаще всего используют мошенники — polisia.kz, 21.03.2024"
+    checked_at: 2026-11-17
+
+  - id: nuc-no-calls
+    value: null
+    text_ru: "Национальный удостоверяющий центр не звонит людям об окончании срока ЭЦП. Напоминания приходят в SMS и на почту: за 30 дней, за 10 дней и за сутки."
+    text_kk: null
+    source_url: "https://pki.gov.kz/ru/2026/08/14/%D0%BE%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D0%BE-%D0%BC%D0%BE%D1%88%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA%D0%B8/"
+    source_title: "Осторожно, мошенники! — Национальный удостоверяющий центр РК, 14.08.2026"
+    checked_at: 2026-11-18
+
+  - id: egov-1414
+    value: "1414"
+    text_ru: "Сомневаетесь в звонке про ЭЦП — проверьте сами на pki.gov.kz или позвоните в контакт-центр 1414."
+    text_kk: null
+    source_url: "https://pki.gov.kz/ru/2026/08/14/%D0%BE%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D0%BE-%D0%BC%D0%BE%D1%88%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA%D0%B8/"
+    source_title: "Осторожно, мошенники! — Национальный удостоверяющий центр РК, 14.08.2026"
+    checked_at: 2026-11-18
+
+  - id: fines-official
+    value: "qamqor.gov.kz"
+    text_ru: "Штрафы проверяйте только в государственных сервисах: на qamqor.gov.kz, в eGov или в приложении своего банка."
+    text_kk: null
+    source_url: "https://www.zakon.kz/obshestvo/6519094-v-kazakhstane-uchastilas-opasnaya-skhema-rassylki-feykovykh-shtrafov-ot-imeni-politsii.html"
+    source_title: "В Казахстане участилась опасная схема рассылки фейковых штрафов от имени полиции — Zakon.kz, 25.05.2026"
+    checked_at: 2026-11-18
+
+  - id: kgd-official
+    value: "1414"
+    text_ru: "Налоговая присылает уведомления в личный кабинет налогоплательщика и через официальные сервисы. Её сотрудники не просят коды из SMS и пароли. Контакт-центр — 1414."
+    text_kk: null
+    source_url: "https://www.zakon.kz/sobytiia/6506270-perekhod-na-nalogovyy-rezhim-stal-novym-instrumentom-moshennikov-v-kazakhstane.html"
+    source_title: "Переход на налоговый режим стал новым инструментом мошенников в Казахстане — Zakon.kz, 30.01.2026 (КГД МФ РК)"
+    checked_at: 2026-11-18
+
+  - id: nbrk-unexpected-transfer
+    value: null
+    text_ru: "Пришли неожиданные деньги — проверьте поступление в приложении своего банка. Не переводите их на чужие счета. Позвоните в банк и узнайте, как их вернуть."
+    text_kk: null
+    source_url: "https://www.zakon.kz/obshestvo/6498787-natsbank-rasskazal-kak-deystvovat-pri-neozhidannykh-perevodakh.html"
+    source_title: "Нацбанк рассказал, как действовать при неожиданных переводах — Zakon.kz, 24.11.2025"
+    checked_at: 2026-11-18
+
+  - id: dropper-232-1
+    value: null
+    text_ru: "С 16 сентября 2025 года «дропперство» — уголовное преступление, статья 232-1 УК РК. Это передача доступа к своему счёту или платёжному инструменту и переводы в чужих интересах за плату. Наказание — от штрафа до 7 лет лишения свободы с конфискацией имущества."
+    text_kk: null
+    source_url: "https://polisia.kz/ru/v-kazahstane-vvedena-ugolovnaya-otvetstvennost-za-dropperstvo-vstupila-v-silu-stat-ya-232-1-uk/"
+    source_title: "В Казахстане введена уголовная ответственность за дропперство: вступила в силу статья 232-1 УК — polisia.kz, 16.09.2025"
+    checked_at: 2026-11-18
+
+  - id: enpf-lump-sum
+    value: null
+    text_ru: "Единовременные пенсионные выплаты ЕНПФ делает без посредников и без комиссии."
+    text_kk: null
+    source_url: "https://www.enpf.kz/ru/press-center/news/282410/"
+    source_title: "Доверять посредникам, предлагающим услуги в получении пенсионных накоплений — опасно! — ЕНПФ, 22.04.2026"
+    checked_at: 2026-11-18
+
+  - id: arrfr-no-middlemen
+    value: null
+    text_ru: "Агентство по регулированию финансового рынка не возвращает деньги через посредников и Telegram-боты. Его сотрудники не требуют комиссий и не расследуют уголовные дела."
+    text_kk: null
+    source_url: "https://zakon.kz/obshestvo/6538907-vernut-dengi-i-zakryt-delo-kakie-obeshchaniya-ot-imeni-gosorganov-dolzhny-nastorozhit-kazakhstantsev.html"
+    source_title: "Вернуть деньги и «закрыть» дело: какие обещания от имени госорганов должны насторожить казахстанцев — Zakon.kz, 17.11.2026 (АРРФР)"
+    checked_at: 2026-11-18
+
+  - id: no-transfer-by-phone
+    value: null
+    text_ru: "Сотрудники банков и госорганов никогда не требуют переводить деньги по телефону."
+    text_kk: null
+    source_url: "https://www.gov.kz/memleket/entities/qriim/press/news/details/1192225?lang=ru"
+    source_title: "Предупреждение МВД РК о мошенниках — gov.kz, 02.04.2026"
+    checked_at: 2026-11-18
+
+  - id: hajj-official-operators
+    value: null
+    text_ru: "Духовное управление мусульман Казахстана просит регистрироваться на хадж через официальных туроператоров. К нелицензированным агентствам и частным лицам обращаться не нужно."
+    text_kk: null
+    source_url: "https://www.muftyat.kz/ru/news/qmdb/2025-04-11/46371-uspejte-zaregistrirovatsya-na-hadzh/"
+    source_title: "Успейте зарегистрироваться на хадж — ДУМК (muftyat.kz), 11.04.2025"
+    checked_at: 2026-11-18
+
+  - id: tour-guarantee-check
+    value: null
+    text_ru: "Прежде чем оплатить тур, проверьте, есть ли турагентство в списке системы гарантирования: на сайте фонда «Туристік Қамқор» или в приложении Tourcode."
+    text_kk: null
+    source_url: "https://www.zakon.kz/obshestvo/6484373-k-kazakhstantsam-planiruyushchim-poezdku-v-otpusk-obratilis-s-vazhnym-preduprezhdeniem.html"
+    source_title: "К казахстанцам, планирующим поездку в отпуск, обратились с важным предупреждением — Zakon.kz, 16.07.2025"
+    checked_at: 2026-11-18

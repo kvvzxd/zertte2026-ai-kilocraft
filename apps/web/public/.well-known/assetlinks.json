@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.kilocraft.saqbol",
+      "sha256_cert_fingerprints": [
+        "0E:EA:B8:63:6F:E7:9F:6F:43:1F:32:C8:2F:02:84:22:D1:73:D1:2A:CB:9D:66:C5:CC:AF:67:47:14:59:83:EC"
+      ]
+    }
+  }
+]

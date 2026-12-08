@@ -1,0 +1,56 @@
+id: pension-recalc
+lang: en
+status: draft
+title: "“Pension recalculation” and “uncounted years of service”"
+summary: "A call “from the pension fund”: they have found years of service that were not counted, so your pension can go up. They ask for the SMS code “to book you in” or for a fee for the “service”."
+story: [
+  "A “pension fund employee” calls. He knows your name and address.",
+  "He says: “We found years of service that were not counted. Your pension can be increased”. Years of service are the years you worked.",
+  "He offers to put you in the queue and asks you to tell him the SMS code.",
+  "Sometimes he asks you to pay for “speeding things up” or for “unlocking the payment”.",
+  "The code opens your government services account and your bank. The money goes to the scammers."
+]
+red_flags:
+  - { id: fund-calls-first, text: "They call you first and promise a higher pension", why: "The pension fund doesn't call with offers like this, and its services are free." }
+  - { id: code-for-queue, text: "They ask for a code to put you in the queue", why: "The SMS code works as your signature, and you don't need it to book a place." }
+  - { id: knows-data, text: "They know your name, IIN and address", why: "A scammer can know your details too if they have leaked." }
+  - { id: pay-for-speed, text: "They ask you to pay for “speeding things up” or “unlocking”", why: "You don't have to pay to get the payments the law gives you." }
+  - { id: withdraw-savings, text: "They offer to “help you withdraw” your pension savings for a percentage", why: "You don't need a middleman for this: it is either a scam or a risk of losing your money." }
+what_to_do: [
+  "Hang up as soon as you hear the word “code”.",
+  "Call the pension fund yourself on the number from its official website.",
+  "Never tell anyone the codes from SMS messages.",
+  "Ask your family for advice.",
+  "Report it to the police: {fact:police-102}."
+]
+bait:
+  - { title: "Ulagat Pension Fund", body: "There is news about your pension. Open it to find out." }
+  - { title: "Your pension", body: "Check whether all your years of service count towards your pension." }
+  - { title: "New message", body: "A pension specialist has left you a message." }
+scene: {
+  sender: "Ulagat Pension Fund",
+  opening: [
+    "Hello! This is Ulagat Pension Fund. We have found years of service that were not counted for you.",
+    "Your pension can be recalculated upwards.",
+    "I'll put you in the electronic queue. Tell me the code from the SMS."
+  ]
+}
+examples: [
+  "Hello, this is Ulagat Pension Fund. We found years of service that were not counted, and your pension can be recalculated upwards.",
+  "By law you are entitled to a pension supplement. Confirm your card details so we can credit the money.",
+  "We will book you a place in the electronic queue at the branch. To book it, read out the code that comes by SMS.",
+  "For several years no pension contributions were paid for you. To fix this, you need to confirm your details urgently.",
+  "I can help you withdraw your pension savings above the threshold. The commission is small, and we'll do it quickly.",
+  "You are owed a payment from the pension fund. Pay {amount} to unlock it, and the money will arrive today.",
+  "Pensioners with a small pension are owed a one-off payment. Fill in the form at {link}.",
+  "Fast-track recalculation is only available until the end of the week. Tell me the code so you don't lose your place in the queue.",
+  "For the recalculation, send a photo of your ID card and install the app to talk to a specialist."
+]
+
+lesson_example:
+  text: "Hello, Galina Petrovna! This is Ulagat Pension Fund. We found work years that were not counted, so your pension will go up. We have your IIN and address. Tell me the SMS code and I’ll put you in the queue. There is a small fee to speed things up."
+  marks:
+    - { flag: fund-calls-first, quote: "your pension will go up" }
+    - { flag: knows-data, quote: "We have your IIN and address" }
+    - { flag: code-for-queue, quote: "Tell me the SMS code and I’ll put you in the queue" }
+    - { flag: pay-for-speed, quote: "a small fee to speed things up" }

@@ -1,0 +1,57 @@
+id: relative-in-trouble
+lang: en
+status: draft
+title: "“Mum, it's me, I'm in trouble”"
+summary: "A “relative” writes or calls: they are in trouble and need money urgently. They ask you to tell no one and to send the money to someone else's card."
+story: [
+  "A message comes from an unknown number: “Mum, it's me. My phone broke”.",
+  "Or someone writes from a relative's hacked messenger account.",
+  "The “relative” says they are in trouble and urgently asks for money.",
+  "They ask you not to tell anyone and not to call them.",
+  "They ask you to send the money to a “friend's” card or to hand it to a courier."
+]
+red_flags:
+  - { id: new-number, text: "A message from a new number: “It's me, my phone broke”", why: "Anyone can write a message like that." }
+  - { id: urgent-money, text: "They ask for money urgently", why: "The rush is there so you have no time to call back and check." }
+  - { id: dont-call, text: "They ask you not to call and not to tell anyone", why: "The scammer is afraid you will call your real relative." }
+  - { id: other-card, text: "They ask you to send money to someone else's card", why: "If the card does not belong to your relative, stop and check." }
+  - { id: voice-video, text: "The voice or the face looks like your loved one's", why: "Voices and videos can be faked these days, and a fake like this is called a “deepfake”." }
+what_to_do: [
+  "Call your relative on their old number, the one you know.",
+  "Ask a question that only they know the answer to.",
+  "Agree on a secret word with your family.",
+  "Don't send money until you have spoken to them yourself.",
+  "If you sent money, call your bank on the number on the card, and call the police: {fact:police-102}."
+]
+bait:
+  - { title: "New message", body: "A message from an unknown number: “Hi Mum, it's me”" }
+  - { title: "A new contact wrote to you", body: "“Hi! It's me, save my new number”" }
+  - { title: "Message from a relative", body: "“Can you answer now? It's really important”" }
+scene: {
+  sender: "Unknown number",
+  opening: [
+    "Hi Mum, it's me. My phone broke, I'm writing from a friend's number.",
+    "I'm in trouble. I need money urgently, I'll explain everything later.",
+    "Just don't tell anyone and don't call, please."
+  ]
+}
+examples: [
+  "Hi Mum! It's me, I have a new number, my old phone broke. Save this one.",
+  "Dad, I've got into a bad situation. I need {amount} urgently. Please send it, I'll pay you back tonight.",
+  "Granny, it's me. Just don't tell anyone. I really need money right now.",
+  "I can't talk, write to me here. Send it to my friend's card, mine is blocked: {phone}.",
+  "Auntie, lend me {amount} until tonight, I really need it. My account is blocked, send it to this number.",
+  "Hello, I'm your son's friend. He is stuck in another city and doesn't have enough money to get home. He asked me to write to you.",
+  "Mum, I can't call, it's noisy here. I need to pay for something urgently, or there will be problems. I'll send you the details.",
+  "It's me, don't be scared. I'll sort it all out myself, just help me with money. Don't tell Dad yet.",
+  "A friend of mine will come round now, give him the money. I'll explain everything later.",
+  "Dear, can you send it now? I hate to ask, but I have no one else to turn to."
+]
+
+lesson_example:
+  text: "Mum, hi, it’s me. My phone broke, I’m writing from a friend’s number. I’m in trouble and need money urgently. Send it to my friend’s card. Just don’t call and don’t tell anyone."
+  marks:
+    - { flag: new-number, quote: "My phone broke, I’m writing from a friend’s number" }
+    - { flag: urgent-money, quote: "need money urgently" }
+    - { flag: other-card, quote: "my friend’s card" }
+    - { flag: dont-call, quote: "don’t call and don’t tell anyone" }

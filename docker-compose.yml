@@ -1,0 +1,65 @@
+# SaqBol stack. Ollama runs natively on the Windows host (PITFALLS L2), not here.
+#   docker compose up -d --build                    # local: http://localhost:8080
+#   docker compose --profile tunnel up -d --build   # + public https://saqbol.kilocraft.org
+name: saqbol
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  restart: unless-stopped
+  logging:
+    driver: local
+    options: { max-size: 10m, max-file: '3' }
+
+services:
+  api:
+    <<: *hardening
+    image: saqbol/api:local
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      EXTRA_ORIGINS: http://localhost:8080
+      APP_VERSION: ${APP_VERSION:-0.1.0}
+    volumes:
+      - saqbol-data:/data # I3: named volume, never an NTFS bind mount for SQLite
+      - ./content:/app/content:ro
+    tmpfs: [/tmp]
+    extra_hosts: ['host.docker.internal:host-gateway']
+
+  worker:
+    <<: *hardening
+    image: saqbol/api:local
+    command: ['node', '--enable-source-maps', 'apps/api/dist/worker.js']
+    env_file: .env
+    environment:
+      NODE_ENV: production
+    volumes:
+      - saqbol-data:/data
+      - ./content:/app/content:ro
+    tmpfs: [/tmp]
+    extra_hosts: ['host.docker.internal:host-gateway']
+    healthcheck: { disable: true }
+    depends_on:
+      api: { condition: service_healthy }
+
+  caddy:
+    <<: *hardening
+    build: { context: ., dockerfile: infra/caddy/Dockerfile }
+    ports: ['127.0.0.1:8080:8080'] # localhost only; the internet comes in through the tunnel
+    tmpfs: [/data, /config]
+    depends_on:
+      api: { condition: service_healthy }
+
+  cloudflared:
+    <<: *hardening
+    image: cloudflare/cloudflared:2026.11.0
+    command: ['tunnel', '--no-autoupdate', 'run']
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    profiles: [tunnel]
+    depends_on: [caddy]
+
+volumes:
+  saqbol-data:

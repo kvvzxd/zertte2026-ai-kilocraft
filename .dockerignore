@@ -1,0 +1,17 @@
+# X8: secrets and local state never enter an image.
+.env
+.env.*
+!.env.example
+secrets/
+**/data/
+**/*.db
+**/*.db-*
+**/*.sqlite*
+
+.git/
+**/node_modules/
+**/dist/
+**/dev-dist/
+docs/
+*.log
+apps/android/

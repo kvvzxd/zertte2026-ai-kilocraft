@@ -1,0 +1,20 @@
+facts:
+  - { id: police-102, text: "If you have been cheated, call the police on 102 right away." }
+  - { id: police-online-qamqor, text: "You can file a police report on the qamqor.gov.kz website, in the section “File a report with the police”." }
+  - { id: nbrk-contact-1477, text: "The National Bank of Kazakhstan contact centre has the short number 1477. It answers on working days from 09:00 to 18:30." }
+  - { id: nbrk-no-retail-service, text: "The National Bank does not serve ordinary people and does not make payments with them. It has no accounts for individuals." }
+  - { id: self-ban-loans, text: "Self-ban on loans: you can block loans and microloans in your name with no end date. The service on the government portal is called “Voluntary refusal of bank loans and microcredits”. Only you can apply for it. You can lift the ban the same way." }
+  - { id: nbrk-antifraud-blocked, text: "The National Bank has an Anti-Fraud Centre. It has helped stop suspicious transfers worth 2.8 billion tenge (figures as of 1 January 2026)." }
+  - { id: fraud-stats-2024, text: "In 2024, 22.9 thousand internet fraud cases were opened in Kazakhstan. People and organisations lost 11.4 billion tenge." }
+  - { id: mvd-six-phrases, text: "The Ministry of Internal Affairs named six phrases that scammers use: “suspicious transaction”, “tell me the code from the SMS”, “there is an investigation, don't tell anyone”, “a loan has been taken out in your name”, “transfer the money to a safe account”, “your card or SIM card is expiring”. If you hear one of them, hang up." }
+  - { id: nuc-no-calls, text: "The National Certification Centre does not phone people about their digital signature expiring. Reminders come by SMS and e-mail: 30 days, 10 days and one day before." }
+  - { id: egov-1414, text: "If you doubt a call about your digital signature, check for yourself on pki.gov.kz or call the 1414 contact centre." }
+  - { id: fines-official, text: "Check fines only through state services: on qamqor.gov.kz, in eGov or in your bank’s app." }
+  - { id: kgd-official, text: "The tax authority sends notices to your taxpayer account and through official services. Its staff do not ask for SMS codes or passwords. Contact centre: 1414." }
+  - { id: nbrk-unexpected-transfer, text: "If unexpected money arrives, check it in your own bank’s app. Do not transfer it to other people’s accounts. Call your bank and ask how to return it." }
+  - { id: dropper-232-1, text: "Since 16 September 2025, being a “drop” is a crime under Article 232-1 of the Criminal Code of Kazakhstan. It means giving others access to your account or payment instrument and making transfers in someone else’s interest for a fee. The penalty ranges from a fine to 7 years in prison with confiscation of property." }
+  - { id: enpf-lump-sum, text: "The Unified Accumulative Pension Fund makes lump-sum pension payments without intermediaries and without a fee." }
+  - { id: arrfr-no-middlemen, text: "The financial market regulator (ARDFM) does not return money through intermediaries or Telegram bots. Its staff do not demand fees and do not investigate criminal cases." }
+  - { id: no-transfer-by-phone, text: "Bank and state employees never demand that you transfer money over the phone." }
+  - { id: hajj-official-operators, text: "The Spiritual Administration of Muslims of Kazakhstan asks people to register for Hajj through official tour operators, not through unlicensed agencies or private individuals." }
+  - { id: tour-guarantee-check, text: "Before you pay for a tour, check that the travel agency is on the guarantee system list: on the Turistik Qamqor fund website or in the Tourcode app." }

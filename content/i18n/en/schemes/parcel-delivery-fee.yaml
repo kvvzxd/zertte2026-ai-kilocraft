@@ -1,0 +1,56 @@
+id: parcel-delivery-fee
+lang: en
+status: draft
+title: "Parcel SMS: “update your address”, “pay for delivery”"
+summary: "You get an SMS saying your parcel can't be delivered and you need to update the address or pay for delivery through a link. The page steals your data and your money."
+story: [
+  "An SMS arrives: “Your parcel is at the warehouse. The address is wrong”.",
+  "It warns you: “The parcel will be sent back in a day”.",
+  "The link leads to a fake post office website. It asks for your name, IIN, address and card.",
+  "They ask you to pay a “small amount” for a new delivery.",
+  "Sometimes a “courier” calls afterwards and asks for the SMS code."
+]
+red_flags:
+  - { id: not-expecting, text: "You were not expecting a parcel", why: "If you didn't order anything, it is certainly bait." }
+  - { id: link-to-pay, text: "The SMS has a link to pay for delivery", why: "The post office doesn't ask you to pay through a link in an SMS." }
+  - { id: deadline, text: "“The parcel will be sent back in a day”", why: "The deadline is there so you have no time to think." }
+  - { id: odd-address, text: "The website address is slightly different from the real one", why: "Scammers change one letter in the address, and the fake is easy to miss." }
+  - { id: courier-code-by-phone, text: "A “courier” asks for the SMS code over the phone", why: "Never read out an SMS code over the phone: scammers use it to get into your accounts." }
+what_to_do: [
+  "Don't open the link.",
+  "Check on your parcel yourself in the post office's official app or on its website.",
+  "If you didn't order anything, just delete the SMS.",
+  "If you entered your card details, call your bank right away on the number on the card.",
+  "Report it to the police: {fact:police-102}."
+]
+bait:
+  - { title: "Tuigyn Post", body: "Your parcel is on its way. See when to expect it." }
+  - { title: "Delivery status", body: "There is news about your shipment." }
+  - { title: "Shabdar Courier", body: "The courier has left you a message about your delivery." }
+scene: {
+  sender: "Tuigyn Post",
+  opening: [
+    "Tuigyn Post: your parcel is at the warehouse. Delivery failed: the address is incorrect.",
+    "Update your address and pay for redelivery: {link}"
+  ]
+}
+examples: [
+  "Tuigyn Post: your parcel has arrived at the warehouse, but the address is incomplete. Update your address: {link}",
+  "The courier could not deliver your parcel. Book a new delivery and pay {amount}: {link}",
+  "A shipment has been registered in your name. Confirm your address, or the parcel will go back to the sender in a day: {link}",
+  "Shabdar Courier: your delivery is delayed. Pay a small storage fee: {link}",
+  "Hello, I'm a courier from Bazarlyq. To cancel the order, tell me the code from the SMS. Otherwise you'll be fined for storage.",
+  "Your order is in paid storage. If you don't confirm receipt today, we will charge a fine.",
+  "Tuigyn Post: you have a letter. A specialist will call you on a messenger to confirm delivery with a code.",
+  "A parcel from abroad is waiting for you to pay the customs fee of {amount}. Pay here: {link}",
+  "Final reminder! The shipment will be returned unless you update your details: {link}",
+  "To receive your parcel, install the tracking app from the link {link}."
+]
+
+lesson_example:
+  text: "Tuigyn Post: your parcel is at the warehouse, the address is wrong. Pay {amount} for redelivery at tuigyn-postt.top. Otherwise the parcel will be returned in a day. A courier will call, tell him the SMS code."
+  marks:
+    - { flag: link-to-pay, quote: "Pay {amount} for redelivery" }
+    - { flag: odd-address, quote: "tuigyn-postt.top" }
+    - { flag: deadline, quote: "returned in a day" }
+    - { flag: courier-code-by-phone, quote: "tell him the SMS code" }

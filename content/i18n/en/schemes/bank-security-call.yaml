@@ -1,0 +1,58 @@
+id: bank-security-call
+lang: en
+status: draft
+title: "A call from the “bank security service”"
+summary: "Someone calls and says they are from your bank. They scare you with stolen money or a loan in your name. Then they ask for the SMS code or tell you to move your money to a “safe account”."
+story: [
+  "A “bank employee” calls. He knows your name, and sometimes your card number too.",
+  "He says: “Someone is trying to take your money” or “Someone is taking out a loan in your name”.",
+  "He asks you for the code from an SMS to “cancel the transaction”.",
+  "Then he offers to “save” your money: move it to a “safe account” or take out a “protective” loan.",
+  "He asks you to tell no one and to stay on the line. The money goes to the scammers."
+]
+red_flags:
+  - { id: asks-sms-code, text: "They ask you for the code from an SMS", why: "The SMS code works as your signature, and bank staff never ask for it." }
+  - { id: safe-account, text: "They tell you to move your money to a “safe account”", why: "The “safe account” belongs to the scammers." }
+  - { id: loan-to-protect, text: "They advise you to take out a loan to “protect” your money", why: "A loan protects nothing, and you will be the one paying it back." }
+  - { id: fear-and-hurry, text: "They call you first, scare you and rush you", why: "It is hard to think when you are afraid, so scammers scare and rush you on purpose." }
+  - { id: dont-tell-anyone, text: "They ask you to tell no one and not to go to the branch", why: "A real bank never stops you from asking your family for advice." }
+what_to_do: [
+  "Hang up.",
+  "Call your bank yourself on the number on the back of your card.",
+  "Never tell anyone the codes from SMS messages.",
+  "If you already gave the code, call your bank and the police right away: {fact:police-102}.",
+  "Set up a self-ban on loans. Then no one can take out a loan in your name without you."
+]
+bait:
+  - { title: "Tansholpan Bank", body: "You have a new message from the bank. Open it to read." }
+  - { title: "Message about your account", body: "A bank employee would like to ask about one transaction." }
+  - { title: "Akbidai Bank", body: "Your personal manager has left you a message." }
+  - { title: "New message", body: "A Tansholpan Bank specialist is waiting for your reply." }
+scene: {
+  sender: "Tansholpan Bank, security service",
+  opening: [
+    "Hello! This is the Tansholpan Bank security service. We can see an attempt to withdraw your money.",
+    "To cancel the transaction, tell me the code that is about to arrive by SMS."
+  ]
+}
+examples: [
+  "Hello, this is the Tansholpan Bank security service. Someone is trying to take {amount} from your card. To cancel the transaction, tell me the code from the SMS.",
+  "Tansholpan Bank: a loan application for {amount} has been made in your name. If this was not you, call back urgently on {phone}",
+  "This is the Akbidai Bank security department. Someone is trying to break into your deposit. You need to move the money to a protected reserve account urgently.",
+  "We have detected a suspicious transaction. You will now receive a confirmation code. Read it out to us so we can block the transfer.",
+  "To stop the scammers getting the loan approved in your name, take out a counter-loan yourself. We will cancel it at once, and you transfer the money to a safe account.",
+  "I'm putting you through to a senior security specialist. Don't go to the branch and don't call there: the scammers may have accomplices among the staff.",
+  "Akbidai Bank: your card has been temporarily restricted because of suspicious transactions. Verify your identity at {link}.",
+  "Please give me your card number and the three digits on the back. We need them to check that you are the card holder.",
+  "Tell the cashier you are taking the money out for home repairs. Don't tell the truth, or the transaction will be blocked.",
+  "You will get an SMS from the bank now. Don't tell me the code. Read it out to the voice robot after the beep.",
+  "Your savings are at risk. Withdraw cash, and our employee will collect it and put it in a secure deposit box."
+]
+
+lesson_example:
+  text: "Tansholpan Bank security service. Someone is trying to take money from your card right now! Tell me the SMS code to cancel the payment. Move the rest to a safe account. And don’t tell anyone about this call, not even at the branch."
+  marks:
+    - { flag: fear-and-hurry, quote: "trying to take money from your card right now" }
+    - { flag: asks-sms-code, quote: "Tell me the SMS code" }
+    - { flag: safe-account, quote: "Move the rest to a safe account" }
+    - { flag: dont-tell-anyone, quote: "don’t tell anyone about this call" }

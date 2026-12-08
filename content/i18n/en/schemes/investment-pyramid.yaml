@@ -1,0 +1,58 @@
+id: investment-pyramid
+lang: en
+status: draft
+title: "“Invest a little, get a lot”"
+summary: "An ad promises big income from “investments”, meaning putting your money into something so it grows. A “personal adviser” takes your money and talks you into a loan. You can't take anything out."
+story: [
+  "An ad on social media says: “Pensioners are earning from investments”.",
+  "You leave your number. A “financial expert” or a “personal adviser” calls you.",
+  "He asks you to invest a little. In your “personal account”, the money “grows” fast.",
+  "Then he talks you into investing more and even taking out a loan.",
+  "You can't withdraw the money: they ask for a “commission”, a “tax” or an “unlocking fee”."
+]
+red_flags:
+  - { id: guaranteed-profit, text: "They promise a high, guaranteed income", why: "No one can guarantee a high profit." }
+  - { id: celebrity-ad, text: "A celebrity or a TV presenter appears in the ad", why: "A celebrity's face and voice can be faked, and this is called a “deepfake”." }
+  - { id: loan-to-invest, text: "They advise you to take out a loan to invest", why: "The scammers will take the money, and you will be left with the loan to repay." }
+  - { id: pay-to-withdraw, text: "They ask you to pay before you can withdraw your money", why: "If they demand money for a withdrawal, your money is already gone." }
+  - { id: personal-curator, text: "A “personal adviser” writes to you in a messenger", why: "The “adviser” works for the scammers and coaxes money out of you." }
+what_to_do: [
+  "Don't send money to “investments” you saw in ads.",
+  "Talk to your family before you invest in anything.",
+  "Don't take out loans on the advice of strangers.",
+  "Set up a self-ban on loans.",
+  "If you have already invested, report it to the police: {fact:police-102}."
+]
+bait:
+  - { title: "Bulaqbas Invest", body: "Find out how pensioners add to their income." }
+  - { title: "New message", body: "Your personal consultant has answered your question." }
+  - { title: "Your savings", body: "See how much your savings could have earned." }
+scene: {
+  sender: "Bulaqbas Invest adviser",
+  opening: [
+    "Hello! I'm your personal adviser. How much would you like to earn a month?",
+    "Our smart platform brings in income every day.",
+    "To start, you need to invest {amount}."
+  ]
+}
+examples: [
+  "Bulaqbas Invest helps pensioners earn. Invest {amount} and get income every day.",
+  "Investments in oil and gas for ordinary people! Income several times higher than a bank deposit. Leave a request: {link}",
+  "How much would you like to earn a month? I'm your personal adviser, I'll explain everything.",
+  "Your balance has already grown! To withdraw the profit, pay the fee of {amount}.",
+  "To withdraw funds, you need to unlock your account. It's a one-time payment.",
+  "Your money has been frozen by a foreign bank. To unfreeze it, pay the tax.",
+  "To get more, take out a loan. It will pay for itself in a month, and the profit stays with you.",
+  "The smart platform trades currency on its own. No risk, guaranteed income.",
+  "A famous TV host has explained how to earn money on a new platform. Watch the video: {link}",
+  "I'm an expert from a foreign financial company. We buy and sell currency and pay out the profit in tenge."
+]
+
+lesson_example:
+  text: "Hello! I’m your personal curator at Bulaqbas Invest. Did you come from the ad with the famous TV host? The platform guarantees income every day, with no risk. No money? Take out a loan, it will pay off quickly. You can withdraw profit after paying the tax."
+  marks:
+    - { flag: personal-curator, quote: "I’m your personal curator" }
+    - { flag: celebrity-ad, quote: "the ad with the famous TV host" }
+    - { flag: guaranteed-profit, quote: "guarantees income every day, with no risk" }
+    - { flag: loan-to-invest, quote: "Take out a loan" }
+    - { flag: pay-to-withdraw, quote: "after paying the tax" }

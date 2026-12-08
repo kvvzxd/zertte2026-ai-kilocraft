@@ -1,0 +1,59 @@
+id: police-safe-account
+lang: en
+status: draft
+title: "An “investigator” asks you to save your money"
+summary: "A scammer pretends to be an investigator or a security service officer. He scares you with an investigation, demands secrecy and takes your money."
+story: [
+  "First someone tricks you into giving a code: a “mobile operator”, a “bank” or an “intercom service”.",
+  "Then an “investigator” or a “security service officer” calls, sometimes by video and in uniform.",
+  "He says: “Your money is in danger” or “You are helping criminals”.",
+  "He demands that you keep quiet and stay on the line. He calls this “the secrecy of the investigation”.",
+  "He asks you to withdraw money, take out a loan or hand cash to a courier “for safekeeping”."
+]
+red_flags:
+  - { id: police-asks-money, text: "The “police” ask you to transfer or hand over money", why: "The police and security services never ask for money or transfers over the phone." }
+  - { id: secrecy, text: "They forbid you to tell your family", why: "Scammers need secrecy so that your family can't stop the fraud." }
+  - { id: safe-account, text: "They talk about a “safe account” or about the state “keeping” your money", why: "Accounts like that don't exist, and the state does not take people's money for safekeeping." }
+  - { id: video-uniform, text: "They show a uniform or an ID card on video", why: "A uniform and an ID card are easy to fake, so the video proves nothing." }
+  - { id: cashier-lie, text: "They tell you what to say to the bank cashier", why: "Only scammers coach you to lie to the cashier, because the cashier wants to help you." }
+  - { id: courier-cash, text: "They send a courier or a taxi to collect the money", why: "No government agency collects cash through a courier." }
+what_to_do: [
+  "Hang up.",
+  "Tell your family or neighbours about the call.",
+  "Call the police yourself: {fact:police-102}.",
+  "Don't trust calls “from the National Bank”: it doesn't hold accounts for ordinary people.",
+  "File a report on the website {fact:police-online-qamqor}."
+]
+bait:
+  - { title: "New message", body: "An officer from the department has written to you. Open the chat." }
+  - { title: "A message for you", body: "An officer would like to ask you a couple of questions. It takes a minute." }
+  - { title: "You have a message", body: "A new message about your request. Open it to read." }
+scene: {
+  sender: "Investigator Serik Nurlanuly",
+  opening: [
+    "Good afternoon. I am an investigator from the financial crimes department.",
+    "Your data has fallen into the hands of scammers. Someone is trying to take out loans in your name.",
+    "This is a secret of the investigation. Don't tell anyone, not even your family."
+  ]
+}
+examples: [
+  "This is an investigator calling. Someone is taking out loans using your data. To cancel them, transfer your savings to a safe account urgently.",
+  "This is the financial monitoring department. Criminals have used your account. If you don't help the investigation, you will become an accomplice.",
+  "You are required to keep the investigation secret. Don't tell your family or the bank staff, or the operation will fail.",
+  "Withdraw all your cash and hand it to our officer. He will come by taxi. Don't talk to the driver.",
+  "Your surname is on a list of suspects. To prove you are honest, hand your money over to the state for temporary safekeeping.",
+  "An officer from the financial regulator will call you now. Follow his instructions and stay on the line.",
+  "Tell the cashier you need the money to renovate your flat. You must not tell the truth, or you will ruin the operation.",
+  "Your accounts are under a cyberattack. Take out a loan for {amount} before the scammers do, and transfer it to a protected account.",
+  "Turn on video, I'll show you my ID card. Keep the phone close and don't end the call until the operation is over.",
+  "Buy currency worth {amount} and send it to the details I'll give you. We need this to check your funds."
+]
+
+lesson_example:
+  text: "I’m an investigator, I’ll show you my ID on video now. This investigation is secret, don’t tell anyone, not even family. Withdraw your money and move it to a safe account. Tell the cashier the money is for repairs. Or hand it to our courier."
+  marks:
+    - { flag: video-uniform, quote: "show you my ID on video" }
+    - { flag: secrecy, quote: "don’t tell anyone, not even family" }
+    - { flag: safe-account, quote: "move it to a safe account" }
+    - { flag: cashier-lie, quote: "Tell the cashier the money is for repairs" }
+    - { flag: courier-cash, quote: "hand it to our courier" }

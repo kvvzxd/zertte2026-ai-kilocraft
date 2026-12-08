@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName" translatable="false">SaqBol</string>
+    <string name="channelId" translatable="false">saqbol</string>
+
+    <string name="channelName">Сообщения SaqBol</string>
+    <string name="channelDescription">Учебные атаки, напоминания и новости семьи</string>
+    <string name="shareTitle">Поделиться</string>
+
+    <string name="shortcutCheckShort">Проверить</string>
+    <string name="shortcutCheckLong">Проверить сообщение</string>
+    <string name="shortcutLessonsShort">Уроки</string>
+    <string name="shortcutLessonsLong">Уроки о мошенниках</string>
+</resources>

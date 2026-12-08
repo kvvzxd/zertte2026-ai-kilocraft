@@ -1,0 +1,54 @@
+id: utility-meter
+lang: en
+status: draft
+title: "“Meter replacement”: a call from the “utility service”"
+summary: "A scammer calls in the name of a utility service and says your meter needs replacing or registering. They ask for the SMS code, and then the “bank” or the “police” call."
+story: [
+  "A “utility service employee” calls. He asks whether you own your home.",
+  "He says: “Your meter has expired and needs replacing” or “You left a request”.",
+  "He asks you to tell him the SMS code “to book you in”.",
+  "This code gives access to your government services account and your bank.",
+  "Then the “bank” or the “police” call: “There is a loan in your name, save your money”."
+]
+red_flags:
+  - { id: code-for-meter, text: "They ask for an SMS code to replace a meter", why: "A utility service does not need an SMS code." }
+  - { id: urgent-fine, text: "“It's urgent, or you'll be fined”", why: "You can see when the meter is due for its official check in the meter's passport." }
+  - { id: you-left-request, text: "“You left a request”", why: "If you don't remember making a request, there wasn't one." }
+  - { id: second-call, text: "Next, the “bank” or the “police” call", why: "This is the second part of the same scam: scammers work as a team." }
+what_to_do: [
+  "Hang up.",
+  "Call the utility service on the number from your bill.",
+  "Never tell anyone the SMS code.",
+  "If you gave it, call your bank on the number on the card and set up a self-ban on loans.",
+  "Report it to the police: {fact:police-102}."
+]
+bait:
+  - { title: "Shuaq Kommunal", body: "You have a new message about the meters in your building." }
+  - { title: "News about your building", body: "Planned works in your building. Find out when the technician will come." }
+  - { title: "Shuaq Kommunal: discount", body: "Check whether you are entitled to a heating discount." }
+scene: {
+  sender: "Shuaq Kommunal, customer department",
+  opening: [
+    "Hello! Shuaq Kommunal here. Your water meter has expired.",
+    "We'll book you a free replacement. A code is about to arrive, please tell me the code."
+  ]
+}
+examples: [
+  "Hello, Shuaq Kommunal here. Under a state programme we replace meters for free. To book, tell me the code from the SMS.",
+  "Your heat meter needs to be registered. You left a request, please confirm it with the code.",
+  "You owe money for electricity. We'll arrange a discount if you tell me the confirmation code.",
+  "Your meter is past its check date. If you don't replace it urgently, you will get a big fine.",
+  "This is the intercom service. We're installing a new intercom and need the code from the SMS to register you.",
+  "Tell me, do you own the flat or rent it? To replace the meter, confirm that you are the owner with the code.",
+  "Don't tell me the code. After the beep, read it out to the robot, this is an automated recording.",
+  "We tested the water in your building, and it's dirty. Put in a filter urgently, the technician will come today.",
+  "We'll send you a code. Read it out to me, and the technician will come tomorrow to replace the meter."
+]
+
+lesson_example:
+  text: "Hello! Shuaq Kommunal. You left a request to replace your water meter. If you don’t replace it urgently, there will be a fine. A code is coming now — read it out to book. Then the bank will contact you."
+  marks:
+    - { flag: you-left-request, quote: "You left a request" }
+    - { flag: urgent-fine, quote: "If you don’t replace it urgently, there will be a fine" }
+    - { flag: code-for-meter, quote: "read it out to book" }
+    - { flag: second-call, quote: "the bank will contact you" }

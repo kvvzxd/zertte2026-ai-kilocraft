@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the launcher icon. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_shortcut_check"
+        android:shortcutId="check"
+        android:shortcutLongLabel="@string/shortcutCheckLong"
+        android:shortcutShortLabel="@string/shortcutCheckShort">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://saqbol.kilocraft.org/check"
+            android:targetClass="org.kilocraft.saqbol.MainActivity"
+            android:targetPackage="org.kilocraft.saqbol" />
+        <categories android:name="android.intent.category.LAUNCHER" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_shortcut_lessons"
+        android:shortcutId="lessons"
+        android:shortcutLongLabel="@string/shortcutLessonsLong"
+        android:shortcutShortLabel="@string/shortcutLessonsShort">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://saqbol.kilocraft.org/lessons"
+            android:targetClass="org.kilocraft.saqbol.MainActivity"
+            android:targetPackage="org.kilocraft.saqbol" />
+        <categories android:name="android.intent.category.LAUNCHER" />
+    </shortcut>
+</shortcuts>

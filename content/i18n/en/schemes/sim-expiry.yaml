@@ -1,0 +1,55 @@
+id: sim-expiry
+lang: en
+status: draft
+title: "“Your SIM card is expiring”"
+summary: "A “mobile operator” calls and threatens to cut off your number. They ask for the SMS code, and with it scammers get into your government services account and your bank."
+story: [
+  "A “mobile operator” calls. He knows your name.",
+  "He says: “Your number is expiring and will be cut off for good”.",
+  "He promises to renew the number and asks you to tell him the SMS code.",
+  "With this code, scammers get into your government services account, your account with the operator or your bank.",
+  "Then the “bank” or the “police” call and ask you to move your money to a “safe account”."
+]
+red_flags:
+  - { id: sim-expiry, text: "They say your number or SIM card is “expiring”", why: "An operator does not renew numbers with an SMS code." }
+  - { id: asks-sms-code, text: "They ask you to tell them the SMS code", why: "The SMS code is the key to your government services account and your bank." }
+  - { id: code-to-robot, text: "They ask you to read the code out to a “robot”", why: "Never tell the code to a person or to an answering machine: the “robot” works for the scammers too." }
+  - { id: second-call, text: "Next, the “bank” or the “police” call", why: "Scammers work as a team, and the second call continues the same scam." }
+what_to_do: [
+  "Hang up.",
+  "Call your operator yourself on the number from your contract or from the official website.",
+  "If you already gave the code, call your bank right away on the number on your card.",
+  "Set up a self-ban on loans.",
+  "Report it to the police: {fact:police-102}."
+]
+bait:
+  - { title: "Zhelken Mobile", body: "You have a new message from your operator. Open it to read." }
+  - { title: "Zhelken Mobile: your plan", body: "We have prepared a good-value plan for you. See the terms." }
+  - { title: "News about your number", body: "There is news about your phone number. Open it." }
+scene: {
+  sender: "Zhelken Mobile, customer department",
+  opening: [
+    "Hello! This is Zhelken Mobile. Your number expires today.",
+    "We'll renew it so that it isn't cut off. Tell me the code from the SMS."
+  ]
+}
+examples: [
+  "Hello, this is your operator, Zhelken Mobile. Your SIM card is expiring. To renew it, tell me the code from the SMS.",
+  "Your number will be blocked and deleted with no way to restore it. To keep it, read out the confirmation code.",
+  "Zhelken Mobile: renew your number by the end of the day, or it will go to another customer. Answer the specialist's call.",
+  "We are running a survey about call quality. Which banks do you use? A code will arrive now, tell me the code to take part.",
+  "Don't tell me the code. After the beep, read it out to the voice robot. It's safe.",
+  "You will get an SMS from the Azamat Terezesi portal now. Don't worry, that's how the contract is renewed.",
+  "To renew your number, send a photo of your ID card and pass a video check in the chat.",
+  "Your number has been renewed. The bank's security service will contact you now. Follow their instructions.",
+  "Zhelken Mobile: your number will be disconnected. Confirm the renewal at {link}.",
+  "Will you keep using this number? Then it needs to be renewed. Tell me the four digits from the SMS."
+]
+
+lesson_example:
+  text: "Hello! Zhelken Mobile. Your number expires today. To extend it, tell me the SMS code. Or read it out to our robot after the beep. Then your bank will call you to check."
+  marks:
+    - { flag: sim-expiry, quote: "Your number expires today" }
+    - { flag: asks-sms-code, quote: "tell me the SMS code" }
+    - { flag: code-to-robot, quote: "read it out to our robot" }
+    - { flag: second-call, quote: "your bank will call you to check" }

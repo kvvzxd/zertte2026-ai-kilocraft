@@ -1,0 +1,56 @@
+id: fake-medicine
+lang: en
+status: draft
+title: "“Miracle remedy” and “compensation for medicines”"
+summary: "Older people get calls promising “compensation” for medicines they bought earlier, but first they must pay a “fee”. Or someone sells them a “miracle remedy” in instalments."
+story: [
+  "A “lawyer” or a “social worker” calls. They ask which medicines you have bought.",
+  "They say: “The seller has been punished. You are owed compensation”.",
+  "To get the money, you have to pay an “insurance fee” or a “duty”.",
+  "Then “the compensation grows”, and they ask you to pay again, but the money never comes.",
+  "Another version: they sell you a “miracle remedy” as a course, in instalments and at a hugely inflated price."
+]
+red_flags:
+  - { id: pay-to-receive, text: "You have to pay first to get the compensation", why: "Real payouts don't require any fees." }
+  - { id: miracle-cure, text: "They promise a “miracle” and quick results", why: "Miracle remedies don't exist, and only your doctor can prescribe treatment." }
+  - { id: only-today, text: "“Discount today only”, “only two packs left”", why: "They rush you so you buy before you can ask your doctor." }
+  - { id: phone-sale, text: "They sell over the phone, as a course and in instalments", why: "Medicines are not sold by phone, and a dietary supplement is a food additive that does not count as medicine." }
+  - { id: roles-chain, text: "A “lawyer”, a “finance specialist” and a “treasurer” join in", why: "A chain of “specialists” is a common trick that makes it easier for scammers to pressure you." }
+what_to_do: [
+  "Don't pay any “fees” for compensation.",
+  "Before you buy anything, talk to your doctor and your family.",
+  "If they rush you, hang up.",
+  "Ask about schemes like this at the National Bank contact centre: {fact:nbrk-contact-1477}.",
+  "If you have already paid, report it to the police: {fact:police-102}."
+]
+bait:
+  - { title: "You are owed compensation", body: "Find out how much you could get back for past purchases." }
+  - { title: "A gift for pensioners", body: "A special offer for you. Take a look." }
+  - { title: "New message", body: "The social department has left you a message." }
+scene: {
+  sender: "“Consumer Protection Department”",
+  opening: [
+    "Hello! Have you bought vitamins or medicines from us before?",
+    "A court has punished the seller. You are owed compensation of {amount}.",
+    "All that's left is to pay the insurance fee."
+  ]
+}
+examples: [
+  "Hello, have you ordered vitamins from us before? The company that sold them has been exposed, and you are owed compensation of {amount}.",
+  "The court has ordered the money to be returned to people who bought medicines. To receive your payout, pay the insurance fee of {amount}.",
+  "Your compensation has grown. To receive it, you also need to pay for verification and the transfer.",
+  "A new remedy for energy from well-known specialists. Today only: the full course at a discount, with delivery.",
+  "This is the Health Institute. Pensioners get a special price. We can set up instalments right over the phone.",
+  "Only two packs left at the sale price. The courier will bring them today, pay in cash.",
+  "Congratulations! As a buyer of our vitamins, you are in a prize draw for a car. To take part, pay the entry fee.",
+  "This is the lawyer speaking. I'll put you through to our finance specialist, he will explain how to get the money.",
+  "Compensation for the supplements you bought earlier has been approved. All that's left is to pay the duty using the details at {link}."
+]
+
+lesson_example:
+  text: "Hello! Have you bought vitamins from us before? A court punished the seller, and you are owed {amount} in compensation. First pay the insurance fee. I’ll put you through to our lawyer now. We also have a new remedy: joints like in your youth in a week. The discount is today only."
+  marks:
+    - { flag: pay-to-receive, quote: "First pay the insurance fee" }
+    - { flag: roles-chain, quote: "put you through to our lawyer" }
+    - { flag: miracle-cure, quote: "joints like in your youth in a week" }
+    - { flag: only-today, quote: "The discount is today only" }

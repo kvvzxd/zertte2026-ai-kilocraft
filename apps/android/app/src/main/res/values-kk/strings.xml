@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channelName">SaqBol хабарламалары</string>
+    <string name="channelDescription">Оқу шабуылдары, еске салғыштар және отбасы жаңалықтары</string>
+    <string name="shareTitle">Бөлісу</string>
+
+    <string name="shortcutCheckShort">Тексеру</string>
+    <string name="shortcutCheckLong">Хабарламаны тексеру</string>
+    <string name="shortcutLessonsShort">Сабақтар</string>
+    <string name="shortcutLessonsLong">Алаяқтар туралы сабақтар</string>
+</resources>

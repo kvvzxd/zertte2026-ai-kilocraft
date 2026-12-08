@@ -1,0 +1,56 @@
+id: messenger-takeover
+lang: en
+status: draft
+title: "Messenger hijacking: “send me the code”, “vote for my niece”"
+summary: "Scammers want to get into your messenger: they ask you to forward a code or to “vote” through a link. Then they ask your friends for money in your name."
+story: [
+  "Someone you know writes: “Vote for my niece” and sends a link.",
+  "Or like this: “I put in your number by mistake, forward me the code”.",
+  "The website asks for your phone number and the SMS code.",
+  "With this code, scammers take over your account, that is, your profile in the messenger.",
+  "Using your name, they ask your friends and family for money."
+]
+red_flags:
+  - { id: forward-code, text: "They ask you to forward a code you received", why: "Whoever gets this code can log into your account and read your messages." }
+  - { id: vote-link, text: "They ask you to vote through a link", why: "Voting doesn't need a code, so a request for one means they want to take over your account." }
+  - { id: delete-account-threat, text: "“Support” threatens to delete your account", why: "Real support doesn't write like that and doesn't ask for codes." }
+  - { id: code-not-requested, text: "A code arrived that you didn't ask for", why: "It means someone is trying to log into your account." }
+  - { id: friend-asks-money, text: "A friend suddenly asks to borrow money", why: "Their account may have been taken over, and a scammer is writing to you." }
+what_to_do: [
+  "Never forward codes to anyone.",
+  "Turn on two-step verification. It is a second password for your messenger.",
+  "Open the “Linked devices” list and log out of any devices that are not yours.",
+  "Before you send money, call your friend.",
+  "If your account was taken over, warn the people you know and report it to the police: {fact:police-102}."
+]
+bait:
+  - { title: "New message", body: "Someone you know is asking for a small favour. Open the chat." }
+  - { title: "You're invited to vote", body: "A friend asks you to support a girl in a drawing contest." }
+  - { title: "Message from a friend", body: "“Hi! Is that you in the photo?”" }
+scene: {
+  sender: "Gulnara (friend)",
+  opening: [
+    "Hi! Could you help me, please? Vote for my niece in a drawing contest.",
+    "She needs just a few more votes to win. Here's the link: {link}"
+  ]
+}
+examples: [
+  "Hi! Please vote for my niece Nastya. She's just a few votes short of winning: {link}",
+  "Our girl is in a drawing contest. Support her with your vote, it only takes a minute: {link}",
+  "Oops, I entered your number by mistake when I was logging in. Did you get a code? Please forward it to me.",
+  "Hi, I'm booking a table at a café and the code will come to your number. Send it to me.",
+  "Messenger support: we have received a request to delete your account. You can cancel it within a day at {link}.",
+  "New notification: to see the photo, confirm your number and enter the code at {link}.",
+  "Is that you in the photo? Take a look: {link}",
+  "Hi! Lend me {amount} until tonight, my account has been blocked. Please send it to this number.",
+  "To vote, enter your phone number and the SMS code. This protects against fake votes.",
+  "Hi, I urgently need help. I can't call, send it to a friend's card, I'll pay you back tonight."
+]
+
+lesson_example:
+  text: "Hi! Vote for my niece using the link: {link}. You’ll get a code now, please forward it to me. And lend me {amount} until tomorrow, I really need it."
+  marks:
+    - { flag: vote-link, quote: "Vote for my niece using the link" }
+    - { flag: code-not-requested, quote: "You’ll get a code now" }
+    - { flag: forward-code, quote: "forward it to me" }
+    - { flag: friend-asks-money, quote: "lend me {amount} until tomorrow" }

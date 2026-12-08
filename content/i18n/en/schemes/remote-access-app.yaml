@@ -1,0 +1,54 @@
+id: remote-access-app
+lang: en
+status: draft
+title: "“Install the protection app”"
+summary: "They ask you to install an app or turn on screen sharing “for protection”. This gives the scammer control of your phone."
+story: [
+  "The “bank”, the “mobile operator” or a “support specialist” calls.",
+  "They say your account is in danger or your details need updating.",
+  "They send a file or a link to a “protection app”.",
+  "Or they ask you to turn on screen sharing: “I'll help you fill in the application”.",
+  "Now the scammer can see your codes and controls your banking app himself."
+]
+red_flags:
+  - { id: install-by-request, text: "They ask you to install an app from a link or a file", why: "Install apps yourself, and only from the official store." }
+  - { id: screen-share, text: "They ask you to turn on screen sharing", why: "When you share your screen, a stranger sees everything on your phone, even SMS codes." }
+  - { id: remote-control, text: "They say: “I'll do everything for you”", why: "He wants to control your phone from far away, and banks don't work like that." }
+  - { id: file-in-messenger, text: "The file to install comes in a messenger", why: "Banks and government agencies don't send installation files through messengers." }
+what_to_do: [
+  "Don't install anything because a caller asks you to.",
+  "If you have already installed it, turn off the internet and switch the phone off.",
+  "Call your bank on the number on the back of your card.",
+  "Report it to the police: {fact:police-102}."
+]
+bait:
+  - { title: "Zhelken Mobile", body: "A new discount on your mobile plan is available. Find out more." }
+  - { title: "Tansholpan Bank", body: "Your personal assistant is ready to answer your questions." }
+  - { title: "Message from support", body: "A specialist is waiting in the chat to help with your application." }
+scene: {
+  sender: "Tansholpan Bank support",
+  opening: [
+    "Hello! We can see a threat to your account.",
+    "Install the “Qorgan Komek” app. It will protect your money and cancel the transaction."
+  ]
+}
+examples: [
+  "To protect your funds, install the “Qorgan Komek” app urgently. Link: {link}. After installing it, tell me the number on the screen.",
+  "Tansholpan Bank: someone is taking out a loan in your name. To cancel the application, download the cancellation app from {link}.",
+  "Hello, this is Zhelken Mobile. Your internet contract has expired. Update your details through the app, we have sent the file to your chat.",
+  "Please turn on screen sharing. I'll check your device and help you fill in the application.",
+  "Don't worry, I'll do everything myself. Press “Allow” and put the phone down next to you.",
+  "To get a pensioner's discount card, install our app. You can't get the card without it.",
+  "Akbidai Bank specialist: your phone is infected. Install the protection program {link}, or the money will be taken from your account.",
+  "Has the app downloaded? Open it and give it all the permissions. This is needed for double protection.",
+  "See the document about your request: {link}. To open it, install the viewer program.",
+  "Zhelken Mobile is giving you a discount on home internet. To get it, download the file from the link {link}."
+]
+
+lesson_example:
+  text: "Hello! Tansholpan Bank support. We see a threat to your account. Install the Qorgan Komek app from the file I sent here. Then turn on screen sharing. After that I’ll do everything for you myself."
+  marks:
+    - { flag: install-by-request, quote: "Install the Qorgan Komek app" }
+    - { flag: file-in-messenger, quote: "from the file I sent here" }
+    - { flag: screen-share, quote: "turn on screen sharing" }
+    - { flag: remote-control, quote: "I’ll do everything for you myself" }

@@ -1,0 +1,60 @@
+{
+	admin off
+	auto_https off
+	servers {
+		# I5: cloudflared runs in the Docker network (private range). Only then is
+		# CF-Connecting-IP trusted as the real client IP.
+		trusted_proxies static private_ranges
+		client_ip_headers CF-Connecting-IP X-Forwarded-For
+	}
+}
+
+:8080 {
+	# gzip is enough: Cloudflare recompresses (br/zstd) at the edge for clients that support it.
+	encode gzip
+
+	# X3: security headers. TLS terminates at Cloudflare.
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://lh3.googleusercontent.com; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'"
+		-Server
+	}
+
+	# W2: hashed assets are immutable; everything else (index.html, sw.js, manifest) must revalidate,
+	# which also keeps Cloudflare's edge from caching sw.js.
+	@immutable path /assets/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+	@mutable not path /assets/* /api/* /sw.js /workbox-*.js /manifest.webmanifest
+	header @mutable Cache-Control "no-cache"
+	# Seen live 17.11: Cloudflare rewrote "no-cache" on sw.js to max-age=14400 and cached it at the edge.
+	# no-store is honoured by Cloudflare (no edge cache, no Browser-TTL override).
+	@nostore path /sw.js /workbox-*.js /manifest.webmanifest
+	header @nostore Cache-Control "no-store"
+
+	# Landing download (scripts/publish-apk.mjs). Go's mime table has no .apk; without the explicit type some
+	# Android browsers save it as .bin. Missing file → 404, never the SPA shell.
+	handle /download/* {
+		root * /srv
+		@apk path *.apk
+		header @apk Content-Type "application/vnd.android.package-archive"
+		header @apk Content-Disposition "attachment; filename=\"SaqBol.apk\""
+		file_server
+	}
+
+	handle /api/* {
+		reverse_proxy api:3000 {
+			# I5: overwrite whatever the client sent.
+			header_up X-Real-IP {client_ip}
+		}
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

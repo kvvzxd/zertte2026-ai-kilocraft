@@ -1,0 +1,58 @@
+id: classifieds-fake-buyer
+lang: en
+status: draft
+title: "A “buyer” sends you a payment link"
+summary: "You are selling something, and a “buyer” agrees at once and sends a link to “receive the payment”. The page steals your card details."
+story: [
+  "You put something up for sale on a classifieds website.",
+  "A “buyer” writes to you in a messenger app. He doesn't haggle and agrees straight away.",
+  "He says he is in another city. He will pay online and order delivery.",
+  "He sends a link to “Receive your money”. The page asks for your card number, the three digits on the back and a code.",
+  "Instead of money coming in, money is taken from your card."
+]
+red_flags:
+  - { id: leave-platform, text: "They ask you to move from the website chat to a messenger app", why: "Once you are in a messenger, the classifieds website can no longer protect you." }
+  - { id: receive-link, text: "They send a link “to receive the payment”", why: "Your card number is enough to receive a transfer, so you don't need a link." }
+  - { id: cvv-to-receive, text: "To receive the money, they ask for the three digits on the back of your card", why: "These digits are only used for paying, so the money will be taken from your card." }
+  - { id: no-bargain, text: "The buyer doesn't haggle and can't come in person", why: "A scammer doesn't haggle because he doesn't need the item." }
+  - { id: remove-ad, text: "They ask you to take the ad down before paying", why: "This rushes you, although the buyer has not even seen the item." }
+what_to_do: [
+  "Talk to buyers only in the classifieds website's own chat.",
+  "Don't open links “to receive payment”.",
+  "Never tell anyone the three digits on the back of your card or any codes.",
+  "Meet the buyer in person, or accept a transfer to your card number.",
+  "If you entered your details, call your bank on the number on your card, and call the police: {fact:police-102}."
+]
+bait:
+  - { title: "Zhariyala", body: "A buyer has sent a new message about your ad." }
+  - { title: "Someone likes your ad", body: "A buyer is ready to collect the item today. Reply to them." }
+  - { title: "New response", body: "Someone wants to buy your item. Open the chat." }
+scene: {
+  sender: "Buyer Yerlan",
+  opening: [
+    "Hello! Is the sofa still for sale? I'll take it, no haggling.",
+    "I'm in another city right now. I'll pay and order delivery through Shabdar Courier.",
+    "Here's the link, you can get your money there: {link}"
+  ]
+}
+examples: [
+  "Hello, is the item still available? I'll take it without haggling. I'm in another city, I'll pay online with delivery.",
+  "I've already paid. To get the money, follow the link and enter your card details: {link}",
+  "I've booked delivery through Shabdar Courier. Fill in the payment recipient form: {link}",
+  "I'll pay a deposit through the site's “Pay in advance” feature so the car isn't sold to someone else. Here's the link {link}.",
+  "Sending you a screenshot from Zhariyala support: the payment went through, you just need to confirm receipt.",
+  "To receive the transfer, enter your card number, expiry date and the three digits on the back.",
+  "Let's continue in a messenger, it's awkward here. Write to me at {phone}.",
+  "Please take the ad down, I've already paid for everything. You just need to confirm with the SMS code.",
+  "I'm the company accountant, we pay from a business account. I need your card number, expiry date and the code on the back.",
+  "Did you get a code? That's the code for receiving the payment. Read it out to me and the money will be credited."
+]
+
+lesson_example:
+  text: "Hello! I’ll take your sofa, no haggling. Let’s move to a messenger instead. I’ll pay, and you’ll receive the money through the link: {link}. Enter your card number and the three digits on the back. And take the ad down, I’m buying it."
+  marks:
+    - { flag: no-bargain, quote: "I’ll take your sofa, no haggling" }
+    - { flag: leave-platform, quote: "move to a messenger" }
+    - { flag: receive-link, quote: "receive the money through the link" }
+    - { flag: cvv-to-receive, quote: "the three digits on the back" }
+    - { flag: remove-ad, quote: "take the ad down" }

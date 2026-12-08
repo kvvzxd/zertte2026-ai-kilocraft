@@ -1,0 +1,12 @@
+# I2: LF everywhere — CRLF scripts break inside Linux containers.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.jks binary
+*.keystore binary
+*.bat text eol=crlf
+*.mp4 binary
+*.jar binary

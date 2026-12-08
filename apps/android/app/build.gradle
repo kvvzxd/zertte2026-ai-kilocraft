@@ -1,0 +1,100 @@
+import groovy.json.JsonSlurper
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+
+plugins {
+    id 'com.android.application'
+}
+
+// The live site this shell loads (PITFALLS N2: same origin → first-party cookies, one deploy updates both).
+def host = 'saqbol.kilocraft.org'
+def secretsDir = rootProject.file('../../secrets')
+
+// Release signing key lives outside git: secrets/android/{saqbol-release.jks,keystore.properties}.
+def keystorePropsFile = new File(secretsDir, 'android/keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) keystorePropsFile.withInputStream { keystoreProps.load(it) }
+
+// N1: native Google sign-in asks for an ID token for the *web* OAuth client that Better Auth verifies.
+def googleOauthFile = new File(secretsDir, 'google-oauth.json')
+def googleWebClientId = ''
+if (googleOauthFile.exists()) {
+    def json = new JsonSlurper().parse(googleOauthFile)
+    googleWebClientId = (json.web ?: json.installed ?: json).client_id ?: ''
+}
+
+// N3: FCM config. Without it the app still builds; push then reports "unsupported".
+def googleServicesSrc = new File(secretsDir, 'android/google-services.json')
+def googleServicesDst = file('google-services.json')
+if (googleServicesSrc.exists()) {
+    Files.copy(googleServicesSrc.toPath(), googleServicesDst.toPath(), StandardCopyOption.REPLACE_EXISTING)
+    apply plugin: 'com.google.gms.google-services'
+} else if (googleServicesDst.exists()) {
+    apply plugin: 'com.google.gms.google-services'
+}
+
+android {
+    namespace 'org.kilocraft.saqbol'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'org.kilocraft.saqbol'
+        minSdk 24
+        targetSdk 36
+        versionCode 3
+        versionName '0.2.1'
+
+        manifestPlaceholders = [hostName: host]
+        buildConfigField 'String', 'HOST', "\"${host}\""
+        buildConfigField 'String', 'GOOGLE_WEB_CLIENT_ID', "\"${googleWebClientId}\""
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropsFile.exists()) {
+                storeFile new File(keystorePropsFile.parentFile, keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (keystorePropsFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+
+    androidResources {
+        localeFilters += ['ru', 'kk', 'en']
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.17.0'
+    implementation 'androidx.activity:activity:1.11.0'
+    implementation 'androidx.webkit:webkit:1.14.0'
+    implementation 'androidx.core:core-splashscreen:1.0.1'
+    implementation 'androidx.credentials:credentials:1.5.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+    implementation platform('com.google.firebase:firebase-bom:34.4.0')
+    implementation 'com.google.firebase:firebase-messaging'
+}

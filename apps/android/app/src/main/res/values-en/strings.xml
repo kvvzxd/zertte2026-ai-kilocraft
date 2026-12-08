@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channelName">SaqBol messages</string>
+    <string name="channelDescription">Practice attacks, reminders and family news</string>
+    <string name="shareTitle">Share</string>
+
+    <string name="shortcutCheckShort">Check</string>
+    <string name="shortcutCheckLong">Check a message</string>
+    <string name="shortcutLessonsShort">Lessons</string>
+    <string name="shortcutLessonsLong">Lessons about scams</string>
+</resources>

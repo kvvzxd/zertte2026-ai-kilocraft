@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From the web manifest (theme_color / background_color). -->
+<resources>
+    <color name="brand">#0EA5E9</color>
+    <color name="background">#F4FAFF</color>
+    <color name="iconBackground">#0EA5E9</color>
+</resources>

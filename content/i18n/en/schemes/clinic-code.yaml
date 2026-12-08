@@ -1,0 +1,54 @@
+id: clinic-code
+lang: en
+status: draft
+title: "A call “from the clinic”: booking with a code"
+summary: "Someone calls “from your clinic” and offers a free check-up. They ask for the SMS code “to book you in”, and with it they get into your government services account and your bank."
+story: [
+  "A “nurse” or a “clinic receptionist” calls you.",
+  "She offers a free check-up or a doctor's appointment at a time that suits you.",
+  "She says: “A code is about to arrive. Tell me the code to confirm the booking”.",
+  "But the code opens your government services account or your bank to the scammers.",
+  "Then the “bank” or the “police” call: “Someone is taking out a loan in your name, save your money”."
+]
+red_flags:
+  - { id: code-for-appointment, text: "They ask for an SMS code to book a doctor's appointment", why: "A clinic does not need a code to book you in." }
+  - { id: free-checkup-call, text: "They call you first and offer a free check-up", why: "Scammers use a free check-up to win your trust, and then they ask for the code." }
+  - { id: knows-your-data, text: "They know your name and even your past visits to the doctor", why: "Your data may have leaked, so this does not prove the call is from your clinic." }
+  - { id: second-call, text: "Then the “bank” or the “police” call", why: "The same scam is still going: the “receptionist's” partners are calling." }
+what_to_do: [
+  "Hang up.",
+  "Call the reception of your clinic on a number you know.",
+  "Never tell anyone the SMS code.",
+  "If you gave it, call your bank right away on the number on your card and set up a self-ban on loans.",
+  "Report it to the police: {fact:police-102}."
+]
+bait:
+  - { title: "Appointment reminder", body: "A doctor has a free time slot for you. See when it is." }
+  - { title: "Clinic", body: "You are invited for a free check-up. Find out more." }
+  - { title: "New message", body: "The clinic reception has left you a message." }
+scene: {
+  sender: "Clinic reception",
+  opening: [
+    "Good afternoon! This is your clinic. You are entitled to a free check-up.",
+    "We'll book you in at a time that suits you. A code is about to arrive, please read it out to confirm."
+  ]
+}
+examples: [
+  "Hello, this is the clinic you are registered with. We invite you for a free chest X-ray. To book, tell me the code from the SMS.",
+  "You are due for your yearly check-up. I'll put you in the electronic queue, just read out the confirmation code.",
+  "This is the nurse for your area. You can have your tests done at a time that suits you. To book, just tell me the code.",
+  "Your appointment ticket is now open for booking with a doctor. Confirm the ticket with the code that is about to arrive.",
+  "If you don't confirm the booking today, the ticket will be lost and you'll have to wait a month. Please tell me the code.",
+  "You came to see us recently, and we need to update your medical record. A code from the government portal will arrive now, please read it out.",
+  "Azamat Terezesi support: someone tried to download your data. Please answer the specialist's call.",
+  "We're calling from the clinic to invite you for a screening. We've already reserved a time, you just need to confirm it with the code.",
+  "Don't tell me the code, just read it aloud after the beep. This is an automated recording."
+]
+
+lesson_example:
+  text: "Good afternoon, Aliya Serikovna! This is your clinic. You are entitled to a free check-up. You saw our GP in the spring. A code is coming now — read it out to book. Then a bank specialist will call you."
+  marks:
+    - { flag: free-checkup-call, quote: "You are entitled to a free check-up" }
+    - { flag: knows-your-data, quote: "You saw our GP in the spring" }
+    - { flag: code-for-appointment, quote: "read it out to book" }
+    - { flag: second-call, quote: "a bank specialist will call you" }

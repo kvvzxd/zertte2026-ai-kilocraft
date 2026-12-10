@@ -1,0 +1,18 @@
+id: legit-classifieds-buyer
+lang: en
+status: draft
+title: "A buyer answers your ad"
+bait:
+  - { title: "Zhariyala", body: "There is a new message about your ad." }
+  - { title: "New message", body: "A buyer is asking about your ad." }
+scene:
+  sender: "Buyer Yerzhan"
+  opening:
+    - "Hello! I’m writing about your ad on Zhariyala. Is the sofa still for sale?"
+    - "Could I come and see it on Saturday afternoon? If it suits me, I’ll take it away myself and pay in cash on the spot."
+  reply: "Great, thank you! I’ll message you on Saturday morning to agree on a time."
+  reply_doubt: "I understand, there are a lot of scams these days. Let’s do it this way: I’ll come, look at the sofa, and only then pay."
+marks:
+  - { quote: "Could I come and see it", why: "A real buyer wants to see the item with their own eyes." }
+  - { quote: "pay in cash on the spot", why: "Money changes hands when you meet. No links “to receive the payment” and no codes." }
+lesson: "A real buyer comes to look and pays when you meet. It is a scam when a “buyer” takes it without bargaining, cannot come over and sends a link so you can “receive the money”."

@@ -30,7 +30,7 @@
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
 	@mutable not path /assets/* /api/* /sw.js /workbox-*.js /manifest.webmanifest
 	header @mutable Cache-Control "no-cache"
-	# Seen live 17.11: Cloudflare rewrote "no-cache" on sw.js to max-age=14400 and cached it at the edge.
+	# Seen live: Cloudflare rewrote "no-cache" on sw.js to max-age=14400 and cached it at the edge.
 	# no-store is honoured by Cloudflare (no edge cache, no Browser-TTL override).
 	@nostore path /sw.js /workbox-*.js /manifest.webmanifest
 	header @nostore Cache-Control "no-store"

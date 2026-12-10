@@ -1,0 +1,18 @@
+id: legit-seller-answer
+lang: en
+status: draft
+title: "A seller answers about an ad"
+bait:
+  - { title: "Zhariyala", body: "The seller has answered your question." }
+  - { title: "New message", body: "A reply about the pushchair ad." }
+scene:
+  sender: "Seller Baurzhan"
+  opening:
+    - "Hello! Yes, the pushchair from my ad on Zhariyala is still for sale."
+    - "Come and have a look any day after six in the evening. Check everything, and then we settle up on the spot."
+  reply: "Great, I’ll be waiting! Text me when you are close."
+  reply_doubt: "I understand, there are lots of scams. That’s why I don’t ask for money in advance: look at the pushchair first, and only then we settle up."
+marks:
+  - { quote: "Come and have a look", why: "The seller invites you to see the item. A scammer always finds a reason why you can’t meet." }
+  - { quote: "then we settle up on the spot", why: "Money changes hands after you’ve seen everything. No prepayment “to reserve it”." }
+lesson: "An honest seller shows the item and takes the money when you meet. It is a scam when the item is suspiciously cheap, you can’t meet, and you are asked to pay in advance “to reserve” it."

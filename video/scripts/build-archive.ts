@@ -54,7 +54,6 @@ const schemes = readdirSync(join(root, 'content/schemes'))
   });
 
 const out = {
-  built: new Date().toISOString().slice(0, 10),
   modes: Object.fromEntries(Object.entries<any>(evalRes.results).map(([m, r]) => [m, { f1: r.f1, precision: r.precision, recall: r.recall, false_alarm_rate: r.false_alarm_rate }])),
   messages,
   schemes,

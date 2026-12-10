@@ -6,7 +6,7 @@ import { api } from '../lib/api';
 import { useMe, useSchemes } from '../lib/queries';
 import { CategoryTile, FlameIcon, StarIcon, TacticChip } from '../components/icons';
 import { Burst, Checklist, CountUp, FactNote, FlagCards, HopMascot, PhoneMessage, Pop, QuizStep, Stagger, StepFlow, StepTitle, pop, tappableFlags, type FlowStep } from '../components/flow';
-import { Spinner } from '../components/ui';
+import { PageError, Spinner } from '../components/ui';
 import { useI18n } from '../i18n';
 
 export type LessonData = {
@@ -49,7 +49,7 @@ export function Lesson() {
   const nav = useNavigate();
   const qc = useQueryClient();
   const { d, lang } = useI18n();
-  const { data: l, isLoading } = useQuery({ queryKey: ['lesson', id, lang], queryFn: () => api<LessonResp>(`/api/lessons/${id}`) });
+  const { data: l, isLoading, isError } = useQuery({ queryKey: ['lesson', id, lang], queryFn: () => api<LessonResp>(`/api/lessons/${id}`) });
   const { data: lessons } = useSchemes();
   const { data: me } = useMe();
   const [index, setIndex] = useState(0);
@@ -185,6 +185,7 @@ export function Lesson() {
     });
   }, [index, finishIndex, l, result, qc]);
 
+  if (isError) return <PageError />;
   if (isLoading || !l) return <Spinner />;
   return <StepFlow steps={steps} index={Math.min(index, steps.length - 1)} onIndex={setIndex} onClose={() => nav('/lessons')} />;
 }

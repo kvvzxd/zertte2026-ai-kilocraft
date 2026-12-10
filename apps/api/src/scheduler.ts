@@ -53,6 +53,13 @@ export async function schedulerTick(now = new Date()) {
       }
     }
 
+    // P8: no new message while the last one waits unopened or missed — someone who is away comes back
+    // to one message, not a stack of them.
+    const waiting = db
+      .prepare("SELECT 1 FROM attack_event WHERE user_id=? AND ((outcome='pending' AND opened_at IS NULL) OR (outcome='expired' AND outcome_reason IS NULL)) LIMIT 1")
+      .get(u.user_id);
+    if (waiting) continue;
+
     const last = db.prepare('SELECT MAX(sent_at) FROM attack_event WHERE user_id=?').pluck().get(u.user_id) as string | null;
     if (last && now.getTime() - Date.parse(last) < MIN_GAP_H * 3_600_000) continue;
     const today = localDay(u.timezone, now);

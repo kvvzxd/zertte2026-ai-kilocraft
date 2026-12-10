@@ -5,7 +5,7 @@ import { config, trustedOrigins } from './config.js';
 import { fcmEnabled } from './fcm.js';
 import { db, migrate } from './db/index.js';
 import { auth, migrateAuth } from './auth.js';
-import { listSchemes, syncSchemes } from './content.js';
+import { listSchemes, syncLegit, syncSchemes } from './content.js';
 import { clientIp, requireUser } from './http.js';
 import { llmHealth } from './llm.js';
 import { meRoutes } from './routes/me.js';
@@ -22,8 +22,11 @@ const VERSION = process.env.APP_VERSION ?? 'dev';
 await migrateAuth();
 migrate();
 const content = syncSchemes();
-console.log(`[content] schemes loaded=${content.loaded} updated=${content.updated} human baits +${seedHumanBaits()}`);
-for (const e of content.errors) console.warn(`[content] ${e}`);
+const legit = syncLegit();
+console.log(
+  `[content] schemes loaded=${content.loaded} updated=${content.updated}, genuine loaded=${legit.loaded} updated=${legit.updated}, human baits +${seedHumanBaits()}`,
+);
+for (const e of [...content.errors, ...legit.errors]) console.warn(`[content] ${e}`);
 
 const app = Fastify({
   logger: {
@@ -35,9 +38,11 @@ const app = Fastify({
   trustProxy: false, // I5: client IP comes from X-Real-IP set by Caddy, see clientIp()
 });
 
+// X1: per IP, and a whole venue shares one IP behind its Wi-Fi NAT. Cheap SQLite routes can take it;
+// the LLM routes have their own per-user limits and the GPU queue (llmGate.ts).
 await app.register(rateLimit, {
   global: true,
-  max: 120,
+  max: 600,
   timeWindow: '1 minute',
   keyGenerator: clientIp,
 });

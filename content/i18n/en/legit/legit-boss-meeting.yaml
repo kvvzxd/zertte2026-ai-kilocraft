@@ -1,0 +1,18 @@
+id: legit-boss-meeting
+lang: en
+status: draft
+title: "Your manager moves a meeting"
+bait:
+  - { title: "New message", body: "Gaukhar Serikovna: “Good morning! About the meeting…”" }
+  - { title: "Gaukhar Serikovna (manager)", body: "You have a new message." }
+scene:
+  sender: "Gaukhar Serikovna (manager)"
+  opening:
+    - "Good morning! We are moving the meeting from Wednesday to Thursday, same time."
+    - "Could you please prepare a short report for the month? We’ll go through it at the meeting."
+  reply: "Thank you! See you on Thursday then."
+  reply_doubt: "Yes, it’s me 🙂 Drop by my office or give me a call if you like."
+marks:
+  - { quote: "We are moving the meeting from Wednesday to Thursday", why: "Your manager writes from her usual contact about work. No “someone will call you now”." }
+  - { quote: "We’ll go through it at the meeting", why: "Everything is settled at work, in person. Nobody asks for money, details or secrecy." }
+lesson: "A manager writes about work from her usual number. It is a scam when the “boss” writes from a new number, tells you to wait for a call “from the authorities” and to follow instructions in secret."

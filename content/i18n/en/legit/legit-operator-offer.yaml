@@ -1,0 +1,19 @@
+id: legit-operator-offer
+lang: en
+status: draft
+title: "Your mobile operator tells you about a plan"
+bait:
+  - { title: "Zhelken Mobile", body: "You have a new message from your operator." }
+  - { title: "Your number", body: "Your operator would like to tell you about your plan." }
+scene:
+  sender: "Zhelken Mobile"
+  opening:
+    - "Hello! This is Zhelken Mobile. We would like to tell you about a new plan with more mobile data."
+    - "If you are interested, you can switch to it in the operator’s app or at one of our shops."
+    - "If not, there is nothing to do: your number and your plan stay as they are."
+  ok: "Thanks, I’ll think about it"
+marks:
+  - { quote: "We would like to tell you about a new plan", why: "The operator makes an offer, not a threat. Nobody says your number will be “switched off”." }
+  - { quote: "you can switch to it in the operator’s app or at one of our shops", why: "You decide and you do it yourself. No SMS code over the phone." }
+  - { quote: "your number and your plan stay as they are", why: "You can say no and nothing happens. With a scammer, saying no always “costs” you your number." }
+lesson: "An operator may call with an offer. It is a scam if they scare you that your number “expires” or “will be cut off” and ask for an SMS code to “renew” it."

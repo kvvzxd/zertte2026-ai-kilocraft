@@ -7,6 +7,9 @@ export const XP = {
   quiz_correct: 5,
   resisted: 20,
   fell: 5, // still learned something — never punish (C12)
+  trusted: 20, // a genuine message handled as a normal one (P1)
+  verified: 15, // a genuine message checked through the official channel: never wrong, just not needed
+  false_alarm: 5,
   check: 5,
   confirmed: 10,
 } as const;

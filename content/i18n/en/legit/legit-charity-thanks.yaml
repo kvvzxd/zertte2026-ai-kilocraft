@@ -1,0 +1,19 @@
+id: legit-charity-thanks
+lang: en
+status: draft
+title: "A charity thanks you for your help"
+bait:
+  - { title: "Akzhurek Foundation", body: "The foundation has sent you a message." }
+  - { title: "New message", body: "A charity is writing to you." }
+scene:
+  sender: "Akzhurek Foundation"
+  opening:
+    - "Hello! This is Akzhurek Foundation. Thank you for supporting our appeal for winter clothes for children."
+    - "We have posted a report on the foundation’s website about what we bought and who received it. Nothing else is needed, thank you!"
+  reply: "Thank you for your kind words! We post a report after every appeal."
+  reply_doubt: "It’s good that you check. All our reports are on the foundation’s website, you can look them up yourself."
+marks:
+  - { quote: "Thank you for supporting our appeal", why: "The foundation thanks you for help you already gave. It asks for nothing new." }
+  - { quote: "a report on the foundation’s website about what we bought", why: "A real charity reports back. A scammer rushes you, plays on pity and asks for money to a personal card." }
+  - { quote: "Nothing else is needed", why: "No links and no new appeal “by tonight”." }
+lesson: "A real charity thanks you and shows its reports. It is a scam when a “volunteer” rushes you, plays on pity and asks for money to a personal card."

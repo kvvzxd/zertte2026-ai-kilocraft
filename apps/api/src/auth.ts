@@ -44,13 +44,15 @@ export const auth = betterAuth({
     updateAge: 60 * 60 * 24,
   },
 
+  // Per IP. Sized for a room on one Wi-Fi NAT signing in after the QR slide (X1), still too slow
+  // for guessing passwords (min 8 characters).
   rateLimit: {
     enabled: true,
     window: 60,
-    max: 60,
+    max: 200,
     customRules: {
-      '/sign-in/email': { window: 60, max: 8 },
-      '/sign-up/email': { window: 60, max: 5 },
+      '/sign-in/email': { window: 60, max: 15 },
+      '/sign-up/email': { window: 60, max: 15 },
     },
   },
 

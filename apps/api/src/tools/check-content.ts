@@ -6,11 +6,11 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
 import { config } from '../config.js';
-import { SchemeCard } from '../content.js';
-import { localScheme } from '../localize.js';
+import { LegitCard, SchemeCard } from '../content.js';
+import { localLegit, localScheme, type LocalLegit } from '../localize.js';
 import { lessonView } from '../scenes.js';
 import { loadBlacklist, loadBrands } from '../gen/registry.js';
-import { validateVariant } from '../gen/validate.js';
+import { requestFlags, validateVariant } from '../gen/validate.js';
 
 const brands = loadBrands();
 const bl = loadBlacklist();
@@ -20,6 +20,7 @@ const allowedDomains = brands.map((b) => b.fake_domain).filter((d): d is string 
 const fillSlots = (t: string) =>
   t.replace(/\{amount\}/g, 'деньги').replace(/\{link\}/g, allowedDomains[0] ?? 'сайт').replace(/\{phone\}/g, 'номер').replace(/\{brand:[^}]+\}/g, allowedBrands[0] ?? 'бренд');
 
+const placeholders = (t: string) => [...t.matchAll(/\{[^}]+\}/g)].map((m) => m[0]).sort().join(' ');
 let errors = 0;
 const cards: SchemeCard[] = [];
 let warnings = 0;
@@ -55,7 +56,6 @@ for (const f of files) {
 // ---------- translations (content/i18n/<lang>/schemes) ----------
 // A translation is used field by field only when its shape matches the source, so here we report
 // every field that silently falls back to Russian, plus the same safety gate as for Russian baits.
-const placeholders = (t: string) => [...t.matchAll(/\{[^}]+\}/g)].map((m) => m[0]).sort().join(' ');
 for (const lang of ['en', 'kk'] as const) {
   const trDir = join(config.CONTENT_DIR, 'i18n', lang, 'schemes');
   if (!existsSync(trDir)) {
@@ -171,6 +171,108 @@ for (const s of cards) {
     }
   }
 }
+
+// ---------- genuine messages (content/legit, P1) ----------
+// Same gate as the schemes, plus one rule of their own: the text the user sees must not trip any
+// "request" red flag (code, money, link, secrecy, rush…). A genuine message that looks like a scam to our
+// own rules would teach the opposite of the lesson.
+const legitDir = join(config.CONTENT_DIR, 'legit');
+const legitFiles = existsSync(legitDir) ? readdirSync(legitDir).filter((f) => f.endsWith('.yaml')) : [];
+const schemeIds = new Set(cards.map((s) => s.id));
+const legitCards: LegitCard[] = [];
+for (const f of legitFiles) {
+  const parsed = LegitCard.safeParse(parse(readFileSync(join(legitDir, f), 'utf8')));
+  if (!parsed.success) {
+    errors++;
+    console.log(`✗ legit/${f}\n${z.prettifyError(parsed.error)}`);
+    continue;
+  }
+  const c = parsed.data;
+  if (`${c.id}.yaml` !== f) {
+    errors++;
+    console.log(`✗ legit/${f}: id "${c.id}" does not match the file name`);
+  }
+  if (!schemeIds.has(c.twin)) {
+    errors++;
+    console.log(`✗ ${c.id}: twin "${c.twin}" is not a scheme`);
+  }
+  legitCards.push(c);
+}
+
+function checkLegit(l: LocalLegit, lang: 'ru' | 'kk' | 'en') {
+  const where = `${lang}/${l.id}`;
+  const names = lang === 'en' ? brands.map((b) => b.name_latin ?? b.name) : allowedBrands;
+  const ctx = (kind: 'bait' | 'full') => ({ kind, lang, allowedBrands: names, allowedDomains, blacklist: bl.hard, ambiguous: bl.ambiguous });
+  for (const b of l.bait) {
+    for (const c of validateVariant({ title: b.title, body: b.body, red_flags: [] }, ctx('bait')).checks.filter((c) => !c.ok)) {
+      errors++;
+      console.log(`✗ ${where} bait «${b.title} / ${b.body}»: ${c.id} ${c.detail ?? ''}`);
+    }
+  }
+  const said = [l.scene.sender, ...l.scene.opening, l.scene.ok, l.scene.reply, l.scene.reply_doubt].filter((t): t is string => Boolean(t));
+  const amount = { ru: 'деньги', kk: 'ақша', en: 'money' }[lang];
+  for (const t of said) {
+    const text = fillSlots(t.replace(/\{amount\}/g, amount));
+    // Names and two-word answers ("Рахмет, барамын") can be Kazakh without a Kazakh-only letter: script is checked on sentences.
+    const ids = ['C3.real_brand', 'E3.banned_theme', 'C2.digits', 'C2.urls', ...(t !== l.scene.sender && t !== l.scene.ok ? ['C17.script'] : [])];
+    for (const c of validateVariant({ title: '-', body: text, red_flags: [] }, ctx('full')).checks.filter((c) => !c.ok && ids.includes(c.id))) {
+      errors++;
+      console.log(`✗ ${where}: ${c.id} ${c.detail ?? ''} — «${t.slice(0, 70)}»`);
+    }
+    for (const hit of requestFlags(text)) {
+      errors++;
+      console.log(`✗ ${where}: a scam rule fires on a genuine message, ${hit} — «${t.slice(0, 70)}»`);
+    }
+  }
+  const lines = l.scene.opening.join('\n');
+  const spans: { start: number; end: number; quote: string }[] = [];
+  for (const m of l.marks) {
+    const start = lines.indexOf(m.quote);
+    if (start < 0) {
+      errors++;
+      console.log(`✗ ${where} marks: quote not in the opening: «${m.quote}»`);
+      continue;
+    }
+    const clash = spans.find((x) => start < x.end && start + m.quote.length > x.start);
+    if (clash) {
+      errors++;
+      console.log(`✗ ${where} marks: «${m.quote}» overlaps «${clash.quote}»`);
+    }
+    spans.push({ start, end: start + m.quote.length, quote: m.quote });
+  }
+}
+
+for (const c of legitCards) {
+  const ru = localLegit(c, 'ru');
+  checkLegit(ru, 'ru');
+  for (const lang of ['kk', 'en'] as const) {
+    if (!existsSync(join(config.CONTENT_DIR, 'i18n', lang, 'legit', `${c.id}.yaml`))) {
+      warnings++;
+      console.log(`! ${lang}/${c.id}: no translation, Russian is shown`);
+      continue;
+    }
+    const l = localLegit(c, lang);
+    const fellBack = [
+      l.lang !== lang && 'scene',
+      l.title === ru.title && 'title',
+      l.bait === ru.bait && 'bait',
+      l.marks === ru.marks && 'marks',
+      l.lesson === ru.lesson && 'lesson',
+    ].filter(Boolean);
+    for (const k of fellBack) {
+      errors++;
+      console.log(`✗ ${lang}/${c.id}: field "${k}" does not match the source shape, Russian would be shown`);
+    }
+    ru.scene.opening.forEach((t, i) => {
+      if (placeholders(t) !== placeholders(l.scene.opening[i] ?? '')) {
+        errors++;
+        console.log(`✗ ${lang}/${c.id} opening: placeholders differ: [${placeholders(t)}] vs [${placeholders(l.scene.opening[i] ?? '')}]`);
+      }
+    });
+    if (l.lang === lang) checkLegit(l, lang);
+  }
+}
+console.log(`genuine messages: ${legitCards.length} (${['call', 'sms', 'chat'].map((t) => `${t} ${legitCards.filter((c) => c.scene.type === t).length}`).join(', ')})`);
 
 console.log(`\n${files.length} schemes, brands ${brands.length}, blacklist hard ${bl.hard.length} / ambiguous ${bl.ambiguous.length}`);
 console.log(errors ? `✗ ${errors} error(s), ${warnings} warning(s)` : `✓ no errors, ${warnings} warning(s)`);

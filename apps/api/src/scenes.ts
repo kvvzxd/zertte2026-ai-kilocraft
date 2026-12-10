@@ -5,7 +5,7 @@ import { factText, facts, fillFacts } from './facts.js';
 import { loadBrands } from './gen/registry.js';
 import { ruleFlags } from './gen/validate.js';
 import { CHOICE, PAGE_CTA, PAGE_FIELDS, QUIZ, REASON, SLOT, type Lang } from './i18n.js';
-import type { LocalScheme } from './localize.js';
+import type { LocalLegit, LocalScheme } from './localize.js';
 
 export const LINK_TOKEN = '⟦link⟧'; // client renders a fake, non-navigating link chip (P10)
 
@@ -61,8 +61,38 @@ export function sceneFor(s: LocalScheme, slots: Slots) {
   return base; // chat / sms → AI-driven thread
 }
 
-export function reasonText(reason: string | null, lang: Lang): string {
-  return reason && REASON[reason] ? REASON[reason]![lang] : '';
+/**
+ * A genuine message in the same scene shapes as a scam (P1). Nothing in the payload tells the kinds apart:
+ * a call offers three answers like a scam call does, a chat is a chat.
+ */
+export function legitSceneFor(c: LocalLegit, slots: Slots) {
+  const lang = c.lang;
+  const base = { type: c.scene.type, sender: fillSlots(c.scene.sender, slots, lang), lines: c.scene.opening.map((l) => fillSlots(l, slots, lang)), goal: '' };
+  if (c.scene.type === 'call') {
+    return { ...base, choices: [{ id: 'ok', label: c.scene.ok ?? CHOICE.ok![lang] }, { id: 'hang_up', label: CHOICE.hang_up![lang] }, { id: 'call_back', label: CHOICE.call_back![lang] }] };
+  }
+  return base;
+}
+
+/**
+ * Review of a genuine message: why this one is safe (marks on the lines the user saw, in the scene's language),
+ * the takeaway, and the scam that abuses the same sender as the contrast.
+ */
+export function legitReview(scene: LocalLegit, ui: LocalLegit, slots: Slots, twin: LocalScheme | null) {
+  const lines = scene.scene.opening.map((l) => fillSlots(l, slots, scene.lang));
+  const marks = scene.marks.map((m) => ({ quote: fillSlots(m.quote, slots, scene.lang), why: m.why })).filter((m) => lines.some((l) => l.includes(m.quote)));
+  const v = twin ? lessonView(twin) : null;
+  return {
+    title: ui.title,
+    lesson: ui.lesson,
+    marks,
+    twin: v ? { id: v.id, title: v.title, sender: v.sender, channel: v.channel, example: v.example } : null,
+  };
+}
+
+export function reasonText(reason: string | null, lang: Lang, kind: 'scam' | 'legit' = 'scam'): string {
+  const key = kind === 'legit' && reason && REASON[`legit.${reason}`] ? `legit.${reason}` : reason;
+  return key && REASON[key] ? REASON[key]![lang] : '';
 }
 
 /**

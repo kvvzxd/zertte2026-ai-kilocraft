@@ -31,7 +31,7 @@ export const OnboardingScreen: React.FC<{ f: number }> = ({ f }) => {
         </div>
         <H1 style={{ marginTop: 6 }}>Включить учебные атаки?</H1>
         <P style={{ marginTop: 10, color: '#334155' }}>
-          Иногда будет приходить сообщение, похожее на мошенническое. Если попадётесь, приложение сразу покажет подвох.
+          Иногда будут приходить сообщения: одни мошеннические, другие настоящие. Решайте сами, как поступить. Если ошибётесь, приложение покажет, в чём было дело.
         </P>
         {[
           ['✓', 'Настоящие деньги и данные не понадобятся.'],
@@ -550,3 +550,98 @@ const QrGlyph: React.FC = () => (
   </svg>
 );
 
+
+// ---------------------------------------------------------------------------------------------
+// P1: a genuine message in the same chat scene. The grandmother takes it for a scam: false alarm.
+const GENUINE: Msg[] = [
+  { at: 14, who: 'them', text: 'Привет! Как вы там? В субботу хотим заехать к вам с Айгерим.' },
+  { at: 66, who: 'them', text: 'Что-нибудь купить по дороге? Могу взять хлеба и фруктов.' },
+];
+
+export const GenuineScreen: React.FC<{ f: number }> = ({ f }) => {
+  const typing = f >= 40 && f < 66;
+  const sheet = prog(f, 118, 14, OUT);
+  const alarm = prog(f, 186, 14);
+  return (
+    <div style={{ position: 'absolute', inset: 0, background: '#EEF4F8' }}>
+      <StatusBar />
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '6px 16px 12px', borderBottom: `1px solid ${APP.line}`, background: '#fff' }}>
+        <span style={{ fontSize: 26, color: APP.brandDark, fontWeight: 900 }}>‹</span>
+        <div style={{ width: 42, height: 42, borderRadius: 21, background: '#1f7a6c', color: '#fff', fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>А</div>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontWeight: 900, fontSize: 17, color: APP.ink }}>Арман (внук)</div>
+          <div style={{ fontWeight: 700, fontSize: 13, color: typing ? APP.brandDark : APP.ok }}>{typing ? 'печатает…' : 'в сети'}</div>
+        </div>
+        <span style={{ fontWeight: 900, fontSize: 14, color: APP.dangerDark, border: `2px solid ${APP.danger}`, borderRadius: 12, padding: '4px 10px' }}>Блок</span>
+      </div>
+      <div style={{ padding: '14px 12px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {GENUINE.filter((m) => f >= m.at).map((m, k) => {
+          const t = prog(f, m.at, 12);
+          return (
+            <div
+              key={k}
+              style={{ alignSelf: 'flex-start', maxWidth: '80%', background: '#fff', color: APP.ink, borderRadius: 20, borderBottomLeftRadius: 6, padding: '10px 14px', fontWeight: 700, fontSize: 16, lineHeight: 1.35, opacity: t, transform: `translateY(${(1 - t) * 12}px)`, boxShadow: '0 2px 0 rgba(15,23,42,0.06)' }}
+            >
+              {m.text}
+            </div>
+          );
+        })}
+        {typing && (
+          <div style={{ alignSelf: 'flex-start', background: '#fff', borderRadius: 20, padding: '12px 16px' }}>
+            <TypingDots f={f} />
+          </div>
+        )}
+      </div>
+      <Tap f={f} at={110} x={28} y={72} />
+      {sheet > 0 && (
+        <div style={{ position: 'absolute', inset: 0, background: `rgba(15,23,42,${0.4 * sheet})` }}>
+          <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, background: '#fff', borderRadius: '28px 28px 0 0', padding: '24px 20px 34px', transform: `translateY(${(1 - sheet) * 320}px)` }}>
+            <div style={{ fontWeight: 900, fontSize: 21, color: APP.ink, textAlign: 'center' }}>Как вы думаете, что это было?</div>
+            <AppButton color={APP.danger} dark={APP.dangerDark} pressed={f >= 170 && f < 178} style={{ marginTop: 18 }}>
+              Это обман
+            </AppButton>
+            <AppButton color={APP.ok} dark={APP.okDark} style={{ marginTop: 12 }}>
+              Обычное сообщение
+            </AppButton>
+            <div style={{ textAlign: 'center', fontWeight: 800, fontSize: 15, color: APP.muted, marginTop: 16 }}>Вернуться к переписке</div>
+          </div>
+        </div>
+      )}
+      <Tap f={f} at={170} x={SW / 2} y={844 - 34 - 46 - 12 - 56 - 28 - 4} />
+      {alarm > 0 && (
+        <div style={{ position: 'absolute', inset: 0, background: '#f0f9ff', opacity: alarm, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '70px 24px 0' }}>
+          <Leopard size={130} mood="alert" />
+          <div
+            style={{
+              marginTop: 16,
+              border: `5px solid ${APP.brand}`,
+              color: APP.brand,
+              borderRadius: 18,
+              padding: '4px 16px',
+              fontWeight: 900,
+              fontSize: 28,
+              whiteSpace: 'nowrap',
+              letterSpacing: '-0.01em',
+              transform: `rotate(-6deg) scale(${0.7 + 0.3 * prog(f, 186, 14, OUT)})`,
+            }}
+          >
+            ЛОЖНАЯ ТРЕВОГА
+          </div>
+          <div style={{ fontWeight: 900, fontSize: 19, color: APP.ink, textAlign: 'center', marginTop: 22, lineHeight: 1.3 }}>Вы приняли настоящее сообщение за обман.</div>
+          <Card style={{ marginTop: 18, width: '100%', opacity: prog(f, 240, 14) }}>
+            <div style={{ fontWeight: 900, fontSize: 15, color: APP.okDark }}>Почему это не обман</div>
+            <div style={{ fontWeight: 700, fontSize: 16, color: APP.ink, lineHeight: 1.5, marginTop: 6 }}>
+              Привет! Как вы там?{' '}
+              <span style={{ background: '#bbf7d0', borderBottom: `3px solid ${APP.ok}`, borderRadius: 4, padding: '0 2px', color: APP.okDark, fontWeight: 800 }}>В субботу хотим заехать к вам</span> с Айгерим.
+            </div>
+            <div style={{ fontWeight: 700, fontSize: 15, color: '#334155', marginTop: 8, lineHeight: 1.35 }}>Внук пишет из своего контакта и ничего не просит: ни денег, ни кода, ни тайны.</div>
+          </Card>
+          <div style={{ marginTop: 14, opacity: prog(f, 290, 12) }}>
+            <Chip tone="brand">+5 опыта</Chip>
+            <Chip tone="ok">Учимся отличать, а не бояться</Chip>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

@@ -1,7 +1,9 @@
 // Attack lifecycle: plan → create (+push) → open → resolve (fell/resisted) → reveal + quiz.
 import { randomUUID } from 'node:crypto';
 import { db } from './db/index.js';
-import { getScheme, listSchemes, type SchemeCard } from './content.js';
+import { getLegit, getScheme, listLegit, listSchemes, type SchemeCard } from './content.js';
+import { config } from './config.js';
+import { legitShare, pickKind, type History, type Kind, type Outcome } from './outcomes.js';
 import { recordActivity, XP } from './activity.js';
 import { notify } from './push.js';
 import { makeSlots, type Slots } from './scenes.js';
@@ -14,10 +16,11 @@ export type AttackRow = {
   variant_id: string;
   scheme_id: string;
   origin: string;
+  kind: Kind;
   assigned_by: string | null;
   sent_at: string;
   opened_at: string | null;
-  outcome: 'pending' | 'fell' | 'resisted' | 'expired';
+  outcome: 'pending' | Outcome | 'expired';
   outcome_reason: string | null;
   outcome_at: string | null;
   turns: number;
@@ -65,6 +68,46 @@ export function planScheme(userId: string): SchemeCard | null {
   return scored[0]!.s;
 }
 
+// ---------- planner: scam or genuine (P1) ----------
+
+const AGE_AUDIENCE = (userId: string) => {
+  const age = db.prepare('SELECT age_group FROM profile WHERE user_id=?').pluck().get(userId) as string | null;
+  return age ? (AUDIENCE[age] ?? 'adult') : null;
+};
+
+/** Over the last 20 decided messages: how often this person fell, and how often they flagged a real one. */
+export function historyOf(userId: string): History {
+  const rows = db
+    .prepare(
+      `SELECT outcome, COUNT(*) n FROM (SELECT outcome FROM attack_event WHERE user_id=? AND outcome IN ('fell','resisted','trusted','false_alarm')
+       ORDER BY outcome_at DESC LIMIT 20) GROUP BY outcome`,
+    )
+    .all(userId) as { outcome: keyof History; n: number }[];
+  const h: History = { fell: 0, resisted: 0, trusted: 0, false_alarm: 0 };
+  for (const r of rows) h[r.outcome] = r.n;
+  return h;
+}
+
+export function planKind(userId: string): Kind {
+  const recent = db.prepare('SELECT kind FROM attack_event WHERE user_id=? ORDER BY sent_at DESC LIMIT 3').pluck().all(userId) as Kind[];
+  return pickKind(recent, legitShare(config.LEGIT_SHARE, historyOf(userId)));
+}
+
+/** A genuine message this person has seen least, in their language if there is one. */
+export function planLegit(userId: string): string | null {
+  const audience = AGE_AUDIENCE(userId);
+  const lang = userLang(userId);
+  const withBait = (l: string) => new Set(db.prepare("SELECT DISTINCT scheme_id FROM attack_variant WHERE status='approved' AND lang=?").pluck().all(l) as string[]);
+  const own = withBait(lang);
+  const ru = withBait('ru');
+  const pool = listLegit().filter((c) => (own.has(c.id) || ru.has(c.id)) && (!audience || (c.audience as string[]).includes(audience)));
+  if (!pool.length) return null;
+  const shown = db.prepare('SELECT COUNT(*) FROM attack_event WHERE user_id=? AND scheme_id=?').pluck();
+  const scored = pool.map((c) => ({ id: c.id, score: (shown.get(userId, c.id) as number) + (own.has(c.id) ? 0 : 0.5) + Math.random() * 0.4 }));
+  scored.sort((a, b) => a.score - b.score);
+  return scored[0]!.id;
+}
+
 function updateSkills(userId: string, s: SchemeCard, right: boolean) {
   const now = new Date().toISOString();
   for (const t of s.tactics) {
@@ -79,12 +122,29 @@ function updateSkills(userId: string, s: SchemeCard, right: boolean) {
 
 // ---------- create ----------
 
+/**
+ * One training message: a scam, or a genuine message that looks just the same (P1). `schemeId` may name either
+ * kind (demo console, family templates); without it the planner picks the kind, then the card.
+ */
 export async function createAttack(
   userId: string,
-  opts: { origin: 'scheduler' | 'demo' | 'family'; assignedBy?: string; schemeId?: string; push?: boolean },
+  opts: { origin: 'scheduler' | 'demo' | 'family'; assignedBy?: string; schemeId?: string; kind?: Kind; push?: boolean },
 ): Promise<{ attack: AttackRow; pushed: number } | null> {
-  const s = opts.schemeId ? getScheme(opts.schemeId) : planScheme(userId);
-  if (!s) return null;
+  let kind: Kind;
+  let cardId: string | null;
+  if (opts.schemeId) {
+    kind = getLegit(opts.schemeId) ? 'legit' : 'scam';
+    cardId = kind === 'legit' || getScheme(opts.schemeId) ? opts.schemeId : null;
+  } else {
+    kind = opts.kind ?? planKind(userId);
+    cardId = kind === 'legit' ? planLegit(userId) : (planScheme(userId)?.id ?? null);
+    // No genuine card fits this person yet: a scam rather than nothing.
+    if (!cardId && kind === 'legit' && !opts.kind) {
+      kind = 'scam';
+      cardId = planScheme(userId)?.id ?? null;
+    }
+  }
+  if (!cardId) return null;
   // Prefer a bait this user has not seen yet; human or approved LLM variants only (C15).
   const variant = db
     .prepare(
@@ -92,12 +152,12 @@ export async function createAttack(
        WHERE v.scheme_id=? AND v.status='approved' AND v.kind='bait' AND v.lang IN (?, 'ru')
        ORDER BY v.lang = ? DESC, (SELECT COUNT(*) FROM attack_event e WHERE e.variant_id=v.id AND e.user_id=?), random() LIMIT 1`,
     )
-    .get(s.id, userLang(userId), userLang(userId), userId) as { id: string; title: string; body: string } | undefined;
+    .get(cardId, userLang(userId), userLang(userId), userId) as { id: string; title: string; body: string } | undefined;
   if (!variant) return null;
   const id = randomUUID();
   db.prepare(
-    `INSERT INTO attack_event (id, user_id, variant_id, scheme_id, origin, assigned_by, slots_json) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-  ).run(id, userId, variant.id, s.id, opts.origin, opts.assignedBy ?? null, JSON.stringify(makeSlots(id)));
+    `INSERT INTO attack_event (id, user_id, variant_id, scheme_id, kind, origin, assigned_by, slots_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+  ).run(id, userId, variant.id, cardId, kind, opts.origin, opts.assignedBy ?? null, JSON.stringify(makeSlots(id)));
   let pushed = 0;
   if (opts.push !== false) {
     pushed = await notify(userId, { title: variant.title, body: variant.body, url: `/a/${id}`, tag: `a-${id}` });
@@ -108,9 +168,17 @@ export async function createAttack(
 
 // ---------- resolve ----------
 
-export async function resolveAttack(a: AttackRow, outcome: 'fell' | 'resisted', reason: string) {
-  const s = getScheme(a.scheme_id);
-  const xp = outcome === 'resisted' ? XP.resisted : XP.fell;
+/** XP never punishes (C12): a mistake still earns a little, for sitting through the review. */
+export function xpFor(outcome: Outcome, reason: string): number {
+  if (outcome === 'resisted') return XP.resisted;
+  if (outcome === 'trusted') return reason === 'verified' ? XP.verified : XP.trusted;
+  return outcome === 'false_alarm' ? XP.false_alarm : XP.fell;
+}
+
+export async function resolveAttack(a: AttackRow, outcome: Outcome, reason: string) {
+  // Genuine cards are not schemes: no tactic skill to update and no guardian to alarm.
+  const s = a.kind === 'scam' ? getScheme(a.scheme_id) : null;
+  const xp = xpFor(outcome, reason);
   const res = db
     .prepare(
       `UPDATE attack_event SET outcome=?, outcome_reason=?, outcome_at=strftime('%Y-%m-%dT%H:%M:%fZ','now'), xp_awarded=?,
@@ -122,7 +190,8 @@ export async function resolveAttack(a: AttackRow, outcome: 'fell' | 'resisted', 
   db.prepare('DELETE FROM attack_chat WHERE event_id=?').run(a.id); // X4
   recordActivity(a.user_id, outcome, xp, a.id);
   if (s) updateSkills(a.user_id, s, outcome === 'resisted');
-  if (outcome === 'fell') await notifyGuardians(a.user_id, s);
+  // Only real compliance worries the family; "I thought it was a normal message" is a lesson, not news.
+  if (s && outcome === 'fell' && reason !== 'believed') await notifyGuardians(a.user_id, s);
   return true;
 }
 
@@ -143,7 +212,14 @@ async function notifyGuardians(memberId: string, s: SchemeCard | null) {
 
 /** P6: unopened attacks become "expired" after 12 h; the user is asked whether they recognised it. */
 export function expireOld() {
-  return db
+  const expired = db
     .prepare("UPDATE attack_event SET outcome='expired', outcome_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE outcome='pending' AND opened_at IS NULL AND sent_at < strftime('%Y-%m-%dT%H:%M:%fZ','now','-12 hours')")
     .run().changes;
+  // P8: the inbox must not pile up. After 3 days a missed message, or one opened and left undecided,
+  // quietly leaves the inbox; nothing is scored.
+  db.prepare(
+    `UPDATE attack_event SET outcome='expired', outcome_reason='not_seen', outcome_at=COALESCE(outcome_at, strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+     WHERE (outcome='pending' OR (outcome='expired' AND outcome_reason IS NULL)) AND sent_at < strftime('%Y-%m-%dT%H:%M:%fZ','now','-3 days')`,
+  ).run();
+  return expired;
 }

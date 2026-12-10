@@ -1,0 +1,19 @@
+id: legit-new-card
+lang: en
+status: draft
+title: "The bank says your new card is ready"
+bait:
+  - { title: "Akbidai Bank", body: "A new notification about your account." }
+  - { title: "Akbidai Bank", body: "Your bank has news for you." }
+scene:
+  sender: "Akbidai Bank"
+  opening:
+    - "Akbidai Bank: your card is about to expire. Your new card is ready."
+    - "You can collect it at a bank branch with your ID. The old card works until the end of the month."
+  reply: "This is an automated Akbidai Bank notification. No need to reply."
+  reply_doubt: "This is an automated notification. You can check everything by calling the number on the back of your card or at a branch."
+marks:
+  - { quote: "Your new card is ready", why: "Banks reissue a card by themselves when it expires. No codes or details are needed for that." }
+  - { quote: "You can collect it at a bank branch", why: "You go to the bank yourself. Nobody comes to pick up your old card or asks for its number." }
+  - { quote: "The old card works until the end of the month", why: "A calm deadline, no threats like “your card is blocked”." }
+lesson: "A bank tells you about a new card and invites you to a branch. It is a scam if someone calls “from the bank” and asks for your card number or a code, or offers to send a courier for your card."

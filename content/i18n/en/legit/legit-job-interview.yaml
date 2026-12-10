@@ -1,0 +1,18 @@
+id: legit-job-interview
+lang: en
+status: draft
+title: "An employer invites you to an interview"
+bait:
+  - { title: "Bazarlyq", body: "There is a new message about your job application." }
+  - { title: "New message", body: "HR has replied to your application." }
+scene:
+  sender: "Bazarlyq HR"
+  opening:
+    - "Hello! This is the HR department of Bazarlyq. You applied for the warehouse keeper job."
+    - "We invite you to an interview on Wednesday at ten in the morning, at the office in the warehouse. Please bring your ID."
+  reply: "Great, see you on Wednesday! The warehouse address is in the job ad."
+  reply_doubt: "Good that you check. The job is posted on the Bazarlyq website under “Work with us”, together with the HR phone number."
+marks:
+  - { quote: "You applied for the warehouse keeper job", why: "They reply to an application you sent yourself. Nobody promises “easy money for likes”." }
+  - { quote: "We invite you to an interview", why: "The job is discussed at an interview, in person. No fee “for training” or “insurance”." }
+lesson: "A real employer invites you to an interview and never asks you to pay. It is a scam when they promise money for likes and reviews, then ask you to put in your own."

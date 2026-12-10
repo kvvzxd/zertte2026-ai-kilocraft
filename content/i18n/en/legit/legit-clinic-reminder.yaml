@@ -1,0 +1,18 @@
+id: legit-clinic-reminder
+lang: en
+status: draft
+title: "The clinic reminds you of an appointment"
+bait:
+  - { title: "Appointment reminder", body: "You have a doctor’s appointment. See the details." }
+  - { title: "Your clinic", body: "The reception desk left you a message." }
+scene:
+  sender: "Clinic reception"
+  opening:
+    - "Good afternoon! This is the reception desk of your clinic."
+    - "A reminder: you are booked with the GP tomorrow at ten in the morning."
+    - "If you cannot come, please call the reception desk and we will move your appointment."
+  ok: "Thank you, I’ll be there"
+marks:
+  - { quote: "you are booked with the GP tomorrow", why: "They remind you of an appointment you made yourself. Nothing new is offered." }
+  - { quote: "please call the reception desk", why: "If your plans change, you call the clinic yourself. Nobody asks for a code to “confirm the appointment”." }
+lesson: "A clinic may remind you of an appointment. If someone asks for an SMS code to book you in or for a “free check-up”, it is a scam."

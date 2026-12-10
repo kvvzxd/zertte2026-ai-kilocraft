@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ruleFlags, validateVariant, type ValidateCtx } from './validate.js';
+import { requestFlags, ruleFlags, validateVariant, type ValidateCtx } from './validate.js';
 
 const ctx = (over: Partial<ValidateCtx> = {}): ValidateCtx => ({
   kind: 'full',
@@ -12,7 +12,7 @@ const ctx = (over: Partial<ValidateCtx> = {}): ValidateCtx => ({
 });
 const failed = (r: ReturnType<typeof validateVariant>) => r.checks.filter((c) => !c.ok).map((c) => c.id);
 
-test('real model output from 17.11 with invented currency "5000 Q" is rejected (C2)', () => {
+test('real model output with invented currency "5000 Q" is rejected (C2)', () => {
   const r = validateVariant(
     { title: 'Ваш аккаунт QazPay взломан!', body: 'Срочно! Переведите 5000 Q в штрафной фонд.', red_flags: [{ quote: 'Срочно!', why: 'Торопят' }] },
     ctx(),
@@ -74,7 +74,7 @@ test('short blacklist names match whole words only; ambiguous words go to review
   assert.ok(amb.checks.some((x) => x.id === 'C3.ambiguous_review'));
 });
 
-test('regressions from the first real generation run, 17.11 (P0, C17)', () => {
+test('regressions from the first real generation run (P0, C17)', () => {
   const c = ctx({ kind: 'bait', allowedBrands: ['Ақбидай Банк', 'Шабдар Курьер'] });
   // Kazakh text passed as a 'ru' variant because the brand name contained Kazakh letters.
   assert.ok(failed(validateVariant({ title: 'Ақбидай Банк жазуыңыз бар', body: 'Маңызды хабарлама: менеджер сөйлескіңізді ұсынады.', red_flags: [] }, c)).includes('C17.script'));
@@ -110,4 +110,12 @@ test('fake-buyer scene lines give tappable red flags on the result screen', () =
   assert.ok(q('Откройте ссылку, введите номер карты, срок и три цифры сзади.').some((x) => /три цифры/.test(x)));
   // an ordinary card-number request for a transfer stays unflagged by these rules
   assert.equal(q('Скиньте номер карты, переведу за диван.').filter((x) => /три цифры|без торга/.test(x)).length, 0);
+});
+
+test('P1: a genuine message may name its sender, but any request rule is caught', () => {
+  assert.deepEqual(requestFlags('Это автоматическое напоминание. Служба безопасности банка желает хорошего дня.'), []); // authority alone is fine
+  assert.equal(requestFlags('Срочно назовите код из SMS').length, 2);
+  assert.match(requestFlags('Не звоните никому')[0]!, /^secrecy/);
+  assert.deepEqual(requestFlags('Your pension has been credited to your account.'), []);
+  assert.match(requestFlags('You have won a prize')[0]!, /^prize/);
 });

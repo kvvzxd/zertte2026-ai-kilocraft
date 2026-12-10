@@ -4,7 +4,7 @@ import { useI18n } from '../i18n';
 // mistakes shake, numbers count up. No generic fade-ins.
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AnimatePresence, animate, motion, useMotionValue, useTransform, type Variants } from 'motion/react';
-import { X, ChevronLeft, AlertTriangle, Check, Phone, MessageCircle, Globe, Search, ExternalLink } from 'lucide-react';
+import { X, ChevronLeft, AlertTriangle, Check, Phone, MessageCircle, Globe, Search, ExternalLink, Link2 } from 'lucide-react';
 import { Mascot, type Mood } from './Mascot';
 
 // ---------- motion primitives ----------
@@ -191,6 +191,25 @@ const CHANNEL = {
 
 type Part = string | { q: string };
 
+const TONE = {
+  danger: {
+    bg: '#fecaca',
+    bg0: 'rgba(254,202,202,0)',
+    dot: '#ef4444',
+    found: 'font-bold text-danger-dark underline decoration-danger decoration-2 underline-offset-4',
+    card: 'border-red-200 bg-red-50',
+    quote: 'text-danger-dark',
+  },
+  safe: {
+    bg: '#bbf7d0',
+    bg0: 'rgba(187,247,208,0)',
+    dot: '#22c55e',
+    found: 'font-bold text-ok-dark underline decoration-ok decoration-2 underline-offset-4',
+    card: 'border-green-200 bg-green-50',
+    quote: 'text-ok-dark',
+  },
+} as const;
+
 /**
  * Places each flag on its first occurrence that does not overlap an already placed one, line by line,
  * in the order given (the server sends them in reading order). Works on the raw lines, before the link
@@ -231,16 +250,51 @@ export function layoutFlags(lines: string[], flags: Flag[]): { parts: Part[][]; 
 /** The flags a PhoneMessage will actually show as tappable — use its length for "Next". */
 export const tappableFlags = (lines: string[], flags: Flag[]) => layoutFlags(lines, flags).placed;
 
-export function PhoneMessage({ sender, channel, lines, flags, onFound }: { sender: string; channel: keyof typeof CHANNEL; lines: string[]; flags: Flag[]; onFound?: (n: number) => void }) {
+/**
+ * `hints={false}` hides the dotted underline until the player asks for a hint (landing: the task must
+ * not come pre-solved). Lessons keep the hints on: they are for seniors on their first try.
+ */
+export function PhoneMessage({
+  sender,
+  channel,
+  lines,
+  flags,
+  onFound,
+  hints = true,
+  tone = 'danger',
+}: {
+  sender: string;
+  channel: keyof typeof CHANNEL;
+  lines: string[];
+  flags: Flag[];
+  onFound?: (n: number) => void;
+  hints?: boolean;
+  /** `safe`: the marks show why a genuine message is fine (P1), in green instead of red. */
+  tone?: 'danger' | 'safe';
+}) {
+  const T = TONE[tone];
   const { d, fmt } = useI18n();
   const [found, setFound] = useState<string[]>([]);
   const [active, setActive] = useState<Flag | null>(null);
   const [typing, setTyping] = useState(true);
+  const [showHints, setShowHints] = useState(hints);
   const ch = CHANNEL[channel] ?? CHANNEL.sms;
   const Icon = ch.icon;
   const layout = useMemo(() => layoutFlags(lines, flags), [lines, flags]);
   const shown = layout.placed;
-  const linkWord = (s: string) => s.replaceAll('⟦link⟧', d.channel.link);
+  // The link token looks like a link, not like the word "link" left over from a template.
+  const withLinks = (s: string): ReactNode[] =>
+    s.split('⟦link⟧').flatMap((chunk, i) => [
+      ...(i > 0
+        ? [
+            <span key={`l${i}`} className="font-semibold whitespace-nowrap text-sky-700 underline decoration-sky-400 underline-offset-2">
+              <Link2 size={13} className="mr-0.5 inline align-[-2px]" aria-hidden />
+              {d.channel.link}
+            </span>,
+          ]
+        : []),
+      chunk,
+    ]);
 
   useEffect(() => {
     const t = setTimeout(() => setTyping(false), 750);
@@ -287,17 +341,32 @@ export function PhoneMessage({ sender, channel, lines, flags, onFound }: { sende
               >
                 {line.map((part, i) =>
                   typeof part === 'string' ? (
-                    <span key={i}>{linkWord(part)}</span>
+                    <span key={i}>{withLinks(part)}</span>
                   ) : (
-                    <motion.button
+                    // A real inline span, not a <button>: a button is always an atomic inline box, so it left a gap
+                    // before the following "." and let the line break between it and the ":" after it.
+                    <motion.span
                       key={i}
+                      role="button"
+                      tabIndex={0}
                       onClick={() => tap(part.q)}
-                      whileTap={{ scale: 0.92 }}
-                      animate={found.includes(part.q) ? { backgroundColor: '#fecaca' } : { backgroundColor: 'rgba(254,202,202,0)' }}
-                      className={`rounded px-0.5 font-bold underline decoration-2 underline-offset-4 ${found.includes(part.q) ? 'text-danger-dark decoration-danger' : 'decoration-dotted decoration-slate-400'}`}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          tap(part.q);
+                        }
+                      }}
+                      animate={found.includes(part.q) ? { backgroundColor: T.bg } : { backgroundColor: T.bg0 }}
+                      className={`-mx-0.5 cursor-pointer rounded px-0.5 box-decoration-clone ${
+                        found.includes(part.q)
+                          ? T.found
+                          : showHints
+                            ? 'font-bold underline decoration-slate-400 decoration-dotted decoration-2 underline-offset-4'
+                            : ''
+                      }`}
                     >
-                      {linkWord(part.q)}
-                    </motion.button>
+                      {withLinks(part.q)}
+                    </motion.span>
                   ),
                 )}
               </motion.p>
@@ -311,11 +380,16 @@ export function PhoneMessage({ sender, channel, lines, flags, onFound }: { sende
           <Search size={18} strokeWidth={2.8} className="shrink-0" />
           {/* The count stays on one line; on a narrow screen the dots move under it instead. */}
           <span className="whitespace-nowrap">
-            {fmt(d.lesson.found, { n: found.length, total: shown.length })}
+            {fmt(tone === 'safe' ? d.result.safeFound : d.lesson.found, { n: found.length, total: shown.length })}
           </span>
+          {!showHints && found.length < shown.length && (
+            <button onClick={() => setShowHints(true)} className="cursor-pointer text-[0.85rem] text-brand underline underline-offset-2">
+              {d.lesson.hint}
+            </button>
+          )}
           <span className="ml-auto flex gap-1">
             {shown.map((f) => (
-              <motion.span key={f.quote} className="size-3 rounded-full" animate={{ backgroundColor: found.includes(f.quote) ? '#ef4444' : '#dbeafe', scale: found.includes(f.quote) ? [1, 1.6, 1] : 1 }} />
+              <motion.span key={f.quote} className="size-3 rounded-full" animate={{ backgroundColor: found.includes(f.quote) ? T.dot : '#dbeafe', scale: found.includes(f.quote) ? [1, 1.6, 1] : 1 }} />
             ))}
           </span>
         </motion.div>
@@ -328,9 +402,9 @@ export function PhoneMessage({ sender, channel, lines, flags, onFound }: { sende
             initial={{ y: 24, opacity: 0, rotate: -2 }}
             animate={{ y: 0, opacity: 1, rotate: 0, transition: SPRING }}
             exit={{ y: -10, opacity: 0, transition: { duration: 0.12 } }}
-            className="sticky bottom-0 z-10 mt-3 rounded-xl3 border-2 border-b-[5px] border-red-200 bg-red-50 p-4 shadow-[0_-8px_24px_rgba(244,250,255,0.9)]"
+            className={`sticky bottom-0 z-10 mt-3 rounded-xl3 border-2 border-b-[5px] p-4 shadow-[0_-8px_24px_rgba(244,250,255,0.9)] ${T.card}`}
           >
-            <div className="font-black text-danger-dark">«{active.quote}»</div>
+            <div className={`font-black ${T.quote}`}>«{active.quote.replaceAll('⟦link⟧', d.channel.link)}»</div>
             <div className="mt-1 font-semibold text-ink">{active.why}</div>
           </motion.div>
         )}

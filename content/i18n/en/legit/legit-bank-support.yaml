@@ -1,0 +1,19 @@
+id: legit-bank-support
+lang: en
+status: draft
+title: "Bank support answers your question"
+bait:
+  - { title: "Tansholpan Bank", body: "Support has replied to your request." }
+  - { title: "New message", body: "A reply to your question in the bank chat." }
+scene:
+  sender: "Tansholpan Bank support"
+  opening:
+    - "Hello! You asked how to change your limit for online purchases."
+    - "You can do it yourself in the app: “Profile”, then “Limits”. If it doesn’t work, come to any branch and they will help."
+  reply: "Happy to help! If you have more questions, write to this chat."
+  reply_doubt: "Good that you check. We never ask you to install other apps or share your screen. You can call the number on the back of your card."
+marks:
+  - { quote: "You asked how to change your limit", why: "Support answers a question you asked yourself, in the bank’s chat." }
+  - { quote: "You can do it yourself in the app", why: "They explain where to tap. Nobody asks you to install a program or share your screen." }
+  - { quote: "come to any branch", why: "If it doesn’t work, people help in person. Nobody asks for access to your phone." }
+lesson: "Real support explains where to tap and invites you to a branch. It is a scam when “support” writes first, says your card is at risk and asks you to install a “protection app” or share your screen."

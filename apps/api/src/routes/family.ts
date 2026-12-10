@@ -5,8 +5,8 @@ import { audit, db } from '../db/index.js';
 import { requireUser } from '../http.js';
 import { config } from '../config.js';
 import { createAttack } from '../attacks.js';
-import { listSchemes } from '../content.js';
-import { localScheme } from '../localize.js';
+import { listLegit, listSchemes } from '../content.js';
+import { localLegit, localScheme } from '../localize.js';
 import { reqLang, type Lang } from '../i18n.js';
 
 const code = () => randomBytes(6).toString('base64url').replace(/[-_]/g, 'x').slice(0, 8).toUpperCase();
@@ -17,10 +17,14 @@ function memberCard(userId: string, lang: Lang) {
   const xp = db.prepare('SELECT COALESCE(SUM(amount),0) FROM xp_event WHERE user_id=?').pluck().get(userId) as number;
   const outcomes = db
     .prepare(
-      `SELECT e.outcome, e.outcome_at, e.scheme_id FROM attack_event e WHERE e.user_id=? AND e.outcome IN ('fell','resisted') ORDER BY e.outcome_at DESC LIMIT 5`,
+      `SELECT e.outcome, e.outcome_at, e.scheme_id FROM attack_event e WHERE e.user_id=? AND e.outcome IN ('fell','resisted','trusted','false_alarm') ORDER BY e.outcome_at DESC LIMIT 5`,
     )
     .all(userId) as { outcome: string; outcome_at: string; scheme_id: string }[];
-  const titles = new Map(listSchemes().map((s) => [s.id, localScheme(s, lang).title]));
+  const shield = db.prepare("SELECT COUNT(*) FROM attack_event WHERE user_id=? AND outcome='resisted'").pluck().get(userId) as number;
+  const titles = new Map([
+    ...listSchemes().map((s) => [s.id, localScheme(s, lang).title] as const),
+    ...listLegit().map((c) => [c.id, localLegit(c, lang).title] as const),
+  ]);
   const p = db.prepare('SELECT attacks_enabled FROM profile WHERE user_id=?').pluck().get(userId) as number | undefined;
   const lessons = db.prepare('SELECT COUNT(*) FROM lesson_progress WHERE user_id=?').pluck().get(userId) as number;
   return {
@@ -30,7 +34,7 @@ function memberCard(userId: string, lang: Lang) {
     xp,
     lessons,
     attacks_enabled: Boolean(p),
-    shield: outcomes.filter((o) => o.outcome === 'resisted').length,
+    shield,
     recent: outcomes.map((o) => ({ outcome: o.outcome, at: o.outcome_at, scheme: titles.get(o.scheme_id) ?? '' })),
   };
 }

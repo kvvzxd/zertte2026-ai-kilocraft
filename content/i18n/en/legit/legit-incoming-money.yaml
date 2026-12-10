@@ -1,0 +1,18 @@
+id: legit-incoming-money
+lang: en
+status: draft
+title: "Money from someone you know has arrived"
+bait:
+  - { title: "Zhyldam Tolem", body: "A new notification about your account." }
+  - { title: "Money received", body: "Money has arrived in your account." }
+scene:
+  sender: "Zhyldam Tolem"
+  opening:
+    - "Zhyldam Tolem: you have received {amount} from Yerlan B."
+    - "Details in the app."
+  reply: "This is an automated Zhyldam Tolem notification. No need to reply."
+  reply_doubt: "This is an automated notification. You can check it in the Zhyldam Tolem app."
+marks:
+  - { quote: "you have received", why: "Just a notice that money came in. Nobody asks you to “send it back”." }
+  - { quote: "Details in the app", why: "You see everything in your own app. If money arrives by mistake, the sender sorts it out with their bank, not through you." }
+lesson: "A notice that money has arrived asks for nothing. It is a scam when a stranger writes right after: “I sent it to you by mistake, send it back to another card.” Money is only returned through the bank."

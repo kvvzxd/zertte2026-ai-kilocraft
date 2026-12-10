@@ -1,0 +1,19 @@
+id: legit-loan-approved
+lang: en
+status: draft
+title: "The bank says your loan is approved"
+bait:
+  - { title: "Akbidai Bank", body: "A new message about your application." }
+  - { title: "Your application", body: "Your bank has reviewed your application." }
+scene:
+  sender: "Akbidai Bank"
+  opening:
+    - "Hello! This is Akbidai Bank. You applied for a loan, and it has been approved."
+    - "You can sign the contract in the bank app or at a branch. The money arrives in your account after you sign."
+    - "You do not need to pay anything upfront: no insurance and no commission."
+  ok: "Thanks, I’ll check the app"
+marks:
+  - { quote: "You applied for a loan", why: "The bank answers an application you made yourself. Loans are not approved “out of nowhere”." }
+  - { quote: "You can sign the contract in the bank app or at a branch", why: "You sign everything yourself, in your app or at a branch. No code over the phone." }
+  - { quote: "You do not need to pay anything upfront", why: "A real bank takes no money before the loan is issued. “Pay the insurance and the money will come” is a scam." }
+lesson: "A bank tells you that the loan you applied for is approved and takes nothing upfront. It is a scam when a loan is “approved” without your application and you are asked to pay insurance or a fee before you get it."

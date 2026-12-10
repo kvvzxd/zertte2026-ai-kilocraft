@@ -40,6 +40,24 @@ export const REASON: Record<string, L> = {
   endured: t3('Вы не поддались на уговоры.', 'Сіз алаяқтың сөзіне ермедіңіз.', 'You did not give in.'),
   confirmed: t3('Вы распознали атаку.', 'Сіз шабуылды таныдыңыз.', 'You recognised the attack.'),
   not_seen: t3('Вы не открыли это сообщение.', 'Сіз бұл хабарламаны ашпадыңыз.', 'You did not open this message.'),
+  judged_scam: t3('Вы распознали обман и закрыли переписку.', 'Сіз алаяқтықты танып, хат алмасуды жаптыңыз.', 'You spotted the scam and closed the chat.'),
+  believed: t3(
+    'Вы решили, что это обычное сообщение. Дальше мошенник попросил бы код или деньги.',
+    'Сіз мұны кәдімгі хабарлама деп шештіңіз. Әрі қарай алаяқ код немесе ақша сұрар еді.',
+    'You decided it was an ordinary message. Next the scammer would have asked for a code or money.',
+  ),
+  // P1: genuine messages. Same action, other meaning: hanging up on a real caller is a false alarm.
+  'legit.ok': t3('Вы спокойно ответили на обычный звонок.', 'Сіз кәдімгі қоңырауға сабырмен жауап бердіңіз.', 'You calmly answered an ordinary call.'),
+  'legit.read': t3('Вы прочитали сообщение и не испугались. Всё верно.', 'Сіз хабарламаны оқып, қорықпадыңыз. Бәрі дұрыс.', 'You read the message and stayed calm. Exactly right.'),
+  'legit.replied': t3('Вы ответили как на обычное сообщение. Всё верно.', 'Сіз кәдімгі хабарламаға жауап бергендей жауап бердіңіз. Бәрі дұрыс.', 'You replied as you would to any ordinary message. Exactly right.'),
+  'legit.verified': t3(
+    'Вы решили проверить сами. Это никогда не лишнее, хотя здесь вас ни о чём не просили.',
+    'Сіз өзіңіз тексеруді шештіңіз. Бұл ешқашан артық емес, бірақ мұнда сізден ештеңе сұраған жоқ.',
+    'You decided to check for yourself. That is never wrong, though nobody asked you for anything here.',
+  ),
+  'legit.hang_up': t3('Вы положили трубку, а звонок был настоящий.', 'Сіз тұтқаны қойдыңыз, ал қоңырау шын болатын.', 'You hung up, but the call was real.'),
+  'legit.blocked': t3('Вы заблокировали настоящего собеседника.', 'Сіз шын әңгімелесушіні бұғаттадыңыз.', 'You blocked a real person.'),
+  'legit.judged_scam': t3('Вы приняли настоящее сообщение за обман.', 'Сіз шын хабарламаны алаяқтық деп ойладыңыз.', 'You took a genuine message for a scam.'),
 };
 
 export const QUIZ = {
@@ -65,6 +83,7 @@ export const CHOICE: Record<string, L> = {
   click_link: t3('Открыть ссылку', 'Сілтемені ашу', 'Open the link'),
   share_personal_data: t3('Назвать свои данные', 'Жеке деректерді айту', 'Give personal details'),
   hang_up: t3('Положить трубку', 'Тұтқаны қою', 'Hang up'),
+  ok: t3('Хорошо, спасибо', 'Жақсы, рахмет', 'All right, thank you'),
   call_back: t3('Сказать: «Я сам перезвоню по официальному номеру»', 'Айту: «Ресми нөмір бойынша өзім хабарласамын»', 'Say: “I will call the official number myself”'),
 };
 

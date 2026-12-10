@@ -142,7 +142,7 @@ export function checkScammerLine(line: string, sender: string, amount: string, l
 
 export async function scammerReply(
   s: LocalScheme,
-  ctx: { sender: string; amount: string; history: { role: 'scammer' | 'user'; content: string }[]; refusals: number },
+  ctx: { sender: string; amount: string; history: { role: 'scammer' | 'user'; content: string }[]; refusals: number; priority?: boolean },
 ): Promise<{ text: string; source: 'llm' | 'script' }> {
   const system = [
     'Ты играешь роль мошенника в безопасном учебном тренажёре. Твои реплики видит человек, который тренируется распознавать обман.',
@@ -167,6 +167,7 @@ export async function scammerReply(
       schema: { type: 'object', properties: { reply: { type: 'string' } }, required: ['reply'] },
       temperature: 0.6,
       timeoutMs: 25_000,
+      priority: ctx.priority,
     });
     const ok = checkScammerLine(out.reply, ctx.sender, ctx.amount, s.lang);
     if (ok) return { text: ok, source: 'llm' };

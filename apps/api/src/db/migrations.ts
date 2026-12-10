@@ -272,4 +272,39 @@ export const migrations: { name: string; sql: string; noForeignKeys?: boolean }[
       CREATE INDEX variant_lang ON attack_variant(lang, scheme_id, status);
     `,
   },
+  {
+    // P1: genuine messages mixed into training. Cards of both kinds live in `scheme` (variants keep their FK);
+    // an event says which kind it was and gets two new outcomes for genuine messages:
+    // trusted (handled it as a normal message, or checked it yourself) and false_alarm (treated it as a scam).
+    name: '005_genuine_messages',
+    noForeignKeys: true,
+    sql: /* sql */ `
+      ALTER TABLE scheme ADD COLUMN kind TEXT NOT NULL DEFAULT 'scam' CHECK (kind IN ('scam','legit'));
+
+      CREATE TABLE attack_event_new (
+        id             TEXT PRIMARY KEY,
+        user_id        TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
+        variant_id     TEXT NOT NULL REFERENCES attack_variant(id),
+        origin         TEXT NOT NULL DEFAULT 'scheduler' CHECK (origin IN ('scheduler','demo','family')),
+        assigned_by    TEXT REFERENCES user(id) ON DELETE SET NULL,
+        sent_at        TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+        opened_at      TEXT,
+        outcome        TEXT NOT NULL DEFAULT 'pending' CHECK (outcome IN ('pending','fell','resisted','trusted','false_alarm','expired')),
+        outcome_at     TEXT,
+        scheme_id      TEXT,
+        outcome_reason TEXT,
+        pushed         INTEGER NOT NULL DEFAULT 0,
+        turns          INTEGER NOT NULL DEFAULT 0,
+        quiz_score     INTEGER,
+        xp_awarded     INTEGER NOT NULL DEFAULT 0,
+        slots_json     TEXT,
+        kind           TEXT NOT NULL DEFAULT 'scam' CHECK (kind IN ('scam','legit'))
+      );
+      INSERT INTO attack_event_new (id, user_id, variant_id, origin, assigned_by, sent_at, opened_at, outcome, outcome_at, scheme_id, outcome_reason, pushed, turns, quiz_score, xp_awarded, slots_json)
+        SELECT id, user_id, variant_id, origin, assigned_by, sent_at, opened_at, outcome, outcome_at, scheme_id, outcome_reason, pushed, turns, quiz_score, xp_awarded, slots_json FROM attack_event;
+      DROP TABLE attack_event;
+      ALTER TABLE attack_event_new RENAME TO attack_event;
+      CREATE INDEX attack_user ON attack_event(user_id, sent_at);
+    `,
+  },
 ];

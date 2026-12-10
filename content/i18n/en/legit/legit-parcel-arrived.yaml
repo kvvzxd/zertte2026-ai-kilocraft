@@ -1,0 +1,19 @@
+id: legit-parcel-arrived
+lang: en
+status: draft
+title: "Your parcel is at the post office"
+bait:
+  - { title: "Tuigyn Post", body: "News about your parcel. Open to see it." }
+  - { title: "Your parcel", body: "You have a new message about a delivery." }
+scene:
+  sender: "Tuigyn Post"
+  opening:
+    - "Tuigyn Post: your parcel has arrived at the post office near your home."
+    - "Bring your ID to collect it. We will keep the parcel for two weeks."
+  reply: "This is an automated Tuigyn Post message, no need to reply. See you at the post office."
+  reply_doubt: "This is an automated message. You can check your parcel in the Tuigyn Post app or at the post office itself."
+marks:
+  - { quote: "your parcel has arrived at the post office", why: "They tell you where the parcel is. No link, no extra fee." }
+  - { quote: "Bring your ID", why: "The parcel is handed to you in person. Nobody asks for your details by phone or chat." }
+  - { quote: "keep the parcel for two weeks", why: "A calm deadline, no threats to “send it back” within the hour." }
+lesson: "A real post office tells you where to collect your parcel. It is a scam if they ask you to follow a link, “confirm your address” or pay extra for delivery."

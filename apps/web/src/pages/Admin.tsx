@@ -7,16 +7,17 @@ import { useMe } from '../lib/queries';
 import { Button, Card, Notice, Spinner } from '../components/ui';
 
 type AdminUser = { id: string; name: string; email: string; role: string; attacks_enabled: number | null; age_group: string | null; devices: number; streak: number | null };
-type SchemeRow = { id: string; title: string; scene: string; approved: number };
+type SchemeRow = { id: string; kind: 'scam' | 'legit'; title: string; scene: string; approved: number };
 type Variant = { id: string; scheme_id: string; kind: string; title: string; body: string; source: string; checks: { id: string; ok: boolean; detail?: string }[] | null };
 type EvalRow = { precision: number; recall: number; f1: number; false_alarm_rate: number; scheme_accuracy: number | null; p50_ms: number; p95_ms: number };
 type Stats = {
   users: number;
   variants: { source: string; status: string; n: number }[];
-  attacks: { outcome: string; n: number }[];
+  attacks: { kind: 'scam' | 'legit'; outcome: string; n: number }[];
+  discrimination: { scams: number; genuine: number; hit_rate: number | null; false_alarm_rate: number | null };
   checks: { n: number; avg_ms: number | null; llm: number | null };
   rag: { kind: string; n: number }[];
-  evaluation: { meta: { date: string; items: number; model: string }; results: Record<string, EvalRow> } | null;
+  evaluation: { meta: { date?: string; items: number; model: string }; results: Record<string, EvalRow> } | null;
   generation_paused: boolean;
 };
 
@@ -67,12 +68,25 @@ function DemoConsole() {
         <label className="block font-bold">
           Схема
           <select value={schemeId} onChange={(e) => setSchemeId(e.target.value)} className="mt-1 w-full rounded-xl border-2 border-line bg-white p-3">
-            <option value="">Пусть выберет планировщик (HLR)</option>
-            {schemes.data?.map((s) => (
-              <option key={s.id} value={s.id} disabled={!s.approved}>
-                {s.title} — {s.scene} · вариантов {s.approved}
-              </option>
-            ))}
+            <option value="">Пусть выберет планировщик (обман или настоящее, HLR)</option>
+            <optgroup label="Обман">
+              {schemes.data
+                ?.filter((s) => s.kind !== 'legit')
+                .map((s) => (
+                  <option key={s.id} value={s.id} disabled={!s.approved}>
+                    {s.title} — {s.scene} · вариантов {s.approved}
+                  </option>
+                ))}
+            </optgroup>
+            <optgroup label="Настоящее сообщение (P1)">
+              {schemes.data
+                ?.filter((s) => s.kind === 'legit')
+                .map((s) => (
+                  <option key={s.id} value={s.id} disabled={!s.approved}>
+                    ✓ {s.title} — {s.scene} · вариантов {s.approved}
+                  </option>
+                ))}
+            </optgroup>
           </select>
         </label>
         <Button block variant="danger" disabled={!u?.attacks_enabled || attack.isPending} onClick={() => attack.mutate()}>
@@ -200,9 +214,21 @@ function StatsView() {
         </Card>
       </div>
       <Card>
-        <div className="font-black">Атаки</div>
+        <div className="font-black">Атаки и настоящие сообщения</div>
         <div className="mt-1 font-semibold">
-          {data.attacks.length ? data.attacks.map((a) => `${{ pending: 'ждут', fell: 'попались', resisted: 'отбили', expired: 'не открыты' }[a.outcome] ?? a.outcome}: ${a.n}`).join(' · ') : 'пока нет'}
+          {data.attacks.length
+            ? data.attacks
+                .map(
+                  (a) =>
+                    `${a.kind === 'legit' ? 'настоящие' : 'обман'}, ${({ pending: 'ждут', fell: 'попались', resisted: 'отбили', trusted: 'узнали', false_alarm: 'ложная тревога', expired: 'не открыты' } as Record<string, string>)[a.outcome] ?? a.outcome}: ${a.n}`,
+                )
+                .join(' · ')
+            : 'пока нет'}
+        </div>
+        {/* P1: telling the two apart is the skill; neither number means much alone. */}
+        <div className="mt-1 text-sm font-semibold text-muted">
+          Распознали обман: {data.discrimination.hit_rate === null ? '—' : `${Math.round(data.discrimination.hit_rate * 100)}% из ${data.discrimination.scams}`} · ложные тревоги на
+          настоящих: {data.discrimination.false_alarm_rate === null ? '—' : `${Math.round(data.discrimination.false_alarm_rate * 100)}% из ${data.discrimination.genuine}`}
         </div>
         <div className="mt-2 text-sm font-semibold text-muted">
           Генерация: {data.variants.map((v) => `${v.source}/${v.status}: ${v.n}`).join(' · ')}
@@ -218,7 +244,7 @@ function StatsView() {
         {ev ? (
           <>
             <p className="mt-1 text-sm font-semibold text-muted">
-              Тест-набор: {ev.meta.items} сообщений (реальные случаи из СМИ + обычные), {ev.meta.model}, {ev.meta.date.slice(0, 10)}
+              Тест-набор: {ev.meta.items} сообщений (реальные случаи из СМИ + обычные), {ev.meta.model}
             </p>
             <div className="mt-2 overflow-x-auto">
               <table className="w-full text-left text-sm">

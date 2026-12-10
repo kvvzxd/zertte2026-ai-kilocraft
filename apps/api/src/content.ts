@@ -84,10 +84,82 @@ export function syncSchemes(): { loaded: number; updated: number; errors: string
 }
 
 export function getScheme(id: string): SchemeCard | null {
-  const row = db.prepare('SELECT data_json FROM scheme WHERE id = ?').pluck().get(id) as string | undefined;
+  const row = db.prepare("SELECT data_json FROM scheme WHERE id = ? AND kind = 'scam'").pluck().get(id) as string | undefined;
   return row ? (JSON.parse(row) as SchemeCard) : null;
 }
 
 export function listSchemes(): SchemeCard[] {
-  return (db.prepare('SELECT data_json FROM scheme ORDER BY id').pluck().all() as string[]).map((r) => JSON.parse(r));
+  return (db.prepare("SELECT data_json FROM scheme WHERE kind = 'scam' ORDER BY id").pluck().all() as string[]).map((r) => JSON.parse(r));
+}
+
+// ---------- genuine messages (P1) ----------
+// Written by people, like the schemes (C1). They arrive the same way as training attacks — same push style,
+// same scenes, often the same fictional sender — so the user learns to judge the request, not the sender.
+
+export const LegitCard = z
+  .object({
+    id: z.string().regex(/^legit(-[a-z0-9]+)+$/),
+    version: z.number().int().positive(),
+    /** The scheme that abuses the same sender: its lesson is the contrast on the review screen. */
+    twin: z.string(),
+    category: z.string().min(1),
+    audience: z.array(z.enum(['elderly', 'adult', 'student'])).min(1),
+    title: z.object({ ru: z.string().min(1) }),
+    bait: z.array(z.object({ title: z.string().min(1).max(40), body: z.string().min(1).max(80) })).min(1),
+    scene: z.object({
+      type: z.enum(['chat', 'sms', 'call']),
+      sender: z.string().min(1),
+      opening: z.array(z.string().min(1)).min(1).max(4),
+      /** call: the ordinary answer offered next to "hang up" and "call back". */
+      ok: z.string().min(1).optional(),
+      /** chat / sms: what the sender answers to an ordinary reply, and to "is this really you?". */
+      reply: z.string().min(1).optional(),
+      reply_doubt: z.string().min(1).optional(),
+    }),
+    /** Fragments of the opening that show why the message is safe, tapped on the review screen. */
+    marks: z.array(z.object({ quote: z.string().min(2), why: z.string().min(1) })).min(2).max(4),
+    /** One or two sentences: what makes the real one real and what the scam twin would do instead. */
+    lesson: z.string().min(1),
+  })
+  .refine((c) => (c.scene.type === 'call' ? Boolean(c.scene.ok) : Boolean(c.scene.reply && c.scene.reply_doubt)), {
+    message: 'call needs scene.ok; chat and sms need scene.reply and scene.reply_doubt',
+  });
+export type LegitCard = z.infer<typeof LegitCard>;
+
+export function syncLegit(): { loaded: number; updated: number; errors: string[] } {
+  const dir = join(config.CONTENT_DIR, 'legit');
+  const errors: string[] = [];
+  let loaded = 0;
+  let updated = 0;
+  if (!existsSync(dir)) return { loaded, updated, errors };
+  const upsert = db.prepare(`
+    INSERT INTO scheme (id, version, category, data_json, content_hash, kind)
+    VALUES (@id, @version, @category, @data_json, @content_hash, 'legit')
+    ON CONFLICT(id) DO UPDATE SET version=excluded.version, category=excluded.category,
+      data_json=excluded.data_json, content_hash=excluded.content_hash, kind='legit',
+      synced_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')
+    WHERE scheme.content_hash <> excluded.content_hash`);
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.yaml')).sort()) {
+    try {
+      const raw = readFileSync(join(dir, file), 'utf8');
+      const card = LegitCard.parse(parse(raw));
+      if (`${card.id}.yaml` !== file) throw new Error(`id "${card.id}" does not match file name`);
+      const hash = createHash('sha256').update(raw).digest('hex');
+      const res = upsert.run({ id: card.id, version: card.version, category: card.category, data_json: JSON.stringify(card), content_hash: hash });
+      loaded++;
+      if (res.changes) updated++;
+    } catch (e) {
+      errors.push(`${file}: ${e instanceof z.ZodError ? z.prettifyError(e) : (e as Error).message}`);
+    }
+  }
+  return { loaded, updated, errors };
+}
+
+export function getLegit(id: string): LegitCard | null {
+  const row = db.prepare("SELECT data_json FROM scheme WHERE id = ? AND kind = 'legit'").pluck().get(id) as string | undefined;
+  return row ? (JSON.parse(row) as LegitCard) : null;
+}
+
+export function listLegit(): LegitCard[] {
+  return (db.prepare("SELECT data_json FROM scheme WHERE kind = 'legit' ORDER BY id").pluck().all() as string[]).map((r) => JSON.parse(r));
 }

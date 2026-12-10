@@ -2,30 +2,32 @@ import React from 'react';
 import { AbsoluteFill, Freeze, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { Ink, Pen } from '../components/Ink';
 import { ApaSketch, GrandsonSketch } from '../characters/sketches';
-import { CallScreen, ChatScreen, CheckScreen, FamilyScreen, OnboardingScreen, PushScreen, ResultScreen } from '../app/screens';
+import { CallScreen, ChatScreen, CheckScreen, FamilyScreen, GenuineScreen, OnboardingScreen, PushScreen, ResultScreen } from '../app/screens';
 import { SH, SW } from '../app/ui';
 import recordings from '../data/recordings.json';
 import { C, F } from '../theme';
 import { INOUT, prog } from '../lib/anim';
 
-// 2:15–3:40. The product as a strip of seven phones laid along the archive, like a contact sheet.
+// 2:15–3:50. The product as a strip of eight phones laid along the archive, like a contact sheet.
 // The camera walks along the strip; only the phone in front plays. Real screen recordings from
 // public/demo replace the drawn mock-ups (see scripts/recordings.mjs).
 
-type StepId = 'onboarding' | 'push' | 'chat' | 'call' | 'result' | 'check' | 'family';
+type StepId = 'onboarding' | 'push' | 'chat' | 'call' | 'genuine' | 'result' | 'check' | 'family';
 type Step = { id: StepId; dur: number; title: string; line: string; Mock: React.FC<{ f: number }> };
 
 const STEPS: Step[] = [
-  { id: 'onboarding', dur: 270, title: 'Согласие', line: 'Человек сам включает учебные атаки. Ночью их нет', Mock: OnboardingScreen },
-  { id: 'push', dur: 210, title: 'Атака', line: 'Приходит днём. Бренды выдуманы, приёмы из реальных дел', Mock: PushScreen },
+  { id: 'onboarding', dur: 240, title: 'Согласие', line: 'Человек сам включает учебные атаки. Ночью их нет', Mock: OnboardingScreen },
+  { id: 'push', dur: 195, title: 'Атака', line: 'Приходит днём. Бренды выдуманы, приёмы из реальных дел', Mock: PushScreen },
   { id: 'chat', dur: 480, title: 'Мошенника играет нейросеть', line: 'Номер карты не уходит с телефона', Mock: ChatScreen },
   { id: 'call', dur: 400, title: 'Звонок', line: 'Правильный ответ один: положить трубку', Mock: CallScreen },
+  // P1: genuine messages come the same way; taking one for a scam is a false alarm.
+  { id: 'genuine', dur: 390, title: 'Настоящее сообщение', line: 'Принять внука за мошенника — ложная тревога', Mock: GenuineScreen },
   { id: 'result', dur: 450, title: 'Разбор', line: 'Признаки обмана в тексте, что делать, задание', Mock: ResultScreen },
   { id: 'check', dur: 350, title: 'Проверить сообщение', line: 'Правила, поиск по базе схем, локальная нейросеть', Mock: CheckScreen },
-  { id: 'family', dur: 390, title: 'Семья', line: 'Только шаблоны, только с согласия, не чаще раза в день', Mock: FamilyScreen },
+  { id: 'family', dur: 345, title: 'Семья', line: 'Только шаблоны, только с согласия, не чаще раза в день', Mock: FamilyScreen },
 ];
 
-export const S4_DURATION = STEPS.reduce((a, s) => a + s.dur, 0); // 2550
+export const S4_DURATION = STEPS.reduce((a, s) => a + s.dur, 0); // 2850
 
 const GAP = 760; // distance between phone centres
 const SCALE = 0.86;
@@ -71,7 +73,7 @@ export const S4Demo: React.FC = () => {
         })}
         {/* the end of the strip: the grandson who sends the training attack */}
         <div style={{ position: 'absolute', left: STEPS.length * GAP - 300, top: 160, opacity: 0.9 }}>
-          <GrandsonSketch width={520} t={prog(f, starts[6], 90)} />
+          <GrandsonSketch width={520} t={prog(f, starts[STEPS.length - 1], 90)} />
         </div>
       </div>
     </AbsoluteFill>

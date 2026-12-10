@@ -72,7 +72,7 @@ const CATEGORY_TO_KINDS: Record<string, string[]> = {
 
 /**
  * A brand that fits the scheme, or null. Categories without a mapping (family, job, charity…) get
- * NO brand — a random one produced nonsense like "переведите другу Шабдар Курьер" (17.11).
+ * NO brand — a random one produced nonsense like "переведите другу Шабдар Курьер".
  */
 export function brandFor(category: string, brands: Brand[], seed: number): Brand | null {
   const kinds = CATEGORY_TO_KINDS[category];

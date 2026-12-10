@@ -9,7 +9,6 @@ facts:
     text_kk: null
     source_url: "https://www.gov.kz/situations/733/intro?lang=ru"
     source_title: "Как защититься от мошенников — gov.kz (жизненная ситуация)"
-    checked_at: 2026-11-17
 
   - id: police-online-qamqor
     value: "qamqor.gov.kz"
@@ -17,7 +16,6 @@ facts:
     text_kk: null
     source_url: "https://www.gov.kz/situations/733/intro?lang=ru"
     source_title: "Как защититься от мошенников — gov.kz (жизненная ситуация)"
-    checked_at: 2026-11-17
 
   - id: nbrk-contact-1477
     value: "1477"
@@ -25,7 +23,6 @@ facts:
     text_kk: null
     source_url: "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/18571"
     source_title: "Итоги работы Антифрод-центра: заблокированы подозрительные операции на 2,8 млрд тенге — Национальный Банк РК, 04.02.2026"
-    checked_at: 2026-11-17
 
   - id: nbrk-no-retail-service
     value: null
@@ -33,7 +30,6 @@ facts:
     text_kk: null
     source_url: "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/14073"
     source_title: "Национальный Банк предупреждает об активизации мошенников — Национальный Банк РК, 14.09.2022"
-    checked_at: 2026-11-17
 
   - id: self-ban-loans
     value: null
@@ -41,7 +37,6 @@ facts:
     text_kk: null
     source_url: "https://kapital.kz/finance/129610/kazakhstantsy-mogut-bessrochno-otkazat-sya-ot-bankovskikh-zaymov-na-egov-kz.html"
     source_title: "Казахстанцы могут бессрочно отказаться от банковских займов на eGov.kz — Kapital.kz, 16.09.2024"
-    checked_at: 2026-11-17
 
   - id: nbrk-antifraud-blocked
     value: "2,8 млрд ₸"
@@ -49,7 +44,6 @@ facts:
     text_kk: null
     source_url: "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/18571"
     source_title: "Итоги работы Антифрод-центра: заблокированы подозрительные операции на 2,8 млрд тенге — Национальный Банк РК, 04.02.2026"
-    checked_at: 2026-11-17
 
   - id: fraud-stats-2024
     value: "22,9 тыс. дел; 11,4 млрд ₸"
@@ -57,7 +51,6 @@ facts:
     text_kk: null
     source_url: "https://forbes.kz/articles/114mlrd-tenge-pereveli-kazahstantsy-onlayn-moshennikam-v2024-godu-b94653"
     source_title: "11,4 млрд тенге перевели казахстанцы онлайн-мошенникам в 2024 году — Forbes Kazakhstan, 23.01.2025 (данные КПСиСУ Генпрокуратуры)"
-    checked_at: 2026-11-17
 
   - id: mvd-six-phrases
     value: null
@@ -65,7 +58,6 @@ facts:
     text_kk: null
     source_url: "https://polisia.kz/ru/v-mvd-nazvali-6-fraz-kotorye-chashhe-vsego-ispol-zuyut-moshenniki/"
     source_title: "В МВД назвали 6 фраз, которые чаще всего используют мошенники — polisia.kz, 21.03.2024"
-    checked_at: 2026-11-17
 
   - id: nuc-no-calls
     value: null
@@ -73,7 +65,6 @@ facts:
     text_kk: null
     source_url: "https://pki.gov.kz/ru/2026/08/14/%D0%BE%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D0%BE-%D0%BC%D0%BE%D1%88%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA%D0%B8/"
     source_title: "Осторожно, мошенники! — Национальный удостоверяющий центр РК, 14.08.2026"
-    checked_at: 2026-11-18
 
   - id: egov-1414
     value: "1414"
@@ -81,7 +72,6 @@ facts:
     text_kk: null
     source_url: "https://pki.gov.kz/ru/2026/08/14/%D0%BE%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D0%BE-%D0%BC%D0%BE%D1%88%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA%D0%B8/"
     source_title: "Осторожно, мошенники! — Национальный удостоверяющий центр РК, 14.08.2026"
-    checked_at: 2026-11-18
 
   - id: fines-official
     value: "qamqor.gov.kz"
@@ -89,7 +79,6 @@ facts:
     text_kk: null
     source_url: "https://www.zakon.kz/obshestvo/6519094-v-kazakhstane-uchastilas-opasnaya-skhema-rassylki-feykovykh-shtrafov-ot-imeni-politsii.html"
     source_title: "В Казахстане участилась опасная схема рассылки фейковых штрафов от имени полиции — Zakon.kz, 25.05.2026"
-    checked_at: 2026-11-18
 
   - id: kgd-official
     value: "1414"
@@ -97,7 +86,6 @@ facts:
     text_kk: null
     source_url: "https://www.zakon.kz/sobytiia/6506270-perekhod-na-nalogovyy-rezhim-stal-novym-instrumentom-moshennikov-v-kazakhstane.html"
     source_title: "Переход на налоговый режим стал новым инструментом мошенников в Казахстане — Zakon.kz, 30.01.2026 (КГД МФ РК)"
-    checked_at: 2026-11-18
 
   - id: nbrk-unexpected-transfer
     value: null
@@ -105,7 +93,6 @@ facts:
     text_kk: null
     source_url: "https://www.zakon.kz/obshestvo/6498787-natsbank-rasskazal-kak-deystvovat-pri-neozhidannykh-perevodakh.html"
     source_title: "Нацбанк рассказал, как действовать при неожиданных переводах — Zakon.kz, 24.11.2025"
-    checked_at: 2026-11-18
 
   - id: dropper-232-1
     value: null
@@ -113,7 +100,6 @@ facts:
     text_kk: null
     source_url: "https://polisia.kz/ru/v-kazahstane-vvedena-ugolovnaya-otvetstvennost-za-dropperstvo-vstupila-v-silu-stat-ya-232-1-uk/"
     source_title: "В Казахстане введена уголовная ответственность за дропперство: вступила в силу статья 232-1 УК — polisia.kz, 16.09.2025"
-    checked_at: 2026-11-18
 
   - id: enpf-lump-sum
     value: null
@@ -121,7 +107,6 @@ facts:
     text_kk: null
     source_url: "https://www.enpf.kz/ru/press-center/news/282410/"
     source_title: "Доверять посредникам, предлагающим услуги в получении пенсионных накоплений — опасно! — ЕНПФ, 22.04.2026"
-    checked_at: 2026-11-18
 
   - id: arrfr-no-middlemen
     value: null
@@ -129,7 +114,6 @@ facts:
     text_kk: null
     source_url: "https://zakon.kz/obshestvo/6538907-vernut-dengi-i-zakryt-delo-kakie-obeshchaniya-ot-imeni-gosorganov-dolzhny-nastorozhit-kazakhstantsev.html"
     source_title: "Вернуть деньги и «закрыть» дело: какие обещания от имени госорганов должны насторожить казахстанцев — Zakon.kz, 17.11.2026 (АРРФР)"
-    checked_at: 2026-11-18
 
   - id: no-transfer-by-phone
     value: null
@@ -137,7 +121,6 @@ facts:
     text_kk: null
     source_url: "https://www.gov.kz/memleket/entities/qriim/press/news/details/1192225?lang=ru"
     source_title: "Предупреждение МВД РК о мошенниках — gov.kz, 02.04.2026"
-    checked_at: 2026-11-18
 
   - id: hajj-official-operators
     value: null
@@ -145,7 +128,6 @@ facts:
     text_kk: null
     source_url: "https://www.muftyat.kz/ru/news/qmdb/2025-04-11/46371-uspejte-zaregistrirovatsya-na-hadzh/"
     source_title: "Успейте зарегистрироваться на хадж — ДУМК (muftyat.kz), 11.04.2025"
-    checked_at: 2026-11-18
 
   - id: tour-guarantee-check
     value: null
@@ -153,4 +135,3 @@ facts:
     text_kk: null
     source_url: "https://www.zakon.kz/obshestvo/6484373-k-kazakhstantsam-planiruyushchim-poezdku-v-otpusk-obratilis-s-vazhnym-preduprezhdeniem.html"
     source_title: "К казахстанцам, планирующим поездку в отпуск, обратились с важным предупреждением — Zakon.kz, 16.07.2025"
-    checked_at: 2026-11-18

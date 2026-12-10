@@ -1,6 +1,58 @@
 import { useI18n } from '../i18n';
-import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from 'react';
-import type { LucideIcon } from 'lucide-react';
+import { useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { AnimatePresence, motion } from 'motion/react';
+import { X, type LucideIcon } from 'lucide-react';
+import { Mascot } from './Mascot';
+
+/**
+ * Bottom sheet for secondary content. Rendered into <body>: the page transition in AppShell moves its
+ * content with a transform, and a fixed element inside a transformed one would ride along with it.
+ */
+export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+  const { d } = useI18n();
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, [open, onClose]);
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          key="sheet"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40"
+        >
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={title}
+            initial={{ y: 60 }}
+            animate={{ y: 0, transition: { type: 'spring', stiffness: 420, damping: 34 } }}
+            exit={{ y: 60, transition: { duration: 0.15 } }}
+            onClick={(e) => e.stopPropagation()}
+            className="safe-bottom max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-t-[1.75rem] bg-white px-5 pt-3"
+          >
+            <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line" aria-hidden />
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <h2 className="text-lg leading-tight font-black">{title}</h2>
+              <button onClick={onClose} aria-label={d.common.close} className="grid size-10 shrink-0 place-items-center rounded-full bg-slate-100 text-muted">
+                <X size={20} strokeWidth={2.6} />
+              </button>
+            </div>
+            <div className="pb-5">{children}</div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body,
+  );
+}
 
 type Variant = 'primary' | 'gold' | 'ghost' | 'soft' | 'danger' | 'ok';
 
@@ -45,12 +97,31 @@ export function Card({ className = '', children }: { className?: string; childre
   return <div className={`card p-5 ${className}`}>{children}</div>;
 }
 
+/**
+ * A whole page that is still loading: in the middle of the screen, not stuck to the top.
+ * The height leaves room for the tab bar (pb-28 in AppShell), so inside the app it is centred
+ * on what you can see; on full-screen pages it sits a little above the middle.
+ */
+const PAGE_MIDDLE = 'flex min-h-[calc(100dvh-7rem)] flex-col items-center justify-center px-6 text-center';
+
 export function Spinner({ label }: { label?: string }) {
   const { d } = useI18n();
   return (
-    <div role="status" className="flex flex-col items-center gap-3 py-16 text-muted">
+    <div role="status" className={`${PAGE_MIDDLE} gap-3 text-muted`}>
       <div className="size-10 animate-spin rounded-full border-4 border-brand-soft border-t-brand" />
       <span className="font-semibold">{label ?? d.common.loading}</span>
+    </div>
+  );
+}
+
+/** A page that could not load: same place as the spinner, says what happened and offers one way out. */
+export function PageError({ text, action }: { text?: string; action?: { label: string; onClick: () => void } }) {
+  const { d } = useI18n();
+  return (
+    <div role="alert" className={`${PAGE_MIDDLE} mx-auto max-w-md gap-4`}>
+      <Mascot mood="sad" size={120} />
+      <p className="text-lg leading-snug font-bold text-ink">{text ?? d.common.loadFailed}</p>
+      <Button onClick={action?.onClick ?? (() => window.location.reload())}>{action?.label ?? d.common.retry}</Button>
     </div>
   );
 }

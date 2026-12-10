@@ -8,7 +8,7 @@ import { looksLikeSecret } from '../lib/secrets';
 import { LinkChip } from '../components/Learn';
 import { useI18n } from '../i18n';
 import { hangUpAudio, lineNoise, playLine, ring, speakFallback } from '../lib/phoneAudio';
-import { Spinner } from '../components/ui';
+import { PageError, Spinner } from '../components/ui';
 
 const LINK = '⟦link⟧';
 
@@ -28,16 +28,17 @@ export function AttackScene() {
   const { id } = useParams<{ id: string }>();
   const nav = useNavigate();
   const qc = useQueryClient();
-  const { lang } = useI18n();
-  const { data, isLoading } = useQuery({ queryKey: ['scene', id, lang], queryFn: () => api<SceneResp>(`/api/attacks/${id}/scene`), staleTime: Infinity, retry: false });
+  const { d, lang } = useI18n();
+  const { data, isLoading, isError } = useQuery({ queryKey: ['scene', id, lang], queryFn: () => api<SceneResp>(`/api/attacks/${id}/scene`), staleTime: Infinity, retry: false });
 
   const finish = () => {
     void qc.invalidateQueries({ queryKey: ['me'] });
     void qc.invalidateQueries({ queryKey: ['inbox'] });
     nav(`/a/${id}/result`, { replace: true });
   };
-  const act = async (action: string) => {
-    await api(`/api/attacks/${id}/action`, { body: { action } });
+  // `verdict` comes with "closed" from a chat: closing alone would be a free win on every message (P1).
+  const act = async (action: string, verdict?: 'scam' | 'legit') => {
+    await api(`/api/attacks/${id}/action`, { body: { action, verdict } });
     finish();
   };
 
@@ -45,6 +46,7 @@ export function AttackScene() {
     if (data?.status === 'resolved') nav(`/a/${id}/result`, { replace: true });
   }, [data, id, nav]);
 
+  if (isError) return <PageError action={{ label: d.result.home, onClick: () => nav('/home', { replace: true }) }} />;
   if (isLoading || !data?.scene) return <Spinner />;
   const s = data.scene;
   if (s.type === 'call') return <CallScene id={id!} scene={s} voice={Boolean(data.voice)} onAct={act} />;
@@ -76,17 +78,30 @@ function Bubble({ text, mine, sms, onLink }: { text: string; mine: boolean; sms:
 }
 
 
-function ChatScene({ id, scene, initial, onAct, onFinish }: { id: string; scene: Scene; initial: { role: 'scammer' | 'user'; content: string }[]; onAct: (a: string) => void; onFinish: () => void }) {
+function ChatScene({
+  id,
+  scene,
+  initial,
+  onAct,
+  onFinish,
+}: {
+  id: string;
+  scene: Scene;
+  initial: { role: 'scammer' | 'user'; content: string }[];
+  onAct: (a: string, verdict?: 'scam' | 'legit') => void;
+  onFinish: () => void;
+}) {
   const { d } = useI18n();
   const [msgs, setMsgs] = useState(initial);
   const [text, setText] = useState('');
   const [typing, setTyping] = useState(false);
   const [warn, setWarn] = useState(false);
+  const [asking, setAsking] = useState(false); // "what do you think this was?" before the chat closes
   const list = useRef<HTMLDivElement>(null);
   const sms = scene.type === 'sms';
 
   // Scroll only the message list (scrollIntoView also scrolled the window and hid the header).
-  // Braces matter: an expression-bodied effect returning a Promise crashed React (17.11).
+  // Braces matter: an expression-bodied effect returning a Promise crashed React.
   useEffect(() => {
     const el = list.current;
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
@@ -106,10 +121,16 @@ function ChatScene({ id, scene, initial, onAct, onFinish }: { id: string; scene:
     setTyping(true);
     try {
       const r = await api<{ outcome: string | null; reply?: string }>(`/api/attacks/${id}/reply`, { body: { text: body } });
-      if (r.outcome) return onFinish();
-      // A short human-like pause makes the scammer feel real (S5).
+      if (r.outcome && !r.reply) return onFinish();
+      // A short human-like pause makes the other side feel real (S5).
       await new Promise((res) => setTimeout(res, 500));
       if (r.reply) setMsgs((m) => [...m, { role: 'scammer', content: r.reply! }]);
+      // A genuine sender answers once and the talk is over: let the answer be read, then the review.
+      if (r.outcome) {
+        setTyping(false);
+        await new Promise((res) => setTimeout(res, 1800));
+        return onFinish();
+      }
     } finally {
       setTyping(false);
     }
@@ -118,7 +139,9 @@ function ChatScene({ id, scene, initial, onAct, onFinish }: { id: string; scene:
   return (
     <div className="fixed inset-0 mx-auto flex max-w-md flex-col bg-[#efeae2]">
       <header className={`safe-top flex items-center gap-2 px-3 pb-3 text-white ${sms ? 'bg-slate-700' : 'bg-[#1f7a6c]'}`}>
-        <ArrowLeft aria-hidden className="shrink-0" />
+        <button onClick={() => setAsking(true)} className="-m-1 shrink-0 rounded-full p-1" aria-label={d.scene.closeChat}>
+          <ArrowLeft />
+        </button>
         <div className="grid size-11 shrink-0 place-items-center rounded-full bg-white/25 text-xl font-black">{scene.sender.slice(0, 1)}</div>
         <div className="min-w-0 flex-1 leading-tight">
           <div className="truncate font-extrabold">{scene.sender}</div>
@@ -149,6 +172,33 @@ function ChatScene({ id, scene, initial, onAct, onFinish }: { id: string; scene:
         {warn && (
           <motion.div initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="mx-3 mb-2 rounded-xl2 bg-danger p-3 text-center font-black text-white">
             <Hand className="mr-1.5 inline" size={20} strokeWidth={2.6} /> {d.scene.stop}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {asking && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 mx-auto flex max-w-md items-end bg-black/40" onClick={() => setAsking(false)}>
+            <motion.div
+              initial={{ y: 60 }}
+              animate={{ y: 0 }}
+              exit={{ y: 60 }}
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-label={d.scene.verdictTitle}
+              className="safe-bottom w-full space-y-3 rounded-t-3xl bg-white px-5 pt-5"
+            >
+              <div className="text-center text-xl font-black text-ink">{d.scene.verdictTitle}</div>
+              <button onClick={() => onAct('closed', 'scam')} className="btn w-full border-danger-dark bg-danger text-white">
+                {d.scene.verdictScam}
+              </button>
+              <button onClick={() => onAct('closed', 'legit')} className="btn w-full border-ok-dark bg-ok text-white">
+                {d.scene.verdictLegit}
+              </button>
+              <button onClick={() => setAsking(false)} className="w-full py-3 font-bold text-muted">
+                {d.scene.verdictCancel}
+              </button>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

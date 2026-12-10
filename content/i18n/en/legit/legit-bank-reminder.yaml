@@ -1,0 +1,19 @@
+id: legit-bank-reminder
+lang: en
+status: draft
+title: "The bank reminds you of a due date"
+bait:
+  - { title: "Tansholpan Bank", body: "You have a new message from your bank. Open it to read." }
+  - { title: "About your account", body: "Your bank would like to remind you of a date." }
+scene:
+  sender: "Tansholpan Bank"
+  opening:
+    - "Hello! This is an automated reminder from Tansholpan Bank."
+    - "Tomorrow is the due date for your instalment plan, {amount}."
+    - "You can make the payment in the bank app or at a branch. If you have already paid, there is nothing to do. Have a nice day!"
+  ok: "All right, thank you"
+marks:
+  - { quote: "automated reminder", why: "The call only reminds you of a date. Nobody asks you anything." }
+  - { quote: "You can make the payment in the bank app or at a branch", why: "You pay yourself, the usual way. Nobody asks for a code, card details or a transfer over the phone." }
+  - { quote: "there is nothing to do", why: "No rush and no threats. Scammers do the opposite: they scare you and hurry you." }
+lesson: "A bank may call to remind you of a payment. It is dangerous when a caller asks for an SMS code or your card details, or wants you to “save” your money by moving it."

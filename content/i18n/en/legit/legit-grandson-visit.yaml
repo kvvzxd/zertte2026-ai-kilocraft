@@ -1,0 +1,18 @@
+id: legit-grandson-visit
+lang: en
+status: draft
+title: "Your grandson arranges a visit"
+bait:
+  - { title: "New message", body: "Arman: “Hi! How are you doing?”" }
+  - { title: "Arman (grandson)", body: "You have a new message." }
+scene:
+  sender: "Arman (grandson)"
+  opening:
+    - "Hi! How are you doing? Aigerim and I want to drop by on Saturday."
+    - "Shall I pick anything up on the way? I can get some bread and fruit."
+  reply: "Great, noted! See you on Saturday, hugs ❤️"
+  reply_doubt: "It really is me, Arman 🙂 You can call me on my usual number, I’ll pick up."
+marks:
+  - { quote: "want to drop by on Saturday", why: "Your grandson writes from his own contact and arranges a visit. He asks for nothing." }
+  - { quote: "Shall I pick anything up on the way?", why: "He offers to help. No request for money, no rush, no secrets." }
+lesson: "Family members write about visits and errands. Be careful if a “relative” writes from an unknown number, urgently asks for money and asks you to tell no one."

@@ -4,7 +4,7 @@ import { Check } from 'lucide-react';
 import { useSchemes, type LessonSummary } from '../lib/queries';
 import { CategoryTile, categoryOf } from '../components/icons';
 import { deal, stagger } from '../components/flow';
-import { Spinner } from '../components/ui';
+import { PageError, Spinner } from '../components/ui';
 import { useI18n } from '../i18n';
 
 export const LESSON_GROUPS: { id: 'money' | 'family' | 'state' | 'shop'; cats: string[] }[] = [
@@ -76,7 +76,8 @@ function Tile({ l, i }: { l: LessonSummary; i: number }) {
 
 export function Lessons() {
   const { d } = useI18n();
-  const { data: lessons, isLoading } = useSchemes();
+  const { data: lessons, isLoading, isError } = useSchemes();
+  if (isError) return <PageError />;
   if (isLoading || !lessons) return <Spinner />;
   const done = lessons.filter((l) => l.done).length;
   const grouped: { id: string; items: LessonSummary[] }[] = LESSON_GROUPS.map((g) => ({ id: g.id, items: lessons.filter((l) => g.cats.includes(l.category)) })).filter((g) => g.items.length);

@@ -1,0 +1,18 @@
+id: legit-landlord
+lang: en
+status: draft
+title: "A landlady arranges a viewing"
+bait:
+  - { title: "Zhariyala", body: "A reply about the flat ad." }
+  - { title: "New message", body: "The landlady has replied to you." }
+scene:
+  sender: "Flat owner Saule"
+  opening:
+    - "Hello! Yes, the flat is free for the weekend."
+    - "Come on Friday after six and I’ll show you the flat. If you like it, I’ll give you the keys when you move in, and we settle up then."
+  reply: "Good, see you on Friday then! I’ll send the address in the morning."
+  reply_doubt: "Quite right to be careful. I don’t take a deposit: see the flat first, then decide."
+marks:
+  - { quote: "I’ll show you the flat", why: "The landlady is ready to show you the flat before you pay anything." }
+  - { quote: "I’ll give you the keys when you move in, and we settle up then", why: "Money changes hands when you move in and see the flat and the keys. No deposit “before someone else takes it”." }
+lesson: "An honest landlord shows the flat and takes the money when you move in. It is a scam when you are rushed to send a deposit “or I’ll let it to someone else” and cannot see the flat."

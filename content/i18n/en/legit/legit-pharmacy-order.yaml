@@ -1,0 +1,19 @@
+id: legit-pharmacy-order
+lang: en
+status: draft
+title: "The pharmacy says your order is ready"
+bait:
+  - { title: "Missed call", body: "The pharmacy tried to call you." }
+  - { title: "Pharmacy", body: "A new message about your order." }
+scene:
+  sender: "Your local pharmacy"
+  opening:
+    - "Hello! This is your local pharmacy. You ordered a prescription medicine."
+    - "Your order has arrived. You can pick it up until Saturday and settle up at the counter when you collect it."
+    - "If you can’t make it, just give us a call and we’ll hold it for a couple more days."
+  ok: "Thank you, I’ll come by"
+marks:
+  - { quote: "You ordered a prescription medicine", why: "The pharmacy calls about an order you placed yourself. Nobody offers a “miracle cure”." }
+  - { quote: "settle up at the counter when you collect it", why: "You pay when the order is in your hands. No prepayment and no “compensation for medicines”." }
+  - { quote: "we’ll hold it for a couple more days", why: "Calm, no rush: no “only two packs left, decide now”." }
+lesson: "A pharmacy may call about your order and let you pay when you collect it. It is a scam when someone calls out of the blue, offers a “miracle cure” or “compensation for medicines” and asks for your card details."

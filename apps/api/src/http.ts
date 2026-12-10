@@ -1,6 +1,26 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { fromNodeHeaders } from 'better-auth/node';
 import { auth, type SessionUser } from './auth.js';
+import { db } from './db/index.js';
+
+/**
+ * X1: rate-limit key for signed-in routes. At a venue the whole room shares one public IP (Wi-Fi NAT),
+ * so a per-IP limit on the LLM routes would be shared by the jury and the demo phone. Signed-in users
+ * get their own bucket; without a session the IP is the key (the route answers 401 anyway).
+ */
+export async function userOrIpKey(req: FastifyRequest): Promise<string> {
+  const user = await getUser(req).catch(() => null);
+  return user ? `u:${user.id}` : `ip:${clientIp(req)}`;
+}
+
+/**
+ * X1: who goes ahead of the LLM queue: admins and the demo account. The demo account is whoever the
+ * admin has attacked from the demo console (origin 'demo'), so there is nothing extra to configure.
+ */
+export function isPriorityUser(user: SessionUser): boolean {
+  if ((user as { role?: string }).role === 'admin') return true;
+  return Boolean(db.prepare("SELECT 1 FROM attack_event WHERE user_id=? AND origin='demo' LIMIT 1").get(user.id));
+}
 
 /** I5: Caddy sets X-Real-IP from CF-Connecting-IP; only Caddy can reach the API. */
 export function clientIp(req: FastifyRequest): string {

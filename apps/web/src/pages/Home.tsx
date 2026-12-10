@@ -42,30 +42,32 @@ function NewMessage({ item }: { item: InboxItem }) {
   );
 }
 
-/** P6: an ignored attack only counts as "resisted" if the user confirms they recognised it. */
-function ConfirmMissed({ item }: { item: InboxItem }) {
+/**
+ * P6: an ignored message is not "resisted". It can still be opened and decided like a new one; guessing from
+ * the notification alone would mean nothing now that genuine messages come too (P1).
+ */
+function MissedMessage({ item }: { item: InboxItem }) {
   const qc = useQueryClient();
   const nav = useNavigate();
   const { d, fmt } = useI18n();
-  async function answer(understood: boolean) {
-    await api(`/api/attacks/${item.id}/confirm`, { body: { understood } });
+  async function dismiss() {
+    await api('/api/attacks/dismiss-missed', { body: {} });
     void qc.invalidateQueries({ queryKey: ['inbox'] });
-    void qc.invalidateQueries({ queryKey: ['me'] });
-    nav(`/a/${item.id}/result`);
   }
+  const many = (item.count ?? 1) > 1;
   return (
     <motion.div variants={deal}>
       <Card className="border-brand p-4">
         <div className="flex gap-3">
           <ShieldQuestion className="shrink-0 text-brand" />
-          <div className="font-bold">{fmt(d.home.missedQuestion, { title: item.title })}</div>
+          <div className="font-bold">{many ? fmt(d.home.missedMany, { n: item.count!, title: item.title }) : fmt(d.home.missed, { title: item.title })}</div>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
-          <Button size="sm" variant="ok" onClick={() => answer(true)}>
-            {d.home.understood}
+          <Button size="sm" variant="ok" onClick={() => nav(`/a/${item.id}`)}>
+            {d.home.open}
           </Button>
-          <Button size="sm" variant="ghost" onClick={() => answer(false)}>
-            {d.home.notSeen}
+          <Button size="sm" variant="ghost" onClick={() => void dismiss()}>
+            {many ? d.home.dismissAll : d.home.dismiss}
           </Button>
         </div>
       </Card>
@@ -130,7 +132,7 @@ export function Home() {
 
       {inbox && inbox.length > 0 && (
         <motion.section variants={stagger} className="space-y-2" aria-label={d.home.inbox}>
-          {inbox.map((i) => (i.state === 'new' ? <NewMessage key={i.id} item={i} /> : <ConfirmMissed key={i.id} item={i} />))}
+          {inbox.map((i) => (i.state === 'new' ? <NewMessage key={i.id} item={i} /> : <MissedMessage key={i.id} item={i} />))}
         </motion.section>
       )}
 

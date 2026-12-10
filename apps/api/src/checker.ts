@@ -23,14 +23,14 @@ function retrievalVerdict(hits: Hit[]) {
   const topScheme = [...votes.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
   const topSim = hits[0]!.sim;
   // The index is ~78% scam examples, so "more than half of neighbours are scam" is BELOW chance.
-  // Thresholds sit above the prior (eval 17.11: 0.5 gave 76% false alarms).
+  // Thresholds sit above the prior (first eval: 0.5 gave 76% false alarms).
   const risk: Risk = scamShare >= 0.95 && topSim >= 0.7 ? 'high' : scamShare >= 0.85 && topSim >= 0.6 ? 'medium' : 'low';
   return { risk, scamShare, topScheme, topSim };
 }
 
 export type CheckMode = 'rules' | 'rules+rag' | 'full';
 
-export async function check(text: string, mode: CheckMode = 'full', lang: Lang = 'ru') {
+export async function check(text: string, mode: CheckMode = 'full', lang: Lang = 'ru', opts: { priority?: boolean } = {}) {
   const r = rules(text, lang);
   let rag: ReturnType<typeof retrievalVerdict> | null = null;
   let hits: Hit[] = [];
@@ -54,6 +54,7 @@ export async function check(text: string, mode: CheckMode = 'full', lang: Lang =
       llm = await chatJson({
         temperature: 0.1,
         timeoutMs: 30_000,
+        priority: opts.priority,
         schema: {
           type: 'object',
           properties: {
@@ -87,7 +88,7 @@ export async function check(text: string, mode: CheckMode = 'full', lang: Lang =
 
   // C22: the final risk is never below the RULES. Retrieval is context for the LLM; it decides on its
   // own only when the LLM is unavailable (fallback). Taking max over all three layers let retrieval
-  // false alarms override the LLM (eval 17.11), so it no longer does.
+  // false alarms override the LLM (first eval), so it no longer does.
   const risk = llm ? maxRisk(r.risk, llm.risk) : maxRisk(r.risk, rag?.risk ?? 'low');
   const schemeId = risk === 'low' ? null : ((llm?.scheme && llm.scheme !== 'none' ? llm.scheme : null) ?? rag?.topScheme ?? null);
   const raw = schemeId ? getScheme(schemeId) : null;

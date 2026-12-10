@@ -1,0 +1,19 @@
+id: legit-pension-info
+lang: en
+status: draft
+title: "The pension fund says your statement is ready"
+bait:
+  - { title: "Ulagat Pension Fund", body: "The fund has news for you." }
+  - { title: "Your pension savings", body: "You have a new message from your pension fund." }
+scene:
+  sender: "Ulagat Pension Fund"
+  opening:
+    - "Hello! This is the information line of Ulagat Pension Fund."
+    - "Your annual statement of pension savings is ready."
+    - "You can view it in the fund’s app or at any of its offices. There is nothing else to do."
+  ok: "I see, thank you"
+marks:
+  - { quote: "Your annual statement of pension savings is ready", why: "The fund simply shares news. It does not promise to “recalculate” your pension or ask you to sign up for anything." }
+  - { quote: "You can view it in the fund’s app or at any of its offices", why: "You decide when and where to look. No codes or details over the phone." }
+  - { quote: "There is nothing else to do", why: "Nothing is expected of you. A scammer always leads up to a request." }
+lesson: "A fund may share news, but it never recalculates a pension over the phone or asks for codes. Check anything important yourself in the fund’s app or at an office."

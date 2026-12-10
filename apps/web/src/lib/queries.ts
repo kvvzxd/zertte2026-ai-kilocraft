@@ -26,7 +26,8 @@ export function useSchemes(enabled = true) {
   return useQuery({ queryKey: ['schemes'], queryFn: () => api<LessonSummary[]>('/api/lessons'), enabled, staleTime: 60_000 });
 }
 
-export type InboxItem = { id: string; state: 'new' | 'confirm'; title: string; body: string; sent_at: string };
+/** `count` comes with the single 'missed' item: how many missed messages it stands for. */
+export type InboxItem = { id: string; state: 'new' | 'missed'; title: string; body: string; sent_at: string; count?: number };
 
 export function useInbox() {
   return useQuery({ queryKey: ['inbox'], queryFn: () => api<InboxItem[]>('/api/attacks/inbox'), refetchInterval: 20_000 });

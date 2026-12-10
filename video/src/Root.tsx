@@ -2,6 +2,7 @@ import './fonts';
 import React from 'react';
 import { AbsoluteFill, Composition, Folder, Still } from 'remotion';
 import { QrSlide } from './scenes/QrSlide';
+import { QrDualSlide } from './scenes/QrDualSlide';
 import { TitleSlide } from './scenes/TitleSlide';
 import { FPS, H, W, C } from './theme';
 import { ApaSketch, CallGrid, GrandsonSketch, LeopardInk, ScammerHand, TerminalHands } from './characters/sketches';
@@ -42,6 +43,7 @@ export const RemotionRoot: React.FC = () => (
     </Folder>
     <Still id="TitleSlide" component={TitleSlide} width={W} height={H} />
     <Still id="QrSlide" component={QrSlide} width={W} height={H} />
+    <Still id="QrDualSlide" component={QrDualSlide} width={W} height={H} />
     <Folder name="Lab">
       <Composition id="Sketches" component={Sketches} durationInFrames={60} fps={FPS} width={W} height={H} />
       <Composition id="WallTest" component={WallTest} durationInFrames={61} fps={FPS} width={W} height={H} />

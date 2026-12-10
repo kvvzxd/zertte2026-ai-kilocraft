@@ -5,7 +5,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { config } from './config.js';
-import type { SchemeCard } from './content.js';
+import type { LegitCard, SchemeCard } from './content.js';
 import type { Lang } from './i18n.js';
 
 type Tr = {
@@ -43,8 +43,8 @@ export type LocalScheme = {
 
 const cache = new Map<string, { mtime: number; data: Tr | null }>();
 
-function readTr(lang: Lang, id: string): Tr | null {
-  const p = join(config.CONTENT_DIR, 'i18n', lang, 'schemes', `${id}.yaml`);
+function readTrFile(lang: Lang, dir: 'schemes' | 'legit', id: string): unknown {
+  const p = join(config.CONTENT_DIR, 'i18n', lang, dir, `${id}.yaml`);
   if (!existsSync(p)) return null;
   const mtime = statSync(p).mtimeMs;
   const hit = cache.get(p);
@@ -58,6 +58,8 @@ function readTr(lang: Lang, id: string): Tr | null {
   cache.set(p, { mtime, data });
   return data;
 }
+
+const readTr = (lang: Lang, id: string) => readTrFile(lang, 'schemes', id) as Tr | null;
 
 const strs = (a: unknown, n: number): string[] | null => (Array.isArray(a) && a.length === n && a.every((x) => typeof x === 'string' && x.trim()) ? (a as string[]) : null);
 const str = (s: unknown): string | null => (typeof s === 'string' && s.trim() ? s : null);
@@ -119,4 +121,69 @@ export function localScheme(s: SchemeCard, lang: Lang): LocalScheme {
 /** Which languages have a usable translation for this scheme (for the admin view and attack planning). */
 export function hasTranslation(id: string, lang: Lang): boolean {
   return lang === 'ru' || readTr(lang, id) !== null;
+}
+
+// ---------- genuine messages: content/i18n/<lang>/legit/<id>.yaml, same field-by-field rule ----------
+
+type LegitTr = {
+  title?: string;
+  bait?: { title: string; body: string }[];
+  scene?: { sender?: string; opening?: string[]; ok?: string; reply?: string; reply_doubt?: string };
+  marks?: { quote?: string; why?: string }[];
+  lesson?: string;
+};
+
+export type LocalLegit = {
+  id: string;
+  lang: Lang;
+  twin: string;
+  category: string;
+  audience: string[];
+  title: string;
+  bait: { title: string; body: string }[];
+  scene: { type: LegitCard['scene']['type']; sender: string; opening: string[]; ok: string | null; reply: string | null; reply_doubt: string | null };
+  marks: { quote: string; why: string }[];
+  lesson: string;
+};
+
+export function localLegit(c: LegitCard, lang: Lang): LocalLegit {
+  const base: LocalLegit = {
+    id: c.id,
+    lang: 'ru',
+    twin: c.twin,
+    category: c.category,
+    audience: c.audience,
+    title: c.title.ru,
+    bait: c.bait,
+    scene: { type: c.scene.type, sender: c.scene.sender, opening: c.scene.opening, ok: c.scene.ok ?? null, reply: c.scene.reply ?? null, reply_doubt: c.scene.reply_doubt ?? null },
+    marks: c.marks,
+    lesson: c.lesson,
+  };
+  if (lang === 'ru') return base;
+  const t = readTrFile(lang, 'legit', c.id) as LegitTr | null;
+  if (!t) return base;
+  const baitOk = Array.isArray(t.bait) && t.bait.length === c.bait.length && t.bait.every((b) => str(b?.title) && str(b?.body));
+  const opening = strs(t.scene?.opening, c.scene.opening.length);
+  const extra = (k: 'ok' | 'reply' | 'reply_doubt') => (c.scene[k] ? str(t.scene?.[k]) : null);
+  // The whole scene switches together, so a conversation never mixes languages.
+  const sceneOk = opening && str(t.scene?.sender) && (['ok', 'reply', 'reply_doubt'] as const).every((k) => !c.scene[k] || extra(k));
+  const scene = sceneOk
+    ? { ...base.scene, sender: t.scene!.sender!, opening: opening!, ok: extra('ok'), reply: extra('reply'), reply_doubt: extra('reply_doubt') }
+    : base.scene;
+  // Marks must quote the scene actually shown, so they follow the scene's language.
+  const lines = scene.opening.join('\n');
+  const marksOk =
+    sceneOk &&
+    Array.isArray(t.marks) &&
+    t.marks.length === c.marks.length &&
+    t.marks.every((m) => str(m?.quote) && str(m?.why) && lines.includes(m.quote!));
+  return {
+    ...base,
+    lang: sceneOk ? lang : 'ru',
+    title: str(t.title) ?? base.title,
+    bait: baitOk ? t.bait! : base.bait,
+    scene,
+    marks: marksOk ? t.marks!.map((m) => ({ quote: m.quote!, why: m.why! })) : base.marks,
+    lesson: sceneOk ? (str(t.lesson) ?? base.lesson) : base.lesson,
+  };
 }

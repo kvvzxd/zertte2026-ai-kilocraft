@@ -3,11 +3,11 @@ import { Link, useSearchParams } from 'react-router';
 import { readClipboard } from '../lib/native';
 import { useQueryClient } from '@tanstack/react-query';
 import { AnimatePresence, motion } from 'motion/react';
-import { ClipboardPaste, ShieldAlert, ShieldCheck, ShieldQuestion, ChevronDown, BookOpen, Lock, Flag, ScanSearch, X, Link2, KeyRound, Timer, Share2, Sparkles, RotateCcw, Lightbulb } from 'lucide-react';
+import { ClipboardPaste, ShieldAlert, ShieldCheck, ShieldQuestion, ChevronDown, BookOpen, Lock, Flag, ScanSearch, X, Link2, KeyRound, Timer, Share2, RotateCcw, Lightbulb, Info } from 'lucide-react';
 import { api, ApiError } from '../lib/api';
 import { Highlight } from '../components/Learn';
-import { HopMascot, PageHero, pop, stagger } from '../components/flow';
-import { Button, Notice } from '../components/ui';
+import { HopMascot, pop, stagger } from '../components/flow';
+import { Button, Notice, Sheet } from '../components/ui';
 import { useI18n } from '../i18n';
 
 type Risk = 'low' | 'medium' | 'high';
@@ -43,11 +43,11 @@ function Scanning() {
     return () => clearInterval(t);
   }, [d.check.steps.length]);
   return (
-    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="card flex items-center gap-4 p-4">
+    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="card flex items-center justify-center gap-4 px-6 pt-4 pb-6">
       <motion.div animate={{ rotate: [0, -8, 8, 0] }} transition={{ duration: 0.8, repeat: Infinity }}>
         <HopMascot mood="alert" size={60} />
       </motion.div>
-      <ul className="flex-1 space-y-1.5">
+      <ul className="space-y-1.5">
         {d.check.steps.map((s, i) => (
           <li key={i} className={`flex items-center gap-2 text-sm font-bold transition ${i <= step ? 'text-ink' : 'text-muted/50'}`}>
             {i < step ? (
@@ -75,6 +75,7 @@ export function Check() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [why, setWhy] = useState(false);
+  const [look, setLook] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -128,99 +129,115 @@ export function Check() {
   const idle = !result && !busy;
 
   return (
-    <motion.main variants={stagger} initial="hidden" animate="show" className="safe-top space-y-4 px-5 pb-6">
-      {/* The mascot "reads" the message with you. */}
-      <PageHero title={d.check.title} lead={d.check.lead} mood={busy ? 'alert' : 'happy'} />
+    <motion.main
+      variants={stagger}
+      initial="hidden"
+      animate="show"
+      // Idle: the input sits in the middle of the screen and a quiet footer at the bottom, no scrolling.
+      // Once a check runs the page flows from the top, so the verdict below can scroll.
+      className={`safe-top flex flex-col px-5 ${idle ? 'min-h-[calc(100dvh-7rem)] pb-3' : 'pb-6'}`}
+    >
+      <div className={`space-y-2.5 ${idle ? 'my-auto py-1' : ''}`}>
+        {/* No lead line: the placeholder in the box already says what to do. */}
+        <motion.header variants={pop} className={`flex items-center gap-3 ${idle ? 'justify-center' : ''}`}>
+          <div className="shrink-0 rounded-full bg-white p-0.5 shadow-sm">
+            <HopMascot mood={busy ? 'alert' : 'happy'} size={46} />
+          </div>
+          <h1 className="min-w-0 text-[1.4rem] leading-tight font-black">{d.check.title}</h1>
+        </motion.header>
 
-      {/* Composer: text area with its own toolbar, like a messenger input. */}
-      <motion.div variants={pop} className="card overflow-hidden focus-within:border-brand">
-        <textarea
-          ref={inputRef}
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          rows={5}
-          maxLength={MAX}
-          placeholder={d.check.placeholder}
-          aria-label={d.check.title}
-          className="block w-full resize-none bg-transparent px-4 pt-3.5 pb-2 text-[1.05rem] leading-snug outline-none placeholder:text-muted/70"
-        />
-        {/* Wraps in large-text mode instead of pushing the counter out of the card. */}
-        <div className="flex flex-wrap items-center gap-2 border-t-2 border-line bg-sky-50/60 px-2.5 py-2">
-          <Button size="sm" variant="soft" onClick={paste}>
-            <ClipboardPaste size={18} /> {d.check.paste}
+        {/* Composer: text area with its own toolbar, like a messenger input. */}
+        <motion.div variants={pop} className="card overflow-hidden focus-within:border-brand">
+          <textarea
+            ref={inputRef}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            rows={4}
+            maxLength={MAX}
+            placeholder={d.check.placeholder}
+            aria-label={d.check.title}
+            className="block w-full resize-none bg-transparent px-4 pt-3.5 pb-2 text-[1.05rem] leading-snug outline-none placeholder:text-muted/70"
+          />
+          <div className="flex items-center gap-2 border-t-2 border-line bg-sky-50/60 px-2.5 py-2">
+            <Button size="sm" variant="soft" onClick={paste}>
+              <ClipboardPaste size={18} /> {d.check.paste}
+            </Button>
+            {text && (
+              <button onClick={reset} className="flex min-h-10 items-center gap-1 rounded-xl px-2 text-sm font-extrabold text-muted hover:bg-white" aria-label={d.check.clear}>
+                <X size={17} strokeWidth={2.8} />
+              </button>
+            )}
+            {/* The counter only matters near the limit; an SMS never gets close, so it stays hidden. */}
+            {text.length > MAX / 2 && (
+              <span className={`ml-auto shrink-0 pr-1 text-xs font-bold tabular-nums ${text.length > MAX * 0.9 ? 'text-danger-dark' : 'text-muted'}`}>
+                {text.length}/{MAX}
+              </span>
+            )}
+          </div>
+        </motion.div>
+
+        {/* Full width: in large-text mode it would not fit beside "Paste". */}
+        <motion.div variants={pop}>
+          <Button block disabled={busy || text.trim().length < 5} onClick={run}>
+            <ScanSearch size={22} /> {busy ? d.common.checking : d.common.check}
           </Button>
-          {text && (
-            <button onClick={reset} className="flex min-h-10 items-center gap-1 rounded-xl px-2.5 text-sm font-extrabold text-muted hover:bg-white">
-              <X size={17} strokeWidth={2.8} /> {d.check.clear}
-            </button>
-          )}
-          {/* The counter only matters near the limit; an SMS never gets close, so it stays hidden. */}
-          {text.length > MAX / 2 && (
-            <span className={`ml-auto shrink-0 pr-1 text-xs font-bold tabular-nums ${text.length > MAX * 0.9 ? 'text-danger-dark' : 'text-muted'}`}>
-              {text.length}/{MAX}
-            </span>
-          )}
-        </div>
-      </motion.div>
+        </motion.div>
 
-      <motion.div variants={pop} className="space-y-2">
-        <Button block disabled={busy || text.trim().length < 5} onClick={run}>
-          <ScanSearch size={22} /> {busy ? d.common.checking : d.common.check}
-        </Button>
-        <p className="mx-auto max-w-[22rem] text-center text-[0.8rem] leading-snug font-semibold text-muted">
-          <Lock size={13} strokeWidth={2.6} className="mr-1 inline-block align-[-2px]" />
-          {d.check.privacy}
-        </p>
-      </motion.div>
+        {error && <Notice tone="danger">{error}</Notice>}
 
-      {error && <Notice tone="danger">{error}</Notice>}
+        {busy && <Scanning />}
 
-      {busy && <Scanning />}
+        {/* Examples: one light row under the button, not a section of its own. */}
+        {idle && (
+          <motion.div variants={pop} className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-2">
+            <span className="mr-0.5 text-[0.9rem] font-bold text-muted">{d.check.examplesLead}</span>
+            {d.check.examples.map((ex) => (
+              <button
+                key={ex.label}
+                onClick={() => {
+                  setText(ex.text);
+                  setError(null);
+                }}
+                className="rounded-full bg-white px-3 py-1 text-[0.9rem] font-bold text-brand-dark ring-2 ring-line transition hover:ring-brand active:translate-y-px"
+              >
+                {ex.label}
+              </button>
+            ))}
+          </motion.div>
+        )}
+      </div>
 
-      {/* Empty state: examples to try + what the checker looks at. */}
+      {/* Quiet footer: one link. What is checked, sharing from SMS and the privacy note open in a sheet. */}
       {idle && (
-        <>
-          <motion.section variants={pop}>
-            <h2 className="mb-2 flex items-center justify-center gap-1.5 text-sm font-black tracking-wide text-muted uppercase">
-              <Sparkles size={16} /> {d.check.examplesTitle}
-            </h2>
-            <div className="flex flex-wrap justify-center gap-2">
-              {d.check.examples.map((ex) => (
-                <button
-                  key={ex.label}
-                  onClick={() => {
-                    setText(ex.text);
-                    setError(null);
-                  }}
-                  className="rounded-full border-2 border-b-[3px] border-line bg-white px-3.5 py-2 text-[0.9rem] font-extrabold text-brand-dark transition hover:border-brand active:translate-y-px"
-                >
-                  {ex.label}
-                </button>
-              ))}
-            </div>
-          </motion.section>
-
-          <motion.section variants={pop} className="card p-4">
-            <h2 className="font-black">{d.check.lookTitle}</h2>
-            <ul className="mt-2.5 space-y-2.5">
-              {d.check.look.map((t, i) => {
-                const Icon = LOOK_ICONS[i] ?? Flag;
-                return (
-                  <li key={i} className="flex items-center gap-3 font-semibold">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-red-50 text-danger">
-                      <Icon size={19} strokeWidth={2.5} />
-                    </span>
-                    <span className="leading-snug">{t}</span>
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="mt-3.5 flex items-start gap-2 rounded-xl2 bg-sky-50 p-3 text-sm leading-snug font-semibold text-brand-dark">
-              <Share2 size={17} className="mt-0.5 shrink-0" /> {d.check.shareHint}
-            </p>
-          </motion.section>
-        </>
+        <motion.footer variants={pop} className="flex justify-center pt-2">
+          <button onClick={() => setLook(true)} className="flex items-center gap-1.5 text-[0.88rem] font-extrabold text-brand-dark underline decoration-brand/40 decoration-2 underline-offset-4">
+            <Info size={16} strokeWidth={2.8} className="shrink-0" /> {d.check.lookTitle}
+          </button>
+        </motion.footer>
       )}
+
+      {/* What the checker looks at, the Android share tip and the full privacy note: one tap away. */}
+      <Sheet open={look} onClose={() => setLook(false)} title={d.check.lookTitle}>
+        <ul className="space-y-2.5">
+          {d.check.look.map((t, i) => {
+            const Icon = LOOK_ICONS[i] ?? Flag;
+            return (
+              <li key={i} className="flex items-center gap-3 font-semibold">
+                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-red-50 text-danger">
+                  <Icon size={19} strokeWidth={2.5} />
+                </span>
+                <span className="leading-snug">{t}</span>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-4 flex items-start gap-2 rounded-xl2 bg-sky-50 p-3 text-sm leading-snug font-semibold text-brand-dark">
+          <Share2 size={17} className="mt-0.5 shrink-0" /> {d.check.shareHint}
+        </p>
+        <p className="mt-2 flex items-start gap-2 rounded-xl2 bg-slate-50 p-3 text-sm leading-snug font-semibold text-muted">
+          <Lock size={17} className="mt-0.5 shrink-0" /> {d.check.privacy}
+        </p>
+      </Sheet>
 
       <AnimatePresence>
         {result && meta && (

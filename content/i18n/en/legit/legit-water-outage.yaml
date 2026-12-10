@@ -1,0 +1,18 @@
+id: legit-water-outage
+lang: en
+status: draft
+title: "The utility company warns about a water cut"
+bait:
+  - { title: "Shuaq Kommunal", body: "You have a new message about water in your building." }
+  - { title: "Notice for residents", body: "The utility company is warning about works." }
+scene:
+  sender: "Shuaq Kommunal"
+  opening:
+    - "Shuaq Kommunal: tomorrow from nine in the morning until one in the afternoon there will be no cold water in your building. Planned pipe repairs are under way."
+    - "We apologise for the inconvenience."
+  reply: "This is an automated Shuaq Kommunal message. No need to reply."
+  reply_doubt: "This is an automated message. You can check the work schedule in the Shuaq Kommunal app or with your building manager."
+marks:
+  - { quote: "there will be no cold water in your building", why: "They simply warn you about works. No payment and no sign-up needed." }
+  - { quote: "Planned pipe repairs", why: "The works are planned: no threat of a fine and no “urgent meter replacement”." }
+lesson: "Utility companies warn about outages. It is a scam when someone calls about an “expired meter” and asks for a code for a “free replacement”."

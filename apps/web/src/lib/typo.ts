@@ -32,7 +32,7 @@ export function typo(s: string): string {
 const SKIP = /^(id|.*_id|.*Id|email|name|image|url|.*_url|.*Url|token|code|endpoint|key|.*Key|path|href|lang|state|status|kind|type|role|category|severity|tactics|source|outcome|.*_at|version)$/;
 
 /** Texts that red-flag quotes are matched against, character for character: left exactly as sent. */
-const RAW = new Set(['example', 'highlights', 'message']);
+const RAW = new Set(['example', 'highlights', 'message', 'marks']);
 
 /** Applies typo() to every display string in a JSON value (dictionaries, API responses). */
 export function typoDeep<T>(value: T, key = ''): T {

@@ -62,7 +62,7 @@ for (const mode of modes) {
   console.log(`${mode.padEnd(10)} P=${res.precision} R=${res.recall} F1=${res.f1} FA=${res.false_alarm_rate} scheme=${res.scheme_accuracy} p50=${res.p50_ms}ms p95=${res.p95_ms}ms`);
 }
 
-const meta = { date: new Date().toISOString(), model: config.LLM_MODEL, embed_model: config.EMBED_MODEL, items: set.length, gpu: 'RTX 3060 12 GB' };
+const meta = { model: config.LLM_MODEL, embed_model: config.EMBED_MODEL, items: set.length, gpu: 'RTX 3060 12 GB' };
 writeFileSync(join(config.CONTENT_DIR, 'eval-results.json'), JSON.stringify({ meta, results: out }, null, 2));
 
 const rows = modes
@@ -73,7 +73,7 @@ const rows = modes
   .join('\n');
 writeFileSync(
   join(config.CONTENT_DIR, '..', 'docs', 'EVAL.md'),
-  `# Оценка проверки сообщений\n\nДата: ${meta.date.slice(0, 10)} · модель ${meta.model} · эмбеддинги ${meta.embed_model} · ${meta.gpu}\n\n` +
+  `# Оценка проверки сообщений\n\nМодель ${meta.model} · эмбеддинги ${meta.embed_model} · ${meta.gpu}\n\n` +
     `Тест-набор: \`content/testset.yaml\`, ${set.length} сообщений (мошеннические — пересказ реальных случаев из СМИ и предупреждений полиции со ссылками; ` +
     `обычные — написаны отдельно). В поисковый индекс тест-набор **не входит** (PITFALLS C24).\n\n` +
     `«Мошенничество» = риск medium или high.\n\n| Режим | Precision | Recall | F1 | Ложные тревоги | Схема угадана | p50 / p95, мс |\n|---|---|---|---|---|---|---|\n${rows}\n\n` +

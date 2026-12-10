@@ -1,15 +1,14 @@
 import React from 'react';
 import { AbsoluteFill, Sequence, useCurrentFrame } from 'remotion';
 import { MsgText } from '../components/Wall';
-import { Ink, Pen } from '../components/Ink';
 import { C, F } from '../theme';
-import { IN, INOUT, prog } from '../lib/anim';
+import { IN, prog } from '../lib/anim';
 import { MSGS, find } from '../lib/archive';
 
 // 1:35–2:15. Inoculation shown on two real messages of the same scheme: the weakened one is read
 // slowly and its trick is marked; the real one is recognised at once.
-// Then the research as a reference list, and the forgetting curve drawn by hand.
-export const S3_DURATION = 1200;
+// Then the research as a reference list. (The forgetting curve now belongs to "How the AI works" in S5.)
+export const S3_DURATION = 930;
 
 const weak = MSGS[find('Добрый день, банк проводит плановую проверку')];
 const real = MSGS[find('По вашему счёту прошла подозрительная операция')];
@@ -21,9 +20,6 @@ export const S3Method: React.FC = () => (
     </Sequence>
     <Sequence from={380} durationInFrames={550}>
       <References />
-    </Sequence>
-    <Sequence from={920} durationInFrames={280}>
-      <Curve />
     </Sequence>
   </AbsoluteFill>
 );
@@ -100,53 +96,6 @@ const References: React.FC = () => {
             </div>
           );
         })}
-      </div>
-    </AbsoluteFill>
-  );
-};
-
-const Curve: React.FC = () => {
-  const f = useCurrentFrame();
-  const o = Math.min(prog(f, 0, 12), 1 - prog(f, 266, 14, IN));
-  const X0 = 80;
-  const X1 = 1500;
-  const Y0 = 60;
-  const Y1 = 620;
-  const toX = (d: number) => X0 + (d / 30) * (X1 - X0);
-  const toY = (m: number) => Y1 - m * (Y1 - Y0);
-  let plain = '';
-  for (let d = 0; d <= 30; d += 0.5) plain += `${plain ? 'L' : 'M'}${toX(d).toFixed(1)} ${toY(Math.pow(2, -d / 2)).toFixed(1)} `;
-  const reviews = [0, 2, 6, 14];
-  let rep = '';
-  reviews.forEach((from, r) => {
-    const to = r + 1 < reviews.length ? reviews[r + 1] : 30;
-    const hl = 2 * Math.pow(2.4, r);
-    for (let d = from; d <= to + 0.001; d += 0.25) rep += `${rep ? 'L' : 'M'}${toX(d).toFixed(1)} ${toY(Math.pow(2, -(d - from) / hl)).toFixed(1)} `;
-  });
-  const draw = prog(f, 20, 130, INOUT);
-  return (
-    <AbsoluteFill style={{ opacity: o }}>
-      <div style={{ position: 'absolute', left: 140, top: 100, fontFamily: F.voice, fontWeight: 300, fontSize: 44, color: C.ink, width: 1400, lineHeight: 1.25 }}>
-        Повторяем ту схему, которую человек вот-вот забудет
-      </div>
-      <div style={{ position: 'absolute', left: 120, top: 260 }}>
-        <Ink viewBox="0 0 1640 700" width={1640}>
-          <Pen d={`M${X0} ${Y0 - 20} V${Y1} H${X1 + 40}`} w={2.4} t={prog(f, 4, 20)} />
-          <Pen d={plain} w={2.4} t={draw} color={C.weak} double={false} />
-          <Pen d={rep} w={4.2} t={draw} />
-          {reviews.slice(1).map((d) => (
-            <circle key={d} cx={toX(d)} cy={toY(1)} r={8} fill={C.ink} opacity={draw > d / 30 ? 1 : 0} />
-          ))}
-        </Ink>
-        <div style={{ position: 'absolute', left: toX(30) - 380, top: toY(0.04) - 46, width: 380, textAlign: 'right', fontFamily: F.doc, fontStyle: 'italic', fontSize: 30, color: C.weak, opacity: prog(f, 150, 14) }}>
-          без повторения
-        </div>
-        <div style={{ position: 'absolute', left: toX(30) - 380, top: toY(0.92) - 30, width: 380, textAlign: 'right', fontFamily: F.doc, fontStyle: 'italic', fontSize: 30, color: C.ink, opacity: prog(f, 160, 14) }}>
-          с повторением
-        </div>
-        <div style={{ position: 'absolute', left: X0, top: Y1 + 30, fontFamily: F.doc, fontStyle: 'italic', fontSize: 26, color: '#6E6E6A', opacity: prog(f, 170, 14) }}>
-          Half-Life Regression, Settles и Meeder, ACL 2016. В SaqBol — отдельно для каждого приёма мошенников
-        </div>
       </div>
     </AbsoluteFill>
   );

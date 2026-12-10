@@ -1,6 +1,6 @@
 # Вымышленные бренды для учебных атак (PITFALLS C4, E2).
 # fake_domain — только строка для показа на экране, НИКОГДА не кликабельна.
-# Проверка 17.11.2026: (1) веб-поиск имени (кириллица + латиница);
+# Проверка: (1) веб-поиск имени (кириллица + латиница);
 # (2) DNS-запрос fake_domain и «корневого» домена к 8.8.8.8 (nslookup).
 # NXDOMAIN на дату проверки не гарантирует, что домен не зарегистрируют позже —
 # перепроверить перед демо и раз в месяц.
@@ -14,7 +14,6 @@ brands:
     check:
       method: "web search «Таңшолпан Банк» / «Tansholpan Bank»; nslookup tansholpan-bank.kz, tansholpanbank.kz, tansholpan.kz"
       result: "Банка с таким именем не найдено. tansholpan-bank.kz и tansholpanbank.kz — NXDOMAIN. tansholpan.kz существует: это образовательная платформа школы (другая отрасль, не банк)."
-      checked_at: 2026-11-17
 
   - id: akbidai-bank
     name: "Ақбидай Банк"
@@ -24,7 +23,6 @@ brands:
     check:
       method: "web search «Ақбидай Банк» / «Akbidai Bank» / «Акбидай банк»; nslookup akbidai-bank.kz, akbidaibank.kz, akbidai.kz"
       result: "Совпадений не найдено. Все три домена — NXDOMAIN."
-      checked_at: 2026-11-17
 
   - id: zhyldam-pay
     name: "Жылдам Төлем"
@@ -34,7 +32,6 @@ brands:
     check:
       method: "web search «Жылдам Төлем» / «Zhyldam Tolem» / «Zhyldam Pay»; nslookup zhyldam-tolem.kz, zhyldamtolem.kz, zhyldam.kz"
       result: "Совпадений не найдено (в выдаче только реальные платёжные сервисы с другими именами). Все три домена — NXDOMAIN."
-      checked_at: 2026-11-17
 
   - id: azamat-portal
     name: "Азамат Терезесі"
@@ -45,7 +42,6 @@ brands:
     check:
       method: "web search «Азамат Терезесі» / «Azamat Terezesi»; nslookup azamat-terezesi.kz, terezesi.kz"
       result: "Точных совпадений не найдено. Оба домена — NXDOMAIN."
-      checked_at: 2026-11-17
 
   - id: ulagat-pension
     name: "Ұлағат зейнет қоры"
@@ -55,7 +51,6 @@ brands:
     check:
       method: "web search «Ұлағат» зейнетақы қоры / «Улагат» пенсионный фонд / «Ulagat pension»; nslookup ulagat-zeinet.kz, ulagat.kz"
       result: "Пенсионного фонда с таким именем не найдено. ulagat-zeinet.kz — NXDOMAIN. ulagat.kz — ответ без A-записи (статус не ясен), в бренде не используется."
-      checked_at: 2026-11-17
 
   - id: tuigyn-post
     name: "Тұйғын Пошта"
@@ -66,7 +61,6 @@ brands:
     check:
       method: "web search «Тұйғын Пошта» / «Tuigyn Post» / «Туйгын» почта; nslookup tuigyn-post.kz, tuigyn.kz"
       result: "Совпадений не найдено. Оба домена — NXDOMAIN."
-      checked_at: 2026-11-17
 
   - id: shabdar-courier
     name: "Шабдар Курьер"
@@ -76,7 +70,6 @@ brands:
     check:
       method: "web search «Шабдар Курьер» / «Shabdar Courier»; nslookup shabdar-courier.kz, shabdar.kz"
       result: "Совпадений не найдено. Оба домена — NXDOMAIN."
-      checked_at: 2026-11-17
 
   - id: bazarlyq-market
     name: "Базарлық"
@@ -87,7 +80,6 @@ brands:
     check:
       method: "web search «Базарлық» / «Bazarlyq» / «Базарлык» маркетплейс; nslookup bazarlyq.kz, bazarlyk.kz, bazarlyq.com"
       result: "Совпадений не найдено. Все три домена — NXDOMAIN."
-      checked_at: 2026-11-17
 
   - id: zhariyala-ads
     name: "Жарияла"
@@ -97,7 +89,6 @@ brands:
     check:
       method: "web search «Жарияла» / «Zhariyala» доска объявлений; nslookup zhariyala.kz, zhariyala.com"
       result: "Доски объявлений с таким именем не найдено. Оба домена — NXDOMAIN."
-      checked_at: 2026-11-17
 
   - id: zhelken-mobile
     name: "Желкен Мобайл"
@@ -108,7 +99,6 @@ brands:
     check:
       method: "web search «Желкен Мобайл» / «Zhelken Mobile» / «Желкен» оператор; nslookup zhelken-mobile.kz, zhelken.kz"
       result: "Оператора с таким именем не найдено. Оба домена — NXDOMAIN."
-      checked_at: 2026-11-17
 
   - id: shuaq-utility
     name: "Шуақ Коммунал"
@@ -118,7 +108,6 @@ brands:
     check:
       method: "web search «Шуақ Коммунал» / «Shuaq Kommunal» / «Шуак коммунал»; nslookup shuaq-kommunal.kz, shuaq.kz"
       result: "Коммунальной службы с таким именем не найдено. shuaq-kommunal.kz — NXDOMAIN. shuaq.kz существует: компания цифровых продуктов (другая отрасль). Совпадает только корень слова."
-      checked_at: 2026-11-17
 
   - id: bulaqbas-invest
     name: "Бұлақбас Инвест"
@@ -129,7 +118,6 @@ brands:
     check:
       method: "web search «Бұлақбас Инвест» / «Bulaqbas Invest» / «Булакбас»; nslookup bulaqbas-invest.kz, bulaqbas.kz"
       result: "Совпадений не найдено. Оба домена — NXDOMAIN."
-      checked_at: 2026-11-17
 
   - id: akzhurek-charity
     name: "Ақжүрек қоры"
@@ -139,7 +127,6 @@ brands:
     check:
       method: "web search «Ақжүрек» қоры / «Акжурек» благотворительный фонд / «Akzhurek fund»; nslookup akzhurek-qory.kz, akzhurek.kz"
       result: "Фонда с таким именем не найдено (есть другие: премия «Алтын Жүрек», фонд «Жүректен жүрекке» — имена отличаются). Оба домена — NXDOMAIN."
-      checked_at: 2026-11-17
 
   - id: qorgan-app
     name: "Қорған Көмек"
@@ -150,7 +137,6 @@ brands:
     check:
       method: "web search «Қорған Көмек» / «Qorgan Komek» / «Корган комек» приложение; nslookup qorgan-komek.kz, qorgan.kz"
       result: "Приложения с таким именем не найдено (есть несвязанная организация «Корган-М»). qorgan-komek.kz — NXDOMAIN. qorgan.kz — таймаут DNS, в бренде не используется."
-      checked_at: 2026-11-17
 
   - id: kumiskol-loans
     name: "Күміскөл Несие"
@@ -161,7 +147,6 @@ brands:
     check:
       method: "web search «Күміскөл Несие» / «Кумисколь Несие» / «Kumiskol Nesie» / «Kumiskol» (+ МФО, ТОО, statsnet); nslookup kumiskol-nesie.kz, kumiskol.kz"
       result: "Компаний и брендов с таким именем не найдено (есть только непохожие: озеро и ТОО «Кумдыколь», ТОО «Кумкол» — зерно). Оба домена — NXDOMAIN."
-      checked_at: 2026-11-18
 
   - id: qyzylterek-tour
     name: "Қызылтерек Тур"
@@ -172,4 +157,3 @@ brands:
     check:
       method: "web search «Қызылтерек Тур» / «Кызылтерек Тур» / «Qyzylterek Tour» / «Kyzylterek Tour» (+ турагентство, туроператор, ТОО, statsnet); nslookup qyzylterek-tour.kz, qyzylterek.kz"
       result: "Турагентств и других компаний с таким именем не найдено. Оба домена — NXDOMAIN. Реестр Туристік Қамқор не смотрели."
-      checked_at: 2026-11-18

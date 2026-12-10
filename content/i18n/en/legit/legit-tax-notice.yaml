@@ -1,0 +1,19 @@
+id: legit-tax-notice
+lang: en
+status: draft
+title: "The portal tells you about property tax"
+bait:
+  - { title: "Azamat Terezesi", body: "There is a new notification in your personal account." }
+  - { title: "Tax notice", body: "A tax notification has appeared on the portal." }
+scene:
+  sender: "Azamat Terezesi"
+  opening:
+    - "Azamat Terezesi: there is a new notification about last year’s property tax in your personal account."
+    - "It is due by the end of the year. You can see the amount and the ways to settle it on the portal or in your bank’s app."
+  reply: "This is an automated notification from the Azamat Terezesi portal. No need to reply."
+  reply_doubt: "This is an automated notification. You can check the tax by logging in to your personal account on the portal yourself."
+marks:
+  - { quote: "a new notification about last year’s property tax", why: "The notice is in your personal account, and you can check it yourself." }
+  - { quote: "It is due by the end of the year", why: "A calm deadline. No “we will take it from all your accounts tomorrow”." }
+  - { quote: "on the portal or in your bank’s app", why: "You pay yourself, through services you know, not through a link in a message." }
+lesson: "A tax notice arrives in your personal account with a calm deadline, and you pay it yourself. It is a scam when they threaten to freeze your accounts “today” and send a link or bank details for urgent payment."

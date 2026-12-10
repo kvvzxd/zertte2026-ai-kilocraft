@@ -1,0 +1,18 @@
+id: legit-traffic-fine
+lang: en
+status: draft
+title: "The portal tells you about a fine"
+bait:
+  - { title: "Azamat Terezesi", body: "A new notification about a fine in your account." }
+  - { title: "Notification", body: "The portal has news about a new fine." }
+scene:
+  sender: "Azamat Terezesi"
+  opening:
+    - "Azamat Terezesi: a speeding fine has been issued in your name. The photo and the ruling are in your personal account on the portal."
+    - "You can settle the fine on the portal or in your bank’s app."
+  reply: "This is an automated notification from the Azamat Terezesi portal. No need to reply."
+  reply_doubt: "This is an automated notification. You can check the fine by logging in to your personal account on the portal yourself."
+marks:
+  - { quote: "The photo and the ruling are in your personal account on the portal", why: "The details are where you log in yourself. There is no link in the message." }
+  - { quote: "You can settle the fine on the portal or in your bank’s app", why: "You pay through services you know. Nobody threatens to double the fine “if you don’t pay within the hour”." }
+lesson: "A real fine notice sends you to your personal account and your own bank. A text with a link saying “pay the fine now” or “the amount will double” is a scam."

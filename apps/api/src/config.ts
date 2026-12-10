@@ -34,6 +34,12 @@ const Env = z.object({
   LLM_MODEL: z.string().default('qwen3.5:9b'),
   EMBED_MODEL: z.string().default('qwen3-embedding:0.6b'),
   LLM_KEEP_ALIVE: z.string().default('30m'),
+  /** X1: LLM calls running at once from this process (Ollama on one GPU) and strangers allowed to wait. */
+  LLM_MAX_ACTIVE: z.coerce.number().int().min(1).default(1),
+  LLM_MAX_QUEUED: z.coerce.number().int().min(0).default(2),
+
+  /** P1: share of training messages that are genuine (not a scam) before per-user adaptation. */
+  LEGIT_SHARE: z.coerce.number().min(0).max(0.9).default(0.4),
 
   // Voices for call scenes (ElevenLabs). Empty key → browser speech synthesis fallback.
   ELEVENLABS_API_KEY: z.string().default(''),

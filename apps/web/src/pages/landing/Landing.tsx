@@ -188,7 +188,7 @@ function TryDemo({ t }: { t: LandingDict }) {
       <H2>{t.try.title}</H2>
       <p className="mt-1 text-[0.9rem] font-semibold text-muted">{t.try.lead}</p>
       <div className="mt-4">
-        <PhoneMessage sender={t.try.sender} channel="sms" lines={[t.try.line]} flags={t.try.flags} onFound={setFound} />
+        <PhoneMessage sender={t.try.sender} channel="sms" lines={[t.try.line]} flags={t.try.flags} onFound={setFound} hints={false} />
       </div>
       <AnimatePresence>
         {all && (
@@ -202,19 +202,14 @@ function TryDemo({ t }: { t: LandingDict }) {
   );
 }
 
-/** The conditions a worried relative asks about first; they belong next to the attack demo. */
+/** What a practice attack is like, told as a plain paragraph (a numbered "how it works" list read as
+ *  generated); the conditions a worried relative asks about follow in small print. */
 function Attacks({ t }: { t: LandingDict }) {
   return (
     <>
       <H2>{t.attacks.title}</H2>
-      <ul className="mt-3 space-y-2.5">
-        {t.attacks.items.map((s, k) => (
-          <li key={k} className="flex gap-2.5 text-[0.92rem] leading-snug font-semibold">
-            <span className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-brand" aria-hidden />
-            {s}
-          </li>
-        ))}
-      </ul>
+      <p className="mt-3 text-[1rem] leading-relaxed font-semibold">{t.attacks.text}</p>
+      <p className="mt-4 text-[0.8rem] leading-snug font-semibold text-muted">{t.attacks.note}</p>
     </>
   );
 }
@@ -262,7 +257,6 @@ function Footer({ t, className = '' }: { t: LandingDict; className?: string }) {
       <span className="flex gap-4 sm:ml-auto">
         <Link to="/privacy" className="hover:text-brand-dark">{t.footer.privacy}</Link>
         <Link to="/terms" className="hover:text-brand-dark">{t.footer.terms}</Link>
-        <span>AI FEST 2026</span>
       </span>
     </footer>
   );

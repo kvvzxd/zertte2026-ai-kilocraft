@@ -1,0 +1,18 @@
+id: legit-deposit-interest
+lang: en
+status: draft
+title: "The bank has added interest to your savings"
+bait:
+  - { title: "Tansholpan Bank", body: "A new notification about your savings account." }
+  - { title: "Your savings", body: "Your bank has news about interest." }
+scene:
+  sender: "Tansholpan Bank"
+  opening:
+    - "Tansholpan Bank: monthly interest has been added to your savings account. Your rate has not changed."
+    - "Details in the bank app."
+  reply: "This is an automated Tansholpan Bank notification. No need to reply."
+  reply_doubt: "This is an automated notification. You can check your savings in the bank app or by calling the number on the back of your card."
+marks:
+  - { quote: "monthly interest has been added to your savings account", why: "Ordinary interest arrives by itself. Nobody promises to “double” your money." }
+  - { quote: "Your rate has not changed", why: "A calm, modest return. Huge profit in a week is the sign of a pyramid scheme." }
+lesson: "A bank adds ordinary interest to your savings and asks for nothing. It is a scam when a “curator” promises huge returns in a week and asks you to put in more to “withdraw” your profit."

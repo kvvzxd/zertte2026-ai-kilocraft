@@ -3,11 +3,11 @@ import { randomUUID } from 'node:crypto';
 import { config } from '../config.js';
 import { db } from '../db/index.js';
 import { chatJson } from '../llm.js';
-import { getScheme, listSchemes, type SchemeCard } from '../content.js';
+import { getScheme, listLegit, listSchemes, type SchemeCard } from '../content.js';
 import { brandFor, loadBlacklist, loadBrands } from './registry.js';
 import { LIMITS, validateVariant, type Check, type Variant } from './validate.js';
 import { embed, cosine, toBlob, fromBlob } from './embed.js';
-import { localScheme } from '../localize.js';
+import { localLegit, localScheme } from '../localize.js';
 
 const SCHEMA = {
   type: 'object',
@@ -127,6 +127,19 @@ export function seedHumanBaits(): number {
      ON CONFLICT(id) DO UPDATE SET title=excluded.title, body=excluded.body WHERE title<>excluded.title OR body<>excluded.body`,
   );
   let n = 0;
+  // Genuine messages (P1) get their human-written baits the same way, under their own card id.
+  for (const c of listLegit()) {
+    c.bait.forEach((b, i) => {
+      n += ins.run(`h-${c.id}-${i}`, c.id, 'ru', b.title, b.body).changes;
+    });
+    for (const lang of ['kk', 'en'] as const) {
+      const l = localLegit(c, lang);
+      if (l.bait === c.bait) continue;
+      l.bait.forEach((b, i) => {
+        n += ins.run(`h-${c.id}-${i}-${lang}`, c.id, lang, b.title, b.body).changes;
+      });
+    }
+  }
   for (const s of listSchemes()) {
     s.bait.forEach((b, i) => {
       n += ins.run(`h-${s.id}-${i}`, s.id, 'ru', b.title, b.body).changes;

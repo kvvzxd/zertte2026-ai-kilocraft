@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider, ScrollRestoration, useLocation } from 'react-router';
 import { useMe } from './lib/queries';
 import { rememberNext } from './lib/next';
-import { Spinner } from './components/ui';
+import { PageError, Spinner } from './components/ui';
 import { AppShell } from './components/AppShell';
 import { UpdatePrompt } from './components/UpdatePrompt';
 import { Welcome } from './pages/Welcome';
@@ -57,7 +57,7 @@ function Gate({ need, children }: { need: 'guest' | 'user' | 'onboarded'; childr
   const { d } = useI18n();
   const loc = useLocation();
   if (isLoading) return <Spinner />;
-  if (isError) return <div className="mx-auto max-w-md p-6 text-center font-bold text-danger-dark">{d.common.offline}</div>;
+  if (isError) return <PageError text={d.common.offline} />;
   if (need === 'guest') return me ? <Navigate to={me.profile.onboarded_at ? '/home' : '/onboarding'} replace /> : <>{children}</>;
   if (!me) {
     rememberNext(loc.pathname + loc.search);

@@ -6,7 +6,7 @@ import QRCode from 'qrcode';
 import { Copy, Share2, UserPlus, Swords, Trash2, ShieldCheck, ShieldAlert, BookOpen, QrCode, KeyRound, Check, Eye, X } from 'lucide-react';
 import { FlameIcon, ShieldIcon, StarIcon } from '../components/icons';
 import { api, ApiError } from '../lib/api';
-import { Button, Card, Notice, Segmented, Spinner } from '../components/ui';
+import { Button, Card, Notice, PageError, Segmented, Spinner } from '../components/ui';
 import { HopMascot, PageHero, deal, pop, stagger } from '../components/flow';
 import { useI18n } from '../i18n';
 import { shareText, writeClipboard } from '../lib/native';
@@ -111,9 +111,14 @@ function MemberCard({ m, templates }: { m: Member; templates: FamilyResp['templa
         {m.recent.length > 0 && (
           <ul className="mt-3 space-y-1">
             {m.recent.slice(0, 3).map((r, i) => (
-              <li key={i} className={`flex items-center gap-2 text-sm font-semibold ${r.outcome === 'fell' ? 'text-danger-dark' : 'text-ok-dark'}`}>
-                {r.outcome === 'fell' ? <ShieldAlert size={16} className="shrink-0" /> : <ShieldCheck size={16} className="shrink-0" />}
-                <span className="truncate">{fmt(r.outcome === 'fell' ? d.family.fell : d.family.resisted, { scheme: r.scheme })}</span>
+              <li
+                key={i}
+                className={`flex items-center gap-2 text-sm font-semibold ${r.outcome === 'fell' ? 'text-danger-dark' : r.outcome === 'false_alarm' ? 'text-brand-dark' : 'text-ok-dark'}`}
+              >
+                {r.outcome === 'fell' || r.outcome === 'false_alarm' ? <ShieldAlert size={16} className="shrink-0" /> : <ShieldCheck size={16} className="shrink-0" />}
+                <span className="truncate">
+                  {fmt(({ fell: d.family.fell, resisted: d.family.resisted, trusted: d.family.trusted, false_alarm: d.family.falseAlarm } as Record<string, string>)[r.outcome] ?? d.family.resisted, { scheme: r.scheme })}
+                </span>
               </li>
             ))}
           </ul>
@@ -371,8 +376,9 @@ function JoinTab({ data }: { data: FamilyResp }) {
 
 export function Family() {
   const { d, lang } = useI18n();
-  const { data, isLoading } = useQuery({ queryKey: ['family', lang], queryFn: () => api<FamilyResp>('/api/family') });
+  const { data, isLoading, isError } = useQuery({ queryKey: ['family', lang], queryFn: () => api<FamilyResp>('/api/family') });
   const [tab, setTab] = useState<'invite' | 'join' | null>(null);
+  if (isError) return <PageError />;
   if (isLoading || !data) return <Spinner />;
   // Someone who only follows others' invites lands on the "I have a code" side.
   const current = tab ?? (data.members.length === 0 && data.guardians.length > 0 ? 'join' : 'invite');

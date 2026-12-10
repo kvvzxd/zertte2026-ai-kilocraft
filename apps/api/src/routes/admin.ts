@@ -9,7 +9,7 @@ import { VOICE_CAST, synth, ttsEnabled, voiceFor } from '../tts.js';
 import { makeSlots, sceneFor } from '../scenes.js';
 import { localScheme } from '../localize.js';
 import { embed } from '../gen/embed.js';
-import { listSchemes } from '../content.js';
+import { listLegit, listSchemes } from '../content.js';
 import { config } from '../config.js';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -78,12 +78,23 @@ export async function adminRoutes(app: FastifyInstance) {
     if (!(await requireAdmin(req, reply))) return;
     const variants = db.prepare('SELECT source, status, COUNT(*) n FROM attack_variant GROUP BY source, status').all();
     const users = db.prepare('SELECT COUNT(*) FROM user').pluck().get();
-    const attacks = db.prepare('SELECT outcome, COUNT(*) n FROM attack_event GROUP BY outcome').all();
+    const attacks = db.prepare('SELECT kind, outcome, COUNT(*) n FROM attack_event GROUP BY kind, outcome').all();
+    // P1: how well people tell the two kinds apart. Hit rate on scams, false alarms on genuine messages.
+    const n = (kind: string, outcome: string) =>
+      (attacks as { kind: string; outcome: string; n: number }[]).find((a) => a.kind === kind && a.outcome === outcome)?.n ?? 0;
+    const scams = n('scam', 'fell') + n('scam', 'resisted');
+    const genuine = n('legit', 'trusted') + n('legit', 'false_alarm');
+    const discrimination = {
+      scams,
+      genuine,
+      hit_rate: scams ? n('scam', 'resisted') / scams : null,
+      false_alarm_rate: genuine ? n('legit', 'false_alarm') / genuine : null,
+    };
     const checks = db.prepare('SELECT COUNT(*) n, CAST(AVG(latency_ms) AS INTEGER) avg_ms, SUM(llm_used) llm FROM check_log').get();
     const rag = db.prepare('SELECT kind, COUNT(*) n FROM rag_doc GROUP BY kind').all();
     const evalPath = join(config.CONTENT_DIR, 'eval-results.json');
     const evaluation = existsSync(evalPath) ? JSON.parse(readFileSync(evalPath, 'utf8')) : null;
-    return { users, variants, attacks, checks, rag, evaluation, generation_paused: generationPaused() };
+    return { users, variants, attacks, discrimination, checks, rag, evaluation, generation_paused: generationPaused() };
   });
 
   // ---------- demo console (D1): the random scheduler will not fire on stage ----------
@@ -166,6 +177,9 @@ export async function adminRoutes(app: FastifyInstance) {
     const counts = new Map(
       (db.prepare("SELECT scheme_id, COUNT(*) n FROM attack_variant WHERE status='approved' GROUP BY scheme_id").all() as { scheme_id: string; n: number }[]).map((r) => [r.scheme_id, r.n]),
     );
-    return listSchemes().map((s) => ({ id: s.id, title: s.title.ru, scene: s.scene.type, approved: counts.get(s.id) ?? 0 }));
+    return [
+      ...listSchemes().map((s) => ({ id: s.id, kind: 'scam', title: s.title.ru, scene: s.scene.type, approved: counts.get(s.id) ?? 0 })),
+      ...listLegit().map((c) => ({ id: c.id, kind: 'legit', title: c.title.ru, scene: c.scene.type, approved: counts.get(c.id) ?? 0 })),
+    ];
   });
 }

@@ -2,7 +2,7 @@
   "name": "saqbol-defense-video",
   "private": true,
   "version": "0.1.0",
-  "description": "Ролик защиты SaqBol (AI FEST 2026). Сценарий: docs/DEFENSE.md",
+  "description": "Ролик защиты SaqBol. Сценарий: docs/DEFENSE.md",
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render Defense out/saqbol-defense.mp4",

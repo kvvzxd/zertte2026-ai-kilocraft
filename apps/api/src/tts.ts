@@ -14,7 +14,7 @@ export const ttsEnabled = () => Boolean(config.ELEVENLABS_API_KEY);
 
 /**
  * One caller = one voice, cast by role. All are native-Russian voices from the ElevenLabs shared
- * library (used by ID, not added to the account). Narrator voices sounded "like an audiobook" (17.11).
+ * library (used by ID, not added to the account). Narrator voices sounded "like an audiobook".
  */
 export const VOICE_CAST: Record<string, { id: string; name: string; why: string }> = {
   'bank-security-call': { id: '1EVds7FNGSXoKeOiMXuf', name: 'Denis', why: 'уверенный, командный — «служба безопасности»' },

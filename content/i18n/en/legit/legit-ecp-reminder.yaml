@@ -1,0 +1,19 @@
+id: legit-ecp-reminder
+lang: en
+status: draft
+title: "The portal reminds you to renew your e-signature"
+bait:
+  - { title: "Azamat Terezesi", body: "A new notification in your personal account." }
+  - { title: "Your e-signature", body: "The portal is reminding you when your signature expires." }
+scene:
+  sender: "Azamat Terezesi"
+  opening:
+    - "Azamat Terezesi: your electronic signature expires next month."
+    - "You can renew it yourself in your personal account on the portal or at a public service centre. Nobody will call you about it."
+  reply: "This is an automated notification from the Azamat Terezesi portal. No need to reply."
+  reply_doubt: "This is an automated notification. You can check when your signature expires by logging in to the portal yourself."
+marks:
+  - { quote: "your electronic signature expires next month", why: "A calm deadline, a month ahead. Nobody threatens that it all “runs out today”." }
+  - { quote: "You can renew it yourself in your personal account", why: "You renew the signature yourself on the portal. You do not need to tell anyone a code or password." }
+  - { quote: "Nobody will call you about it", why: "The portal itself warns you: a phone call “about your e-signature” is a reason to be careful." }
+lesson: "The portal reminds you of the expiry date and lets you renew the signature yourself. It is a scam if someone calls “from the signatures department” and asks for an SMS code to “renew” it."

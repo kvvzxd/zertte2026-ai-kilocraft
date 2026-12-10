@@ -1,0 +1,18 @@
+id: legit-friend-news
+lang: en
+status: draft
+title: "A friend shares her news"
+bait:
+  - { title: "New message", body: "Gulnara: “Hi! Here is our news”" }
+  - { title: "Gulnara (friend)", body: "You have a new message." }
+scene:
+  sender: "Gulnara (friend)"
+  opening:
+    - "Hi! Yesterday we went to my granddaughter’s school concert, she recited a poem. So proud of her!"
+    - "I’ll show you the photos when we meet on Thursday. You remember our tea, right?"
+  reply: "Lovely! See you on Thursday then 🌷"
+  reply_doubt: "Yes, it’s me, Gulnara 😄 Give me a call if you like, we’ll have a chat."
+marks:
+  - { quote: "Yesterday we went to my granddaughter’s school concert", why: "An ordinary chat about life: no link, no request." }
+  - { quote: "show you the photos when we meet on Thursday", why: "The photos will be shown in person, not through a link. A hacked account usually sends a link or asks for a code straight away." }
+lesson: "Friends write about their lives and plans to meet. If a “friend” suddenly asks you to vote via a link or send a code, call her yourself and ask."

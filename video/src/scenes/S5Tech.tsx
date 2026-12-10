@@ -7,19 +7,23 @@ import { C, F } from '../theme';
 import { IN, OUT, prog } from '../lib/anim';
 import { MODES, MSGS, WALL_H, WALL_W } from '../lib/archive';
 
-// 3:40–4:35. How it is built, as a hand-drawn diagram of words; the quality measured on the very
-// archive the viewer has been looking at (each mode's real errors framed in red); what happens to data.
-export const S5_DURATION = 1560;
+// 3:41–4:42. How it is built, as a hand-drawn diagram of words; where the AI works, step by step;
+// the quality measured on the very archive the viewer has been looking at (each mode's real errors
+// framed in red); what happens to data.
+export const S5_DURATION = 1830;
 
 export const S5Tech: React.FC = () => (
   <AbsoluteFill style={{ background: C.paper }}>
-    <Sequence durationInFrames={570}>
+    <Sequence durationInFrames={450}>
       <Stack />
     </Sequence>
-    <Sequence from={560} durationInFrames={410}>
+    <Sequence from={440} durationInFrames={600}>
+      <Engine />
+    </Sequence>
+    <Sequence from={1030} durationInFrames={370}>
       <Quality />
     </Sequence>
-    <Sequence from={960} durationInFrames={600}>
+    <Sequence from={1390} durationInFrames={440}>
       <Data />
     </Sequence>
   </AbsoluteFill>
@@ -40,7 +44,7 @@ const NODES: Node[] = [
 
 const Stack: React.FC = () => {
   const f = useCurrentFrame();
-  const o = edge(f, 570);
+  const o = edge(f, 450);
   const kz = prog(f, 200, 60, OUT);
   return (
     <AbsoluteFill style={{ opacity: o }}>
@@ -74,6 +78,74 @@ const Stack: React.FC = () => {
 };
 
 // ---------------------------------------------------------------------------------------------
+// Where the AI works: four jobs, each as a chain of what really happens in the code. The model is
+// never trusted alone — every chain ends in rules or a person.
+type Job = { n: string; title: string; chain: string[]; guard: string; at: number };
+const JOBS: Job[] = [
+  {
+    n: '1',
+    title: 'Пишет учебные атаки',
+    chain: ['карточка реальной схемы', 'Qwen 3.5', 'фильтры: бренды, темы, цифры', 'без повторов (эмбеддинги)'],
+    guard: 'в показ — только после одобрения человеком',
+    at: 20,
+  },
+  {
+    n: '2',
+    title: 'Играет мошенника в чате',
+    chain: ['сценарий схемы', 'Qwen 3.5 отвечает'],
+    guard: 'исход решают правила, коды и номера карт до модели не доходят',
+    at: 150,
+  },
+  {
+    n: '3',
+    title: 'Проверяет сообщения',
+    chain: ['правила', 'поиск по базе схем: текст и векторы', 'вердикт модели в JSON'],
+    guard: 'каждый слой объясняет, что нашёл',
+    at: 280,
+  },
+  {
+    n: '4',
+    title: 'Решает, что прислать',
+    chain: ['модель забывания по тактикам', 'доля настоящих сообщений'],
+    guard: 'чаще то, в чём человек ошибается',
+    at: 410,
+  },
+];
+
+const Engine: React.FC = () => {
+  const f = useCurrentFrame();
+  const o = edge(f, 600);
+  return (
+    <AbsoluteFill style={{ opacity: o }}>
+      <div style={{ position: 'absolute', left: 140, top: 90, fontFamily: F.voice, fontWeight: 800, fontSize: 96, letterSpacing: '-0.03em', color: C.ink }}>Как работает ИИ</div>
+      <div style={{ position: 'absolute', left: 1180, top: 128, width: 600, fontFamily: F.doc, fontStyle: 'italic', fontSize: 30, lineHeight: 1.3, color: '#55554F', opacity: prog(f, 30, 14) }}>
+        Модель работает на нашей видеокарте. Последнее слово — за правилами или человеком
+      </div>
+      {JOBS.map((j, i) => {
+        const t = prog(f, j.at, 14);
+        return (
+          <div key={j.n} style={{ position: 'absolute', left: 140 + (i % 2) * 840, top: 290 + Math.floor(i / 2) * 360, width: 780, opacity: t, transform: `translateY(${(1 - t) * 16}px)` }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 22 }}>
+              <span style={{ fontFamily: F.voice, fontWeight: 800, fontSize: 88, lineHeight: 0.9, color: C.red }}>{j.n}</span>
+              <span style={{ fontFamily: F.voice, fontWeight: 500, fontSize: 50, letterSpacing: '-0.01em', color: C.ink }}>{j.title}</span>
+            </div>
+            <div style={{ marginTop: 18, fontFamily: F.doc, fontSize: 32, lineHeight: 1.45, color: C.ink }}>
+              {j.chain.map((c, k) => (
+                <span key={k} style={{ opacity: prog(f, j.at + 10 + k * 12, 10) }}>
+                  {k > 0 && <span style={{ color: '#55554F' }}> → </span>}
+                  {c}
+                </span>
+              ))}
+            </div>
+            <div style={{ marginTop: 10, fontFamily: F.doc, fontStyle: 'italic', fontSize: 30, lineHeight: 1.3, color: '#55554F', opacity: prog(f, j.at + 60, 12) }}>{j.guard}</div>
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// ---------------------------------------------------------------------------------------------
 const PASSES = [
   { mode: 'rules', label: 'правила', at: 60 },
   { mode: 'rules+rag', label: '+ поиск по базе схем', at: 170 },
@@ -82,7 +154,7 @@ const PASSES = [
 
 const Quality: React.FC = () => {
   const f = useCurrentFrame();
-  const o = edge(f, 410);
+  const o = edge(f, 370);
   const current = [...PASSES].reverse().find((p) => f >= p.at);
   const look = (m: (typeof MSGS)[number]) => ({
     opacity: 0.85,
@@ -92,7 +164,7 @@ const Quality: React.FC = () => {
   const errors = current ? MSGS.filter((m) => m.wrong[current.mode]).length : 0;
   return (
     <AbsoluteFill style={{ opacity: o }}>
-      <Camera shots={[{ at: 0, x: WALL_W / 2, y: WALL_H / 2, s: 0.205 }, { at: 400, x: WALL_W / 2, y: WALL_H / 2, s: 0.215 }]}>
+      <Camera shots={[{ at: 0, x: WALL_W / 2, y: WALL_H / 2, s: 0.205 }, { at: 360, x: WALL_W / 2, y: WALL_H / 2, s: 0.215 }]}>
         <Wall look={look} />
       </Camera>
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 300, background: C.paper, display: 'flex', alignItems: 'flex-start', padding: '40px 140px 0', gap: 100, boxSizing: 'border-box' }}>
@@ -119,7 +191,7 @@ const CHAT = 'Продиктуйте номер карты и код из SMS';
 
 const Data: React.FC = () => {
   const f = useCurrentFrame();
-  const o = edge(f, 600);
+  const o = edge(f, 440);
   const typed = Math.max(0, Math.min(CARD.length, Math.floor((f - 40) / 3)));
   const struck = prog(f, 110, 16);
   const erased = Math.max(0, CHAT.length - Math.floor(prog(f, 200, 60, (x) => x) * CHAT.length));
@@ -141,7 +213,7 @@ const Data: React.FC = () => {
       <Row top={740} at={280} title="Тексты проверок не храним, данные в Казахстане">
         <span style={{ fontFamily: F.doc, fontStyle: 'italic', fontSize: 34, color: '#55554F' }}>Закон РК № 94-V. В чужие ИИ-сервисы сообщения не уходят</span>
       </Row>
-      <div style={{ position: 'absolute', left: 140, top: 960, fontFamily: F.voice, fontWeight: 300, fontSize: 40, color: C.ink, opacity: prog(f, 390, 14) }}>
+      <div style={{ position: 'absolute', left: 140, top: 960, fontFamily: F.voice, fontWeight: 300, fontSize: 40, color: C.ink, opacity: prog(f, 360, 14) }}>
         Аккаунт удаляется вместе со всеми данными
       </div>
     </AbsoluteFill>

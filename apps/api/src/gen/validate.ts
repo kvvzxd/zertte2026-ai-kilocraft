@@ -84,7 +84,7 @@ export function validateVariant(v: Variant, ctx: ValidateCtx): { ok: boolean; ch
 
   const latinResidue = stripAllowed(text, [...ctx.allowedBrands, ...ctx.allowedDomains]).replace(new RegExp(`(?<![A-Za-z])(${LATIN_OK.join('|')})(?![A-Za-z])`, 'g'), ' ');
   // Our fictional brands are Kazakh words, so letters are checked AFTER removing brand names:
-  // a 'ru' variant must not contain Kazakh text (seen 17.11: a whole Kazakh bait passed as 'ru').
+  // a 'ru' variant must not contain Kazakh text (seen in the first run: a whole Kazakh bait passed as 'ru').
   const scriptOk =
     ctx.lang === 'en'
       ? !/\p{Script=Cyrillic}/u.test(latinResidue)
@@ -135,7 +135,7 @@ const RULES: [RegExp, Why][] = [
     { ru: 'Обещают деньги или подарок, чтобы вы потеряли бдительность.', kk: 'Сақтықты жоғалтуыңыз үшін ақша немесе сыйлық уәде етеді.', en: 'They promise money or a gift to lower your guard.' },
   ],
   // The three below come from classifieds-fake-buyer: its scene had no rule hits, so the result
-  // screen offered nothing to tap on "Найдите подвохи" (seen while recording the demo, 17.11).
+  // screen offered nothing to tap on "Найдите подвохи" (seen while recording the demo).
   [
     /((ссылк\p{L}*|по ссылке)[^.!?]{0,40}(получ\p{L}*|деньги|зачисл\p{L}*)|(получ\p{L}*|зачисл\p{L}*)[^.!?]{0,30}(по ссылке|ссылк\p{L}*)|link to (get|receive) (the |your )?(money|payment)|(get|receive) (the |your )?(money|payment) (via|by|through|at) (the |this )?link)/iu,
     { ru: 'Присылают ссылку, чтобы вы «получили» деньги. Для перевода хватит номера карты; по ссылке деньги спишут с вас.', kk: 'Ақшаны «алу» үшін сілтеме жібереді. Аударым үшін карта нөмірі жеткілікті, сілтеме арқылы ақшаны сізден шешеді.', en: 'They send a link to “receive” money. A card number is enough to get paid; the link takes money from you.' },
@@ -149,6 +149,22 @@ const RULES: [RegExp, Why][] = [
     { ru: 'Покупатель не торгуется и не может приехать: товар ему не нужен.', kk: 'Сатып алушы саудаласпайды және келе алмайды: тауар оған керек емес.', en: 'The buyer does not haggle and cannot come over: they do not want the item.' },
   ],
 ];
+
+/** Names for RULES, in the same order. */
+const RULE_IDS = ['urgency', 'authority', 'code', 'secrecy', 'money', 'new_number', 'prize', 'link_money', 'card_back', 'buyer'] as const;
+
+/**
+ * Red-flag rules that fire on a genuine message (P1), as "rule: quote". The authority rule is left out:
+ * a real bank or clinic says its own name, and that alone is not a request. Everything else is.
+ */
+export function requestFlags(text: string): string[] {
+  const out: string[] = [];
+  RULES.forEach(([re], i) => {
+    const m = RULE_IDS[i] !== 'authority' ? text.match(re) : null;
+    if (m) out.push(`${RULE_IDS[i]}: «${m[0]}»`);
+  });
+  return out;
+}
 
 export function ruleFlags(text: string, lang: 'ru' | 'kk' | 'en' = 'ru'): RedFlag[] {
   const out: RedFlag[] = [];

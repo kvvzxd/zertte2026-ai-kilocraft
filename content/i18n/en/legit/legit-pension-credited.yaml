@@ -1,0 +1,18 @@
+id: legit-pension-credited
+lang: en
+status: draft
+title: "Your pension has arrived"
+bait:
+  - { title: "Akbidai Bank", body: "You have a new notification about your account." }
+  - { title: "Money received", body: "Your bank has news about an incoming sum." }
+scene:
+  sender: "Akbidai Bank"
+  opening:
+    - "Akbidai Bank: your pension of {amount} has been credited to your account."
+    - "Details in the bank app."
+  reply: "This is an automated Akbidai Bank notification. No need to reply."
+  reply_doubt: "This is an automated notification. You can check it in the bank app or by calling the number on the back of your card."
+marks:
+  - { quote: "has been credited to your account", why: "The money has already arrived by itself. You do not need to enter anything to get your own money." }
+  - { quote: "Details in the bank app", why: "You are sent to your own app, not to an unknown website." }
+lesson: "Pensions and benefits arrive in your account by themselves. If someone asks for your IIN, card details or a link to “receive a payment”, it is a scam."
